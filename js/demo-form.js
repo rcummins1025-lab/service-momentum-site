@@ -13,7 +13,7 @@
   var cfg = window.TNR_CONFIG || {};
   var HONEYPOT = "_gotcha";
   var REQUEST_TIMEOUT_MS = 20000;
-  var SUBMIT_IDLE_LABEL = "Book my call";
+  var SUBMIT_IDLE_LABEL = "Book a 15-minute call";
 
   var submitBtn = document.getElementById("demo-submit");
   var status = document.getElementById("form-status");
