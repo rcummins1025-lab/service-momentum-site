@@ -15,7 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Visible text in FAQ answers may hold simple inline HTML; schema gets plain text.
-const plain = (html) => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const plain = (html) => html.replace(/<[^>]+>/g, "").replace(/&ldquo;|&rdquo;/g, (m) => (m === "&ldquo;" ? "\u201c" : "\u201d")).replace(/&lsquo;|&rsquo;/g, (m) => (m === "&lsquo;" ? "\u2018" : "\u2019")).replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 
 const NAV = [
   ["google-maps/", "Google Maps"],
@@ -95,7 +95,7 @@ function footer(rel) {
 
 function faqHtml(faq) {
   return `<div class="faq">${faq
-    .map((f) => `<details><summary><h3>${esc(f.q)}</h3></summary><div class="faq-a"><p>${f.a}</p></div></details>`)
+    .map((f) => `<details><summary><h3>${esc(plain(f.q))}</h3></summary><div class="faq-a"><p>${f.a}</p></div></details>`)
     .join("")}</div>`;
 }
 
@@ -104,7 +104,7 @@ function faqSchema(faq) {
     "@type": "FAQPage",
     mainEntity: faq.map((f) => ({
       "@type": "Question",
-      name: f.q,
+      name: plain(f.q),
       acceptedAnswer: { "@type": "Answer", text: plain(f.a) }
     }))
   };

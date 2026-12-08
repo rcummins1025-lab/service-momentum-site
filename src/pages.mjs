@@ -112,11 +112,11 @@ var TIERS = [
     name: "Tier 3: Bring Back",
     short: "Bring Back",
     price: 497,
-    blurb: "Everything in Tier 2, plus your past customers loaded in, a Due list and win-back messages written with AI help and reviewed by us. Included at launch.",
+    blurb: "Everything in Tier 2, plus a Due list of who is due for service, your past customers loaded in, and win-back messages written with AI help and reviewed by us. The Due list is live today; the import and win-back messages are included at launch.",
     items: [
       "Everything in Tier 2",
       `Your past customers loaded in ${LAUNCH}`,
-      `A Due list: who is due for service and when ${LAUNCH}`,
+      `A Due list: who is due for service and when`,
       `Win-back messages written with AI help, every message reviewed by us ${LAUNCH}`
     ],
     cta: "call"
@@ -389,7 +389,7 @@ ${proofBlock(rel)}
       <h2>Your past customers are your easiest next jobs</h2>
     </div>
     <div>
-      <p>Once you are found and reviewed, the next step is the people who already paid you. Tier 3 loads in your past customers, shows a Due list of who is due for service, and sends win-back messages written with AI help. Every message is reviewed by us before it goes out. ${LAUNCH}</p>
+      <p>Once you are found and reviewed, the next step is the people who already paid you. Tier 3 shows a Due list of who is due for service, loads in your past customers, and sends win-back messages written with AI help. Every message is reviewed by us before it goes out. The Due list is live today. The import and win-back messages are included at launch.</p>
       <p><a class="link-arrow light" href="past-customers/">How Bring Back works</a></p>
     </div>
   </div>
@@ -792,7 +792,7 @@ ${ctaBand(rel)}`
 const PAST_FAQ = [
   {
     q: "What is the Due list?",
-    a: "A simple list of past customers who are due for service now, like a yearly cleaning or a tune-up, based on when you last did the work. It is included at launch in Tier 3."
+    a: "A simple list of past customers who are due for service now, like a yearly cleaning or a tune-up, based on when you last did the work. It is part of Tier 3 and it is live today."
   },
   {
     q: "Does AI text my customers on its own?",
@@ -825,11 +825,11 @@ const past = {
 ${pageHead("Tier 3: Bring Back", "Your past customers are your easiest next jobs", "They already know you and already paid you once. Tier 3 shows you who is due and helps you reach them.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("Tier 3 loads your past customers, shows a Due list of who needs service now, and sends win-back messages written with AI help. Every message is reviewed by us before it goes out. It is the top plan, $497 a month, and it is included at launch.")}
+    ${answer("Tier 3 loads your past customers, shows a Due list of who needs service now, and sends win-back messages written with AI help. Every message is reviewed by us before it goes out. It is the top plan, $497 a month. The Due list is live today; the import and win-back messages are included at launch.")}
     <h2>What Tier 3 adds</h2>
     <ul class="checks">
       <li><strong>Your past customers loaded in</strong> from your job software or a spreadsheet. ${LAUNCH}</li>
-      <li><strong>A Due list</strong> of who is due for service and when. ${LAUNCH}</li>
+      <li><strong>A Due list</strong> of who is due for service and when. Live today.</li>
       <li><strong>Win-back messages written with AI help,</strong> every message reviewed by us. ${LAUNCH}</li>
       <li><strong>Opt-outs honored every time.</strong> Anyone who says stop is never texted again.</li>
     </ul>
@@ -869,7 +869,7 @@ const PRICE_FAQ = [
     a: "No. Hosting is included in every plan. You own your domain."
   },
   {
-    q: "What does &ldquo;Included at launch&rdquo; mean?",
+    q: "What does “Included at launch” mean?",
     a: "It is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once your own number is approved by the phone carriers. On the call we tell you exactly what is on today."
   },
   {

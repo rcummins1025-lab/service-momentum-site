@@ -108,6 +108,14 @@ check((read("index.html").match(/tag-example">Example/g) || []).length >= 3, "in
 // Legal pages keep the A2P quote
 check(read("sms-consent.html").includes("T&amp;R Growth /\n          ServiceMomentum about my inquiry") || text(read("sms-consent.html")).includes("I agree to receive text messages from T&R Growth / ServiceMomentum about my inquiry"), "sms-consent.html: A2P quote missing");
 
+// No double-escaped entities (they show as raw text like "&ldquo;")
+for (const f of tracked.filter((x) => /\.html$/.test(x) && existsSync(join(root, x)))) {
+  check(!/&amp;[a-z]+;/.test(read(f)), `${f}: double-escaped entity shows as raw text`);
+  for (const m of read(f).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    check(!/&[lr][sd]quo;|&amp;/.test(m[1]), `${f}: HTML entity inside JSON-LD`);
+  }
+}
+
 // Settings
 const cfg = read("js/config.js");
 check(/formEndpoint: "https:\/\/formspree\.io\/f\/[A-Za-z0-9]+"/.test(cfg) || /formEndpoint: ""/.test(cfg), "js/config.js: formEndpoint must be a Formspree https URL or empty");
