@@ -1,5 +1,4 @@
-# Service Momentum
-# Allow all reputable crawlers. Nothing here is private.
+# Service Momentum. Nothing here is private. Search engines and AI tools are welcome.
 User-agent: *
 Allow: /
 

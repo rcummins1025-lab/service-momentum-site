@@ -1,27 +1,38 @@
 {
-  "$comment": "SINGLE SOURCE OF TRUTH for the Service Momentum brand on this site. See docs/BRAND.md. To rename the product: node scripts/apply-brand.mjs --to \"New Name\" (logo artwork and the A2P SMS consent wording are never rewritten automatically).",
+  "$comment": "SINGLE SOURCE OF TRUTH for the Service Momentum brand on this site. See docs/BRAND.md. The marketing copy itself lives in src/pages.mjs.",
   "productName": "Service Momentum",
   "logo": {
     "source": "Service-Momentum-sm-mark.png (the SM logo used in the video ads)",
     "vector": "assets/sm-logo.svg",
     "favicon": "favicon.svg",
-    "icons": ["assets/apple-touch-icon.png", "assets/sm-logo-512.png"],
-    "colors": { "s": "#2C5A9F", "m": "#3285FC", "tile": "#FFFFFF" },
+    "icons": [
+      "assets/apple-touch-icon.png",
+      "assets/sm-logo-512.png"
+    ],
+    "colors": {
+      "s": "#2C5A9F",
+      "m": "#3285FC",
+      "tile": "#FFFFFF"
+    },
     "rules": "Use the SM logo as drawn, on its white rounded tile when the background is dark. Do not recolour, stretch or rebuild it. The product name beside it is HTML text."
   },
-  "tagline": "Your past customers are calling someone else.",
-  "positioningStatement": "The done-for-you Command Center for home-service businesses with repeat customers.",
-  "supportingStatement": "We load your customer book, keep every lead in one place, and show you who's due for service, with the text already written. Set up and run for you, every month.",
+  "tagline": "Get found on Google Maps and in AI answers.",
+  "positioningStatement": "A done-for-you growth system for home-service businesses running 1 to 5 trucks.",
+  "supportingStatement": "We get you found on Google Maps and in AI answers, help you win more 5-star reviews, and make sure every new lead hears back fast. Bringing back past customers is the top tier.",
   "audience": "Owner-run HVAC, mini-split, heating, plumbing and similar shops running 1 to 5 trucks. Never describe them as small.",
-  "notThis": ["a CRM you have to learn", "an ads agency", "self-serve software"],
+  "notThis": [
+    "a CRM you have to learn",
+    "self-serve software",
+    "a promise of rankings or leads"
+  ],
   "legalEntity": "T&R Growth LLC",
-  "legalEntityNote": "The legal operator. Named only on the Privacy, Terms and SMS Consent pages, in the SMS consent wording registered for A2P, and in the footer fine print.",
+  "legalEntityNote": "The legal operator. Named only on the Privacy, Terms and SMS Consent pages and in the A2P-registered SMS opt-in wording on the form.",
   "domain": "servicemomentumsystems.com",
   "siteUrl": "https://servicemomentumsystems.com",
-  "email": "hello@tnrgrowthagency.com",
+  "email": "hello@servicemomentumsystems.com",
   "smsOperationalNumber": "+1 (978) 800-2468",
   "region": "United States",
-  "endpointConfigNote": "The lead-form endpoint is NOT mirrored here. js/site-config.js is the single source of truth for formEndpoint and formEndpointMode — two copies drifted once and will again. scripts/validate.mjs fails if this file reintroduces an endpoint field.",
+  "endpointConfigNote": "The lead-form endpoint is NOT mirrored here. js/site-config.js is the single source of truth for formEndpoint and formEndpointMode \u2014 two copies drifted once and will again. scripts/validate.mjs fails if this file reintroduces an endpoint field.",
   "theme": {
     "$comment": "Taken from the Service Momentum video ads (Remotion theme.ts). Mirrored as --sm-* custom properties at the top of styles.css, which is the single source of truth for the site. Change both together.",
     "navyDeep": "#050B1D",
@@ -33,5 +44,11 @@
     "ink": "#0E1A36",
     "font": "System UI stack (SF Pro on Apple devices), Inter where installed. No web-font download.",
     "retired": "The Forge palette (charcoal #171A1F, orange #D9653B, canvas #F4F0E6) and the earlier navy/gold palette are retired. scripts/brand-lib.mjs lists the exact values and scripts/validate.mjs fails if any return to a shipped file."
+  },
+  "plans": {
+    "tier1": "$50/mo",
+    "tier2": "$150/mo",
+    "tier3": "$497/mo",
+    "setup": "from $2,000"
   }
 }

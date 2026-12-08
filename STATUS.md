@@ -1,0 +1,40 @@
+# STATUS: servicemomentumsystems.com site
+
+Updated Dec 8, 2026. Current state only.
+
+## Where things stand
+- Branch `claude/sm-site-rebuild` has a full rebuild of the site. NOT merged.
+- Merging `main` publishes the live site (GitHub Pages, CNAME servicemomentumsystems.com).
+- Live site still shows the old pages and old prices until this merges.
+- Preview (form switched off): private Claude page Ryan can open.
+
+## What the rebuild has
+- 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
+- Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (827 checks).
+- Plans: $50 / $150 / $497 a month, "Setup from $2,000". No other prices.
+- Features not live today are tagged "Included at launch".
+- Proof: Gavin's Mini Split Cleaning screenshots (top of page only, no customer data).
+- SEO: titles, descriptions, canonical, schema (ProfessionalService, Service, FAQPage, HowTo), sitemap.xml, robots.txt, llms.txt.
+- Lighthouse phone: 100 / 100 / 100 / 100 on every page (local test).
+- Form posts to Formspree (public form ID in js/config.js). Tested on a mock only.
+
+## Not live yet (marked "at launch" on the site)
+- Tier 2: instant text to new leads, review requests, monthly report.
+- Tier 3: past-customer import, Due list, win-back.
+
+## What's left
+- Ryan's OK to merge.
+- One test lead to the live form, with Ryan's OK.
+- Tier 1 "Start now" Stripe link: placeholder. Set `tier1CheckoutUrl` only after Ryan's yes.
+- tnrgrowthagency.com: switch its forward from 302 to 301 (Squarespace). Ryan's yes first.
+- Search Console: submit sitemap, Change of Address after the 301.
+- Service Momentum's own Google Business Profile.
+- Confirm hello@servicemomentumsystems.com gets mail.
+- Close old PR #8 (replaced by this one).
+
+## Risks
+- hello@servicemomentumsystems.com is not confirmed working.
+- SMS opt-in box keeps the A2P-registered wording with "T&R Growth". Changing it needs re-registration.
+- privacy, terms and sms-consent pages are unchanged (still T&R Growth and the old email).
+- Live Stripe links may still charge old prices ($49/$149/$497).
+- No public phone number, so the phone bar has no Call button.
