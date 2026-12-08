@@ -7,3 +7,6 @@ exclude:
   - docs
   - package.json
   - scripts
+  - DESIGN.md
+  - PRODUCT.md
+  - STATUS.md
