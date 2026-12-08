@@ -1,6 +1,6 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 8, 2026 (fixes after review). Current state only.
+Updated Dec 8, 2026 (domain check added). Current state only.
 
 ## Where things stand
 - PR #9 (branch `claude/sm-site-rebuild`) has a full rebuild of the site. NOT merged.
@@ -12,6 +12,17 @@ Updated Dec 8, 2026 (fixes after review). Current state only.
   skill (`.claude/`), `DESIGN.md` and `PRODUCT.md`. Merged into this branch; no page
   changes. `_config.yml` keeps all four notes/tool paths off the public site:
   `src`, `DESIGN.md`, `PRODUCT.md`, `STATUS.md` (plus `.claude`, `docs`, `scripts`).
+
+## Domain (checked Dec 8 afternoon, public DNS)
+- Nameservers for both domains are Squarespace. Cloudflare is not in front of either.
+- Apex A/AAAA are GitHub Pages' 4 + 4 addresses; www is a CNAME to rcummins1025-lab.github.io.
+- Service: https apex 200, www 301 to apex, tnrgrowthagency.com 301 to apex. No loop.
+- Service saw http://servicemomentumsystems.com return 500 with "server: Pingora".
+  Pingora is Cloudflare's proxy, and this domain doesn't use Cloudflare, so that 500
+  most likely came from the tester's own network path. Unverified: this sandbox can't
+  send plain http. Expected answer: 301 to https from "server: GitHub.com".
+- If a clean retest still shows 500, the one setting to look at is GitHub repo
+  Settings > Pages > "Enforce HTTPS" (should be ticked). No DNS change needed.
 
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
@@ -31,7 +42,6 @@ Updated Dec 8, 2026 (fixes after review). Current state only.
 - Ryan's OK to merge, after hello@ is confirmed.
 - One test lead to the live form, with Ryan's OK.
 - Tier 1 "Start now" Stripe link: placeholder. Set `tier1CheckoutUrl` only after Ryan's yes.
-- tnrgrowthagency.com: switch its forward from 302 to 301 (Squarespace). Ryan's yes first.
 - Search Console: submit sitemap, Change of Address after the 301.
 - Service Momentum's own Google Business Profile.
 - Confirm hello@servicemomentumsystems.com gets mail.
