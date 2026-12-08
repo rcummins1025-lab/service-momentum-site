@@ -1,0 +1,165 @@
+---
+name: Service Momentum
+description: Night-shift dispatch board. Deep navy, one working blue, plain system type, and real-looking examples of the owner's phone.
+colors:
+  navy-deep: "#050B1D"
+  navy: "#0A1430"
+  navy-lift: "#13224A"
+  blue: "#3B8CFF"
+  blue-ink: "#1F5FCC"
+  white: "#FFFFFF"
+  paper: "#F6F8FC"
+  ink: "#0E1A36"
+  muted: "#4A5675"
+  line: "#DCE2EE"
+  line-dark: "#26365F"
+  gold: "#F5B423"
+  green: "#1E8E5A"
+typography:
+  display:
+    fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
+    fontSize: "clamp(2.1rem, 7.2vw, 3.6rem)"
+    fontWeight: 800
+    lineHeight: 1.05
+  headline:
+    fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
+    fontSize: "clamp(1.6rem, 4.6vw, 2.4rem)"
+    fontWeight: 780
+  title:
+    fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
+    fontSize: "1.15rem"
+    fontWeight: 720
+  body:
+    fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 700
+    letterSpacing: "0.12em"
+rounded:
+  card: "14px"
+  button: "10px"
+spacing:
+  wrap: "1120px"
+  touch: "48px"
+components:
+  button-primary:
+    backgroundColor: "{colors.blue-ink}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.button}"
+    height: "48px"
+  button-on-dark:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.navy-deep}"
+    rounded: "{rounded.button}"
+    height: "48px"
+  card:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+---
+
+# Design System: Service Momentum
+
+Written by Impeccable's `document` step, done by hand from the skill's own rules
+(scan mode). Source: `styles.css` and the pages in the site rebuild (PR #9,
+branch `claude/sm-site-rebuild`, not merged yet). The live pages on `main` use
+the same navy and blue family with older token names; once PR #9 merges, this
+file matches the live site. The `.impeccable/design.json` sidecar was skipped.
+
+## 1. Overview
+
+**Creative North Star: "The Night-Shift Dispatch Board"**
+
+Dark navy like a truck cab before sunrise, one bright working blue for the
+thing you tap, and plain phone-native type. The page shows the owner what their
+own phone and Google listing will look like, using clearly labelled examples,
+then gets out of the way so they can book a call.
+
+It is not a marketing agency site. No stock photos of handshakes, no
+growth-chart hero, no buzzwords, no "AI-powered" shine.
+
+**Key Characteristics:**
+- Dark navy hero bands, light paper sections, white cards.
+- One action color (blue). Gold and green are only for stars and "done" marks.
+- System font stack, heavy weights, tight headlines, 17px body.
+- Example screens (Maps list, AI answer, text bubble) carry the story.
+
+## 2. Colors
+
+### Primary
+- **Working Blue** (#3B8CFF): the action color on dark bands; hero buttons and highlights.
+- **Blue Ink** (#1F5FCC): the action color on light sections; buttons and links.
+
+### Neutral
+- **Navy Deep** (#050B1D), **Navy** (#0A1430), **Navy Lift** (#13224A): hero, header and dark bands.
+- **Paper** (#F6F8FC) and **White** (#FFFFFF): light sections and cards.
+- **Ink** (#0E1A36) and **Muted** (#4A5675): body text on light.
+- **Line** (#DCE2EE) and **Line Dark** (#26365F): hairlines on light and dark.
+
+### Accent (small doses)
+- **Star Gold** (#F5B423): review stars only.
+- **Done Green** (#1E8E5A): check marks only.
+
+### Named Rules
+**The One Blue Rule.** Blue means "tap this". Nothing else on the page is blue
+enough to compete with the booking button.
+
+## 3. Typography
+
+**Display, headings and body:** the phone's own system font (SF Pro on iPhone,
+Roboto on Android). Guessed reason: it looks like the owner's phone, loads
+instantly and needs no font files.
+
+**Character:** plain, heavy and direct. Weight does the work, not a fancy face.
+
+### Hierarchy
+- **Display** (800, clamp 2.1rem to 3.6rem, 1.05): one per page, the hero promise.
+- **Headline** (780, clamp 1.6rem to 2.4rem): section titles.
+- **Title** (720, 1.15rem): card titles.
+- **Body** (400, 17px, 1.6): all reading text, capped near 65 characters.
+- **Label** (700, 0.8rem, 0.12em, uppercase): kickers above section titles.
+
+## 4. Layout
+
+Mobile first, built for a 390px phone. Single column, then a centered 1120px
+wrap on desktop. A fixed bottom bar on phones keeps "Book a free call" in
+thumb reach. Sections alternate navy and paper.
+
+## 5. Elevation & Depth
+
+Mostly flat. Depth comes from navy against paper, plus a soft radial blue glow
+in the hero. Cards use a thin line, not heavy shadows.
+
+## 6. Shapes
+
+Cards round at 14px, buttons at 10px, small tags fully rounded. Buttons are at
+least 48px tall.
+
+## 7. Components
+
+- **Buttons:** solid blue (Blue Ink on light, Working Blue with navy text on
+  dark), plus a ghost outline for the second choice.
+- **Example cards:** a Google Maps list with "you" highlighted, an AI answer
+  card, a text bubble. Each carries a small "Example" tag.
+- **Tier cards:** three plans; the recommended one gets a blue border and a
+  "Best place to start" flag.
+- **FAQ:** native details/summary rows.
+- **Booking form:** short form on contact page; mobile bottom bar links to it.
+
+## 8. Do's and Don'ts
+
+### Do:
+- **Do** keep one blue action per screen and make it say what happens ("Book a free call").
+- **Do** label every made-up screen as an example.
+- **Do** keep "Based in Maine" in the footer.
+- **Do** use trade words owners use (jobs, trucks, tune-ups, callbacks).
+
+### Don't:
+- **Don't** show T&R Growth, TNR or the old tnrgrowthagency.com email anywhere public.
+- **Don't** invent stats, testimonials or client logos.
+- **Don't** use purple or rainbow gradients (reads as generic AI site).
+- **Don't** shrink tags or labels below 11px.
