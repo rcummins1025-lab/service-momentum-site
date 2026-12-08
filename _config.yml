@@ -8,4 +8,6 @@ exclude:
   - package.json
   - scripts
   - src
+  - DESIGN.md
+  - PRODUCT.md
   - STATUS.md

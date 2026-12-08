@@ -8,6 +8,10 @@ Updated Dec 8, 2026 (fixes after review). Current state only.
 - Merging `main` publishes the live site (GitHub Pages, CNAME servicemomentumsystems.com).
 - Live site still shows the old pages and old prices until this merges.
 - Preview (form switched off): private Claude page Ryan can open.
+- `main` now has PR #10 (merged Dec 8 on Ryan's "merge 10"): the Impeccable design
+  skill (`.claude/`), `DESIGN.md` and `PRODUCT.md`. Merged into this branch; no page
+  changes. `_config.yml` keeps all four notes/tool paths off the public site:
+  `src`, `DESIGN.md`, `PRODUCT.md`, `STATUS.md` (plus `.claude`, `docs`, `scripts`).
 
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
