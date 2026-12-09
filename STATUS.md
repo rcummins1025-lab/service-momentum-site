@@ -27,7 +27,7 @@ Updated Dec 8, 2026 (domain check added). Current state only.
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
 - Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (849 checks, incl. no raw entities like "&amp;ldquo;").
-- Plans: $50 / $150 / $497 a month, "Setup from $2,000". No other prices.
+- Plans: $49 / $149 / $497 a month, "Setup from $2,000". No other prices.
 - Features not live today are tagged "Included at launch".
 - Proof: Gavin's Mini Split Cleaning screenshots (top of page only, no customer data).
 - SEO: titles, descriptions, canonical, schema (ProfessionalService, Service, FAQPage, HowTo), sitemap.xml, robots.txt, llms.txt.

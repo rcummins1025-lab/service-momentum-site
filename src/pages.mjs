@@ -6,7 +6,7 @@
  * - No fake stats, no fake reviews, no "AI does it all". Made-up data is
  *   always labelled "Example".
  * - Never show a client's customer data.
- * - Prices: $50 / $150 / $497 a month, "setup from $2,000". Nothing else.
+ * - Prices: $49 / $149 / $497 a month, "setup from $2,000". Nothing else.
  */
 
 export const SITE = {
@@ -33,7 +33,7 @@ const orgSchema = () => ({
   slogan: "Get found. Get reviewed. Get back to every lead first.",
   address: { "@type": "PostalAddress", addressLocality: "Kittery", addressRegion: "ME", addressCountry: "US" },
   areaServed: { "@type": "Country", name: "United States" },
-  priceRange: "$50 to $497 per month",
+  priceRange: "$49 to $497 per month",
   knowsAbout: [
     "Google Business Profile management",
     "Local SEO for home-service businesses",
@@ -79,7 +79,7 @@ var TIERS = [
     id: "tier1",
     name: "Tier 1: Website",
     short: "Website",
-    price: 50,
+    price: 49,
     blurb: "A fast website built to get calls, with hosting and upkeep included.",
     items: [
       "A fast, phone-first website built to get calls",
@@ -94,7 +94,7 @@ var TIERS = [
     id: "tier2",
     name: "Tier 2: Get Found",
     short: "Get Found",
-    price: 150,
+    price: 149,
     pick: true,
     blurb: "Everything in Tier 1, plus Google Business Profile upkeep and a text alert for every new lead. Instant lead replies, review requests and a monthly report are included at launch.",
     items: [
@@ -227,7 +227,7 @@ const HOME_FAQ = [
   },
   {
     q: "How much does it cost?",
-    a: "Plans are $50, $150 or $497 a month. Tier 1 is your website with hosting and upkeep. Tier 2 adds Google Business Profile upkeep, lead alerts, review requests and fast lead replies. Tier 3 adds the past-customer system. Setup starts at $2,000 and we quote it on the call. See the <a href=\"pricing/\">pricing page</a>."
+    a: "Plans are $49, $149 or $497 a month. Tier 1 is your website with hosting and upkeep. Tier 2 adds Google Business Profile upkeep, lead alerts, review requests and fast lead replies. Tier 3 adds the past-customer system. Setup starts at $2,000 and we quote it on the call. See the <a href=\"pricing/\">pricing page</a>."
   },
   {
     q: "Do you guarantee rankings, leads or reviews?",
@@ -425,7 +425,7 @@ const MAPS_FAQ = [
   },
   {
     q: "Which plan includes Google Business Profile upkeep?",
-    a: "Tier 2 ($150 a month) and Tier 3 ($497 a month)."
+    a: "Tier 2 ($149 a month) and Tier 3 ($497 a month)."
   }
 ];
 
@@ -737,7 +737,7 @@ const WEB_FAQ = [
   },
   {
     q: "How much is a website?",
-    a: "Tier 1 is $50 a month with hosting and upkeep included. Setup starts at $2,000 and we quote it on the call."
+    a: "Tier 1 is $49 a month with hosting and upkeep included. Setup starts at $2,000 and we quote it on the call."
   }
 ];
 
@@ -748,7 +748,7 @@ const websites = {
   title: "Websites for HVAC and Plumbing Pros | Service Momentum",
   ogTitle: "A website built to get calls",
   description:
-    "Fast, phone-first websites for home-service businesses, built to get calls and be read by Google and AI. Hosting and upkeep included from $50 a month.",
+    "Fast, phone-first websites for home-service businesses, built to get calls and be read by Google and AI. Hosting and upkeep included from $49 a month.",
   faq: WEB_FAQ,
   schema: () => [
     serviceSchema(
@@ -762,7 +762,7 @@ const websites = {
 ${pageHead("Tier 1: Website", "A website built to get calls", "Fast on phones, easy to read and built so Google and AI tools understand what you do and where. Hosting and upkeep included.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("A good home-service website loads fast on a phone, says your trade and towns in the first line, puts your phone number one tap away, and has a short quote form. We build it, host it and keep it running for $50 a month after setup.")}
+    ${answer("A good home-service website loads fast on a phone, says your trade and towns in the first line, puts your phone number one tap away, and has a short quote form. We build it, host it and keep it running for $49 a month after setup.")}
     <h2>What every site gets</h2>
     <ul class="checks">
       <li><strong>Phone-first design</strong> with call and quote buttons always in reach.</li>
@@ -774,7 +774,7 @@ ${pageHead("Tier 1: Website", "A website built to get calls", "Fast on phones, e
       <li><strong>You own your domain.</strong></li>
     </ul>
     <p>Want to see one live? <a href="${SITE.proofUrl}" rel="noopener" target="_blank">Gavin&rsquo;s Mini Split Cleaning</a> runs on a site we built.</p>
-    <p class="included">Tier 1 is <a href="${rel}pricing/">$50 a month</a>. Setup from $2,000.</p>
+    <p class="included">Tier 1 is <a href="${rel}pricing/">$49 a month</a>. Setup from $2,000.</p>
   </div>
 </section>
 ${proofBlock(rel)}
@@ -862,7 +862,7 @@ ${ctaBand(rel)}`
 const PRICE_FAQ = [
   {
     q: "How much does Service Momentum cost?",
-    a: "Tier 1 is $50 a month, Tier 2 is $150 a month and Tier 3 is $497 a month. Setup starts at $2,000 and depends on the tier and what we build. We quote it on the call."
+    a: "Tier 1 is $49 a month, Tier 2 is $149 a month and Tier 3 is $497 a month. Setup starts at $2,000 and depends on the tier and what we build. We quote it on the call."
   },
   {
     q: "Is hosting extra?",
@@ -882,10 +882,10 @@ const pricing = {
   file: "pricing/index.html",
   path: "pricing/",
   crumb: "Pricing",
-  title: "Pricing: $50, $150 or $497 a Month | Service Momentum",
+  title: "Pricing: $49, $149 or $497 a Month | Service Momentum",
   ogTitle: "Service Momentum pricing",
   description:
-    "Simple monthly plans for home-service businesses: Website $50, Get Found $150, Bring Back $497 a month. Hosting included. Setup from $2,000.",
+    "Simple monthly plans for home-service businesses: Website $49, Get Found $149, Bring Back $497 a month. Hosting included. Setup from $2,000.",
   faq: PRICE_FAQ,
   schema: () => [orgSchema()],
   body: (rel, { faqHtml }) => `
@@ -945,7 +945,7 @@ const contact = {
         <legend>What would you like?</legend>
         <label><input type="radio" name="want" value="google-check" checked /> <span><strong>Free Google check</strong> See how you look on Maps, AI answers and reviews</span></label>
         <label><input type="radio" name="want" value="call" /> <span><strong>Book a call</strong> Talk through the plans</span></label>
-        <label><input type="radio" name="want" value="tier1" /> <span><strong>Start Tier 1</strong> Website, $50 a month</span></label>
+        <label><input type="radio" name="want" value="tier1" /> <span><strong>Start Tier 1</strong> Website, $49 a month</span></label>
       </fieldset>
       <div class="field-row">
         <label class="field">Your name<input name="name" autocomplete="name" required maxlength="80" /></label>
