@@ -3,21 +3,21 @@
 > Service Momentum is a done-for-you growth system for home-service businesses running 1 to 5 trucks (HVAC and mini-split, plumbing, water heaters, boilers, electrical, chimney, septic, tree work and similar trades). We help owners get found on Google Maps and in AI answers, get more 5-star Google reviews, and reply to every new lead fast. Based in Maine, working with owners across the US.
 
 ## Plans (monthly)
-- Found, $49 a month: a fast, phone-first website with hosting, upkeep and small edits, your Google Business Profile set up right, and a text to the owner's phone for every new website lead (included at launch). The client owns their domain.
-- Growth, $149 a month: everything in Found, plus a weekly review-ask list (the owner taps to send each text from his own phone), a monthly report on leads, calls and reviews, and call and text tracking (included at launch).
-- Money List, $497 a month: everything in Growth, plus a daily tap-to-send list built from the client's past jobs: customers due for service for repeat trades, or open quotes for one-time trades. The owner taps to send each personal message from his own phone (included at launch).
+- Found, $49 a month: a fast, phone-first website with hosting and small edits, the Google Business Profile set up right, an email to the owner the moment a new lead comes in (included at launch), and the business's own review link plus a ready-to-send review request. No texts on Found.
+- Growth, $149 a month: everything in Found, plus a text to the owner's phone the moment a new lead comes in, and we ask every customer for a review after the job (both included at launch).
+- Money List, $497 a month: everything in Growth, plus we organize the customer book (notebook, spreadsheet, phone or old invoices) and text the owner each week who is due for service again (included at launch).
 - Setup is quoted on your call.
 - "Included at launch" means part of the plan and switched on once ready (texts also need carrier approval of our texting number).
 
 ## What we do not do
 - No guarantees of rankings, leads, reviews or revenue.
 - No fake or paid reviews, no review gating, no discounts traded for reviews.
-- We never text a client's customers for them. The owner taps to send from his own phone.
-- No dashboard or login for clients. Texts come to the owner's phone.
-- Not a CRM. Clients keep Jobber, Housecall Pro, QuickBooks or whatever they use.
+- No sales texts to a client's customers. The only message we send customers is a review ask after the job, on Growth and Money List. Leads and due lists go to the owner, who reaches out personally.
+- No app, dashboard or login for clients. Everything happens by text with the owner.
+- Not a CRM. Clients keep whatever they use today.
 
-## Proof
-- Partnered with Gavin's Mini Split Cleaning in Maine, where the system runs every day: https://www.gavinsminisplitcleaning.com
+## Example of our work
+- A live client site we built and run: https://www.gavinsminisplitcleaning.com
 
 ## Pages
 - [Home](https://servicemomentumsystems.com/): overview, plans, review playbook, FAQ

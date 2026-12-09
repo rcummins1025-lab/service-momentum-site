@@ -145,9 +145,13 @@ least 48px tall.
   dark), plus a ghost outline for the second choice.
 - **Hero phone:** an example phone showing a new-lead text dropping in (the one
   motion on the site, off for reduced motion) over a Google Maps list with
-  "Your Business Name" first, plus an AI answer card. Each carries an "Example" tag.
+  "Your Business Name" first, labeled "Example: the Growth plan on your phone".
+  The AI answer card sits below the phone and never covers the map list.
+  Each part carries an "Example" tag.
 - **What we do board:** four full-width link rows with a hairline between them.
-- **Proof band:** navy, Gavin's real site in a browser frame plus the phone view.
+- **Proof band:** one short navy section low on the home page, "See it running
+  for a real shop", with one browser-frame screenshot and a link. No proof in the
+  hero, no logos, counts, testimonials or stats.
 - **Tier cards:** three plans; the recommended one gets a blue border and a
   "Best place to start" flag.
 - **FAQ:** native details/summary rows.
