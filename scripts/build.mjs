@@ -152,6 +152,7 @@ function render(page) {
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="${rel}assets/apple-touch-icon.png" />
+<link rel="preload" href="${rel}assets/fonts/barlow-semi-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="${rel}styles.css" />
 <script type="application/ld+json">${ld}</script>
 </head>
@@ -185,7 +186,6 @@ const LEGAL = [
   schema: () => [{ "@type": "WebPage", name: l.h1, url: urlFor(l.file), publisher: { "@type": "Organization", name: "Service Momentum", url: SITE.url + "/" } }],
   body: () => `<section class="page-head page-head-tight">
   <div class="wrap narrow">
-    <p class="kicker">Legal</p>
     <h1>${l.h1}</h1>
     <p class="lead">Last updated: ${LEGAL_UPDATED}</p>
   </div>

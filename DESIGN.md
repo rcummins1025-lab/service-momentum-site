@@ -17,14 +17,14 @@ colors:
   green: "#1E8E5A"
 typography:
   display:
-    fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
-    fontSize: "clamp(2.1rem, 7.2vw, 3.6rem)"
+    fontFamily: "'Barlow Semi Condensed', 'Arial Narrow', sans-serif"
+    fontSize: "clamp(2.6rem, 9.6vw, 4.6rem)"
     fontWeight: 800
-    lineHeight: 1.05
+    lineHeight: 0.98
   headline:
-    fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
-    fontSize: "clamp(1.6rem, 4.6vw, 2.4rem)"
-    fontWeight: 780
+    fontFamily: "'Barlow Semi Condensed', 'Arial Narrow', sans-serif"
+    fontSize: "clamp(2rem, 5.6vw, 3rem)"
+    fontWeight: 800
   title:
     fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
     fontSize: "1.15rem"
@@ -110,18 +110,18 @@ enough to compete with the booking button.
 
 ## 3. Typography
 
-**Display, headings and body:** the phone's own system font (SF Pro on iPhone,
-Roboto on Android). Guessed reason: it looks like the owner's phone, loads
-instantly and needs no font files.
-
-**Character:** plain, heavy and direct. Weight does the work, not a fancy face.
+**Display and headlines:** Barlow Semi Condensed 800 (SIL Open Font License),
+self-hosted in `assets/fonts/`, latin only, the 800 file preloaded. It reads
+like lettering on a truck door or a road sign: sturdy, plain, made for trades.
+**Body, labels and buttons:** the phone's own system font (SF Pro on iPhone,
+Roboto on Android). It loads instantly and looks like the owner's phone.
 
 ### Hierarchy
-- **Display** (800, clamp 2.1rem to 3.6rem, 1.05): one per page, the hero promise.
-- **Headline** (780, clamp 1.6rem to 2.4rem): section titles.
-- **Title** (720, 1.15rem): card titles.
-- **Body** (400, 17px, 1.6): all reading text, capped near 65 characters.
-- **Label** (700, 0.8rem, 0.12em, uppercase): kickers above section titles.
+- **Display** (800, clamp 2.6rem to 4.6rem, 0.98): one per page, the hero promise.
+- **Headline** (800, clamp 2rem to 3rem): section titles. Board rows and plan prices use the same face.
+- **Title** (system, 720, 1.15rem): card titles.
+- **Body** (system, 400, 17px, 1.6): reading text, capped near 65 characters.
+- No eyebrow labels above headings (removed Dec 9). The heading carries itself.
 
 ## 4. Layout
 
@@ -143,8 +143,11 @@ least 48px tall.
 
 - **Buttons:** solid blue (Blue Ink on light, Working Blue with navy text on
   dark), plus a ghost outline for the second choice.
-- **Example cards:** a Google Maps list with "you" highlighted, an AI answer
-  card, a text bubble. Each carries a small "Example" tag.
+- **Hero phone:** an example phone showing a new-lead text dropping in (the one
+  motion on the site, off for reduced motion) over a Google Maps list with
+  "Your Business Name" first, plus an AI answer card. Each carries an "Example" tag.
+- **What we do board:** four full-width link rows with a hairline between them.
+- **Proof band:** navy, Gavin's real site in a browser frame plus the phone view.
 - **Tier cards:** three plans; the recommended one gets a blue border and a
   "Best place to start" flag.
 - **FAQ:** native details/summary rows.

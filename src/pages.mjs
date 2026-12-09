@@ -156,17 +156,17 @@ function ctaBand(rel, title = "See how you look on Google today", text = "On a f
 }
 
 function proofBlock(rel) {
-  return `<section class="band proof" id="proof">
+  return `<section class="band proof band-ink" id="proof">
   <div class="wrap proof-grid">
     <div class="proof-copy">
-      <p class="kicker">Proof, not promises</p>
       <h2>Partnered with Gavin&rsquo;s Mini Split Cleaning in Maine, where the system runs every day.</h2>
       <p>Gavin cleans mini-splits across York County, Maine and the New Hampshire Seacoast. We built and run his website and the system behind it. It is the same system we set up for you.</p>
-      <p><a class="link-arrow" href="${SITE.proofUrl}" rel="noopener" target="_blank">See Gavin&rsquo;s live site</a></p>
+      <p><a class="link-arrow light" href="${SITE.proofUrl}" rel="noopener" target="_blank">See Gavin&rsquo;s live site</a></p>
       <p class="fine">These are screenshots of Gavin&rsquo;s public website. We never show a client&rsquo;s customer data.</p>
     </div>
     <div class="proof-shots">
       <a href="${SITE.proofUrl}" rel="noopener" target="_blank" class="shot shot-desk" aria-label="Gavin's Mini Split Cleaning website, opens in a new tab">
+        <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>gavinsminisplitcleaning.com</span></span>
         <img src="${rel}assets/proof/gavin-desktop.webp" srcset="${rel}assets/proof/gavin-desktop-632.webp 632w, ${rel}assets/proof/gavin-desktop.webp 1200w" sizes="(max-width: 760px) 92vw, 560px" width="1200" height="760" loading="lazy" decoding="async" alt="Screenshot of the Gavin's Mini-Split Cleaning website on a computer: the headline reads Professional mini-split cleaning in York County, Maine and the NH Seacoast, with prices, a Request a Cleaning button and a photo of a unit being cleaned." />
       </a>
       <a href="${SITE.proofUrl}" rel="noopener" target="_blank" class="shot shot-phone" aria-label="Gavin's Mini Split Cleaning website on a phone, opens in a new tab">
@@ -180,7 +180,6 @@ function proofBlock(rel) {
 function pageHead(kicker, h1, lead, rel, extra = "") {
   return `<section class="page-head">
   <div class="wrap narrow">
-    <p class="kicker">${kicker}</p>
     <h1>${h1}</h1>
     <p class="lead">${lead}</p>
     <div class="btn-row">
@@ -278,32 +277,38 @@ const home = {
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">For home-service owners running 1 to 5 trucks</p>
-      <h1>Get found on Google Maps and in AI answers.</h1>
-      <p class="lead">A done-for-you growth system. We get your business showing up where people search, help you win more 5-star reviews, and make sure every new lead hears back fast. You keep running jobs.</p>
+      <h1>Get found on Google Maps and in AI&nbsp;answers.</h1>
+      <p class="lead">Done for you, for home-service shops running 1 to 5 trucks. We get your business showing up where people search, help you win more 5-star reviews, and make sure every new lead hears back fast.</p>
       <div class="btn-row">
         <a class="btn btn-big" href="contact.html?want=google-check">Get your free Google check</a>
         <a class="btn btn-big btn-ghost-light" href="contact.html?want=call">Book a free call</a>
       </div>
       <p class="hero-note">15 minutes. We show you how you look next to the shops near you. No pressure.</p>
+      <a class="hero-proof" href="#proof">
+        <img src="assets/proof/gavin-phone-thumb.webp" width="56" height="56" alt="" />
+        <span><strong>Running every day at Gavin&rsquo;s Mini Split Cleaning</strong> in York County, Maine. See the real site</span>
+      </a>
     </div>
-    <div class="hero-art" aria-label="Examples of what we work on, with made-up businesses">
-      <div class="card-x card-maps">
-        <p class="card-top"><span class="pin" aria-hidden="true"></span> heating repair near me ${EXAMPLE}</p>
-        <ol class="maps-list">
-          <li class="you"><strong>Your Business Name</strong><span class="stars" aria-hidden="true">★★★★★</span><span class="muted">Open now · Heating contractor</span><span class="chip">Call</span></li>
-          <li><strong>Other Heating Co.</strong><span class="stars dim" aria-hidden="true">★★★★☆</span><span class="muted">Closes 5 PM</span></li>
-          <li><strong>Another HVAC Shop</strong><span class="stars dim" aria-hidden="true">★★★☆☆</span><span class="muted">Hours not listed</span></li>
-        </ol>
+    <div class="hero-art">
+      <div class="phone" role="img" aria-label="Example of an owner's phone with made-up businesses: a Google Maps search for heating repair near me with Your Business Name listed first, and a text about a new lead.">
+        <div class="phone-screen" aria-hidden="true">
+          <div class="notif">
+            <span class="notif-app">SM</span>
+            <span class="notif-body"><span class="notif-top">Text &middot; now ${EXAMPLE}</span>New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</span>
+          </div>
+          <div class="maps-search"><span class="pin"></span>heating repair near me ${EXAMPLE}</div>
+          <div class="maps-map"></div>
+          <ol class="maps-list">
+            <li class="you"><strong>Your Business Name</strong><span class="stars">★★★★★</span><span class="muted">Open now &middot; Heating contractor</span><span class="chip">Call</span></li>
+            <li><strong>Other Heating Co.</strong><span class="stars dim">★★★★☆</span><span class="muted">Closes 5 PM</span></li>
+            <li><strong>Another HVAC Shop</strong><span class="stars dim">★★★☆☆</span><span class="muted">Hours not listed</span></li>
+          </ol>
+        </div>
       </div>
       <div class="card-x card-ai">
         <p class="card-top"><span class="spark" aria-hidden="true"></span> AI answer ${EXAMPLE}</p>
         <p class="ai-q">Who cleans mini-splits near me?</p>
         <p class="ai-a"><strong>Your Business Name</strong> is a well-reviewed local option. They list mini-split cleaning, the towns they serve and their prices on their site&hellip;</p>
-      </div>
-      <div class="card-x card-text">
-        <p class="card-top"><span class="dot" aria-hidden="true"></span> Text to your phone, 8:02 PM ${EXAMPLE}</p>
-        <p class="bubble bubble-in">New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</p>
       </div>
     </div>
   </div>
@@ -312,27 +317,14 @@ const home = {
 <section class="band" id="leads">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">What we do</p>
       <h2>Four things that decide who gets the call</h2>
       <p>When someone needs a plumber or a heating tech, they search, read reviews and call the first business that looks right and answers. We work on all four for you.</p>
     </div>
-    <ol class="pillars">
-      <li>
-        <h3><a href="google-maps/">Show up on Google Maps</a></h3>
-        <p>Most local jobs start on the map. We keep your Google Business Profile complete and current: services, towns, hours, photos and posts.</p>
-      </li>
-      <li>
-        <h3><a href="ai-search/">Show up in AI answers</a></h3>
-        <p>People now ask ChatGPT and Google AI who to call. We make your business easy for these tools to find, read and trust.</p>
-      </li>
-      <li>
-        <h3><a href="google-reviews/">Get more 5-star reviews</a></h3>
-        <p>Happy customers forget to post. We make asking easy, right after the job, with one tap to your review page. Never bought, never traded.</p>
-      </li>
-      <li>
-        <h3><a href="speed-to-lead/">Reply to every lead fast</a></h3>
-        <p>Every new website lead is texted to your phone in seconds, with their name, number and the job. Tap to call back. ${LAUNCH}</p>
-      </li>
+    <ol class="board">
+      <li><a class="board-row" href="google-maps/"><h3>Show up on Google&nbsp;Maps</h3><p>Most local jobs start on the map. We keep your Google Business Profile complete and current: services, towns, hours, photos and posts.</p></a></li>
+      <li><a class="board-row" href="ai-search/"><h3>Show up in AI answers</h3><p>People now ask ChatGPT and Google AI who to call. We make your business easy for these tools to find, read and trust.</p></a></li>
+      <li><a class="board-row" href="google-reviews/"><h3>Get more 5-star reviews</h3><p>Happy customers forget to post. We make asking easy, right after the job, with one tap to your review page. Never bought, never traded.</p></a></li>
+      <li><a class="board-row" href="speed-to-lead/"><h3>Reply to every lead fast</h3><p>Every new website lead is texted to your phone in seconds, with their name, number and the job. Tap to call back. ${LAUNCH}</p></a></li>
     </ol>
   </div>
 </section>
@@ -342,7 +334,6 @@ ${proofBlock(rel)}
 <section class="band" id="done-for-you">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">How it works</p>
       <h2>Done for you, in three steps</h2>
     </div>
     <ol class="steps">
@@ -356,7 +347,6 @@ ${proofBlock(rel)}
 <section class="band band-paper" id="pricing">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Pricing</p>
       <h2>Three plans. Start small, add more later.</h2>
       <p>Every plan includes your website and hosting. <a href="pricing/">Compare the plans in detail</a>.</p>
     </div>
@@ -367,7 +357,6 @@ ${proofBlock(rel)}
 <section class="band" id="reviews">
   <div class="wrap review-grid">
     <div>
-      <p class="kicker">The honest review playbook</p>
       <h2>How to get more 5-star reviews without breaking Google&rsquo;s rules</h2>
       <p>Most happy customers will leave a review if you ask at the right moment and make it one tap. Here is the playbook we set up for you.</p>
       <p><a class="link-arrow" href="google-reviews/">Read the full review playbook</a></p>
@@ -385,7 +374,6 @@ ${proofBlock(rel)}
 <section class="band band-ink" id="between-jobs">
   <div class="wrap split">
     <div>
-      <p class="kicker">Money List</p>
       <h2>Your past customers are your easiest next jobs</h2>
     </div>
     <div>
@@ -398,7 +386,6 @@ ${proofBlock(rel)}
 <section class="band" id="faq">
   <div class="wrap narrow">
     <div class="section-head">
-      <p class="kicker">FAQ</p>
       <h2>Straight answers</h2>
     </div>
     ${faqHtml(HOME_FAQ)}
@@ -897,7 +884,6 @@ const pricing = {
   body: (rel, { faqHtml }) => `
 <section class="page-head">
   <div class="wrap narrow center">
-    <p class="kicker">Pricing</p>
     <h1>Simple monthly plans</h1>
     <p class="lead">Every plan includes your website and hosting. Start with what you need and add more later.</p>
   </div>
@@ -938,9 +924,8 @@ const contact = {
   body: () => `
 <section class="page-head page-head-tight">
   <div class="wrap narrow">
-    <p class="kicker">Free, 15 minutes</p>
     <h1>Book a free call</h1>
-    <p class="lead">Tell us a little about your business and we will reach out to set a time. On the call we pull up how you look on Google Maps, in AI answers and in reviews, next to the shops near you.</p>
+    <p class="lead">It&rsquo;s free and takes 15 minutes. Tell us a little about your business and we will reach out to set a time. On the call we pull up how you look on Google Maps, in AI answers and in reviews, next to the shops near you.</p>
   </div>
 </section>
 <section class="band band-form">
