@@ -1,6 +1,6 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 9, 2026 evening (PR #9 fixes, then Service review fixes). Current state only.
+Updated Dec 9, 2026 night (PR #9 fixes, Service review fixes, no pills pass). Current state only.
 
 ## Where things stand
 - PR #9 (`claude/sm-site-rebuild`): full rebuild. NOT merged; live site is old. Hold merge until hello@ gets mail.
@@ -18,6 +18,7 @@ Updated Dec 9, 2026 evening (PR #9 fixes, then Service review fixes). Current st
 - Gavin: no proof in the hero. One short "See it running for a real shop" section lower on home,
   one screenshot, link opens in a new tab. Removed from the websites page; one line in llms.txt.
 - Lighthouse phone (local) home 100/100/100/100, LCP 1.2 s, CLS 0.
+- No pills, glows, blur or sparkle icons (Service, Dec 9). "Example" is plain uppercase text; not-live items say "(at launch)" in plain text.
 
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
@@ -29,11 +30,9 @@ Updated Dec 9, 2026 evening (PR #9 fixes, then Service review fixes). Current st
 - Plan wording (Ryan, Dec 9): Found = website, Google profile, lead EMAIL (no texts), own review link
   + ready-to-send review request. Growth = + lead text to the owner, we ask every customer for a review
   after the job. Money List = + we organize the customer book, weekly text of who is due again.
-- Review ask wording names Growth AND Money List everywhere (Service review, Dec 9).
-- LinkedIn sameAs in schema held: waits on Ryan confirming the company page is his.
+- Review ask names Growth AND Money List. Reviews copy says only the review link and request are set up on day one.
 - No app, dashboard, login or calendar for clients. Everything happens by text with the owner.
   Validate fails if "Tier 1/2/3", "dashboard" promises, or "instant text to the lead" come back.
-- Features not live today are tagged "Included at launch".
 - SEO: titles, descriptions, canonical, schema (ProfessionalService, Service, FAQPage, HowTo), sitemap.xml, robots.txt, llms.txt.
 - Form posts to Formspree (public form ID in js/config.js). Tested on a mock only.
 - Found "Start now" Stripe link is a placeholder until Ryan's yes.
@@ -44,7 +43,7 @@ Updated Dec 9, 2026 evening (PR #9 fixes, then Service review fixes). Current st
 - Money List: customer book organizing and the weekly due text. (The in-app Due list is live for Gavin.)
 
 ## What's left
-- Ryan's OK to merge, after hello@ is confirmed.
+- Ryan's OK to merge, after hello@ is confirmed. LinkedIn sameAs held until Ryan says the page is his.
 - One test lead to the live form, with Ryan's OK.
 - Search Console: submit sitemap, Change of Address after the 301.
 - Service Momentum's own Google Business Profile.

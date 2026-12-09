@@ -2,7 +2,7 @@
  * Every word on the marketing pages lives here. scripts/build.mjs turns it
  * into HTML. Rules (from docs/OPERATOR.md and Ryan, Dec 7 2026):
  * - Claim only what is live today. Anything not live yet is tagged with
- *   LAUNCH ("Included at launch").
+ *   LAUNCH, plain text "(at launch)", no pill.
  * - No fake stats, no fake reviews, no "AI does it all". Made-up data is
  *   always labelled "Example".
  * - Never show a client's customer data.
@@ -15,7 +15,7 @@ export const SITE = {
   proofUrl: "https://www.gavinsminisplitcleaning.com"
 };
 
-const LAUNCH = `<span class="tag tag-launch">Included at launch</span>`;
+const LAUNCH = `<span class="at-launch">(at launch)</span>`;
 const EXAMPLE = `<span class="tag tag-example">Example</span>`;
 
 const ORG_ID = SITE.url + "/#org";
@@ -135,7 +135,7 @@ function tierCards(rel, headingLevel = "h3") {
   ).join("")}</div>
 <p class="tier-note"><strong>Setup is quoted on your call.</strong> It depends on what we build for you.</p>
 <p class="tier-note">There is no app, dashboard or login. Everything happens by text with you, the owner. On Found, new leads come by email.</p>
-<p class="tier-note"><span class="tag tag-launch">Included at launch</span> means it is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once the phone carriers approve our texting number. On the call we tell you exactly what is on today.</p>`;
+<p class="tier-note">Anything marked (at launch) is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once the phone carriers approve our texting number. On the call we tell you exactly what is on today.</p>`;
 }
 
 function ctaBand(rel, title = "See how you look on Google today", text = "On a free 15-minute call we pull up your business on Google Maps, in AI answers and in reviews, next to the shops near you. You leave with a short list of fixes, whether you work with us or not.") {
@@ -295,7 +295,7 @@ const home = {
         </div>
       </div>
       <div class="card-x card-ai">
-        <p class="card-top"><span class="spark" aria-hidden="true"></span> AI answer ${EXAMPLE}</p>
+        <p class="card-top">AI answer ${EXAMPLE}</p>
         <p class="ai-q">Who cleans mini-splits near me?</p>
         <p class="ai-a"><strong>Your Business Name</strong> is a well-reviewed local option. They list mini-split cleaning, the towns they serve and their prices on their site&hellip;</p>
       </div>
@@ -345,12 +345,13 @@ const home = {
   <div class="wrap review-grid">
     <div>
       <h2>How to get more 5-star reviews without breaking Google&rsquo;s rules</h2>
+      <p>Your review link and a ready-to-send request are set up the day your site goes live. On Growth and Money List, asking every customer for you starts at launch.</p>
       <p>Most happy customers will leave a review if you ask at the right moment and make it one tap. Here is the playbook we set up for you.</p>
       <p><a class="link-arrow" href="google-reviews/">Read the full review playbook</a></p>
     </div>
     <ol class="playbook">
       <li><strong>Ask at the end of the job,</strong> when they can see the clean unit or the fixed leak.</li>
-      <li><strong>Send one tap to your review page</strong> the same day. Every plan gets a ready-to-send request, and on Growth and Money List we send the ask for you. ${LAUNCH}</li>
+      <li><strong>Send one tap to your review page</strong> the same day. Every plan gets a ready-to-send request, and on Growth and Money List we send the ask for you.</li>
       <li><strong>Ask every customer,</strong> not only the ones you think are happy. Google does not allow picking.</li>
       <li><strong>Never pay, discount or trade</strong> for a review. Ask for it on its own.</li>
       <li><strong>Reply to every review,</strong> good or bad, in a few days.</li>
@@ -611,10 +612,10 @@ ${pageHead("The honest review playbook", "How to get more 5-star Google reviews"
       <li>Find and set up your one-tap Google review link.</li>
       <li>Add a review link to your website.</li>
       <li>Write your ready-to-send review request.</li>
-      <li>On Growth and Money List, ask every customer for a review after the job. ${LAUNCH}</li>
+      <li>On Growth and Money List, ask every customer for a review after the job.</li>
       <li>Set up your Google Business Profile right.</li>
     </ul>
-    <p class="included">Your review link and request are in <a href="${rel}pricing/">every plan</a>. Asking every customer for you is in Growth and Money List.</p>
+    <p class="included">Your review link and request are in <a href="${rel}pricing/">every plan</a> and are set up the day your site goes live. Asking every customer for you is in Growth and Money List and starts at launch.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -844,7 +845,7 @@ const PRICE_FAQ = [
     a: "No. Hosting is included in every plan. You own your domain."
   },
   {
-    q: "What does “Included at launch” mean?",
+    q: "What does “at launch” mean?",
     a: "It is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once the phone carriers approve our texting number. On the call we tell you exactly what is on today."
   },
   {

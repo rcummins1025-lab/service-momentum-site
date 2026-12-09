@@ -131,12 +131,13 @@ thumb reach. Sections alternate navy and paper.
 
 ## 5. Elevation & Depth
 
-Mostly flat. Depth comes from navy against paper, plus a soft radial blue glow
-in the hero. Cards use a thin line, not heavy shadows.
+Flat. Depth comes from navy against paper. No glows, blur or sparkle icons
+(removed Dec 9). Cards use a thin line, not heavy shadows.
 
 ## 6. Shapes
 
-Cards round at 14px, buttons at 10px, small tags fully rounded. Buttons are at
+Cards round at 14px, buttons at 10px. No pill tags or badges: "Example" is plain
+uppercase text and "(at launch)" is plain body text (Dec 9). Buttons are at
 least 48px tall.
 
 ## 7. Components
