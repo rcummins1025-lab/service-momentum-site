@@ -85,7 +85,7 @@ for (const f of marketing) {
   if (f.includes("/") && f !== "pricing/index.html") check(types.includes("Service") && types.includes("BreadcrumbList"), `${f}: needs Service + BreadcrumbList schema`);
   // Honest copy
   const prices = [...t.matchAll(/\$\s?\d[\d,]*\d|\$\d/g)].map((m) => m[0].replace(/\s/g, ""));
-  for (const p of prices) check(["$50", "$150", "$497", "$2,000"].includes(p), `${f}: price ${p} is not an approved price`);
+  for (const p of prices) check(["$49", "$149", "$497", "$2,000"].includes(p), `${f}: price ${p} is not an approved price`);
   for (const bad of [/\bwe guarantee\b|guaranteed (results|leads|rankings|jobs|reviews)/i, /\b(10x|#1 ranking|rank #1|first page guaranteed)\b/i, /AI does (it )?all/i, /database reactivation/i, /\bsmall business(es)?\b/i, /\b\d{2,3}% (more|increase|of (owners|customers|leads))\b/i, /most popular/i, /trusted by \d/i]) {
     check(!bad.test(t), `${f}: banned claim ${bad}`);
   }
@@ -133,7 +133,7 @@ const sm = read("sitemap.xml");
 for (const f of [...marketing, ...LEGAL]) check(sm.includes(`<loc>${urlOf(f)}</loc>`), `sitemap.xml: missing ${urlOf(f)}`);
 check(read("robots.txt").includes(`Sitemap: ${SITE}/sitemap.xml`), "robots.txt: sitemap line");
 const llms = read("llms.txt");
-check(llms.startsWith("# Service Momentum") && llms.includes("$50") && llms.includes("$497") && !/T&R|TNR/.test(llms), "llms.txt: summary, prices, no T&R");
+check(llms.startsWith("# Service Momentum") && llms.includes("$49") && llms.includes("$497") && !/T&R|TNR/.test(llms), "llms.txt: summary, prices, no T&R");
 check(read("CNAME").trim() === "servicemomentumsystems.com", "CNAME must stay servicemomentumsystems.com");
 
 console.log(`\n${oks} checks passed, ${fails} failed\n`);

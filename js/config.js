@@ -4,7 +4,7 @@
  *   ""         -> the form sends nothing and tells the visitor to email us.
  *   "https://" -> the form POSTs here and shows the real result.
  * formEndpointMode: "formspree" (FormData) or "json".
- * tier1CheckoutUrl: the Stripe payment link for Tier 1 ($50 a month).
+ * tier1CheckoutUrl: the Stripe payment link for Tier 1 ($49 a month).
  *   ""         -> "Start now" opens the form with Tier 1 picked (safe default).
  *   Set it only after Ryan OKs the live Stripe link. It must start with
  *   https://buy.stripe.com/ or the site ignores it.
