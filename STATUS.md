@@ -1,8 +1,15 @@
 # STATUS
 
-Last updated: 2026-12-08 (Impeccable design setup PR opened; NOT merged)
+Last updated: 2026-12-09 (skills and connectors audit posted on issue #13)
 
-## Latest task: Impeccable design skill + design notes (branch `claude/impeccable-setup`)
+## Latest task: skills and connectors audit (Dec 9, notes only)
+- Audit with proof and Use now / Later / Skip picks is a comment on issue #13
+  (Service notes). Nothing installed, connected or changed.
+- Only skill wired in here: Impeccable (`.claude/skills/impeccable/` + hook).
+  The SEO, copywriting and audit skills are saved in the project folder only,
+  not in this repo. Copying them in waits on Ryan's yes, after PR #9 merges.
+
+## Earlier: Impeccable setup (PR #10, merged Dec 8)
 
 ### What changed
 - Added the Impeccable design skill (v4.13.2) for Claude Code at project scope:
@@ -13,7 +20,7 @@ Last updated: 2026-12-08 (Impeccable design setup PR opened; NOT merged)
 - No page, style, form, tracking or DNS changes. No design fixes applied.
 
 ### Merged or not
-- NOT merged. Waiting on Ryan's OK. Marked "ready for Service review".
+- Merged Dec 8 (PR #10, c7c3fe3).
 
 ### What's left
 - Ryan picks which design findings to fix (list is in the PR description).
