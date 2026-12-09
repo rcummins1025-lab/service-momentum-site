@@ -1,14 +1,13 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 9, 2026 night (PR #9 fixes, Service review fixes, no pills pass). Current state only.
+Updated Dec 9, 2026 night (PR #9 fixes, Service reviews, no pills, one launch phrase). Current state only.
 
 ## Where things stand
 - PR #9 (`claude/sm-site-rebuild`): full rebuild. NOT merged; live site is old. Hold merge until hello@ gets mail.
 - Merging `main` publishes the live site (GitHub Pages). Preview with the form off: private Claude page.
 
 ## Domain and tools
-- Tool advice (skills and MCP servers) given to Ryan Dec 9 in chat. Nothing installed or connected.
-- Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex (Dec 8). Detail in docs/status-history.md.
+- Tool advice given Dec 9, nothing installed. Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex (Dec 8). Detail in docs/status-history.md.
 
 ## Design (Dec 9)
 - Headlines: Barlow Semi Condensed 800, self-hosted (~31 KB). Body: system font. No eyebrow labels.
@@ -18,7 +17,9 @@ Updated Dec 9, 2026 night (PR #9 fixes, Service review fixes, no pills pass). Cu
 - Gavin: no proof in the hero. One short "See it running for a real shop" section lower on home,
   one screenshot, link opens in a new tab. Removed from the websites page; one line in llms.txt.
 - Lighthouse phone (local) home 100/100/100/100, LCP 1.2 s, CLS 0.
-- No pills, glows, blur or sparkle icons (Service, Dec 9). "Example" is plain uppercase text; not-live items say "(at launch)" in plain text.
+- No pills, glows, blur, sparkle icons or filled number squares (Service, Dec 9). "Example" is plain uppercase, one label on the hero phone.
+- One launch phrase everywhere: "(at launch)" on every not-live item, schema and llms.txt too. Validate fails on "Included at launch" or "many owners".
+- Home phone: bottom button bar stays tucked while the hero buttons show, so it never covers the phone on the first screen.
 
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
@@ -52,8 +53,7 @@ Updated Dec 9, 2026 night (PR #9 fixes, Service review fixes, no pills pass). Cu
 - hello@servicemomentumsystems.com is not confirmed working.
 - SMS opt-in box now reads "Service Momentum (T&R Growth LLC)" instead of the registered
   "T&R Growth / ServiceMomentum". Carriers may want the campaign's opt-in text updated to match. Ryan decides before merge.
-- Legal pages still use hello@tnrgrowthagency.com until hello@servicemomentumsystems.com is confirmed.
-- Sample texts on sms-consent quote the real sent text, which still names T&R Growth LLC.
+- Legal pages still use hello@tnrgrowthagency.com until hello@servicemomentumsystems.com is confirmed. Sample texts on sms-consent still name T&R Growth LLC.
 - Growth "we ask every customer for a review" means WE contact customers. Old copy said we never do.
   How the ask is sent (which number, carrier approval) is not decided or built.
 - No public phone number, so no Call button and no number on the first screen (the website playbook wants one).

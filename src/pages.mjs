@@ -80,7 +80,7 @@ var TIERS = [
     name: "Found",
     short: "Found",
     price: 49,
-    blurb: "Your website, your Google profile set up right, an email the moment a new lead comes in, and your own review link. No texts on Found.",
+    blurb: "Your website, your Google profile set up right, an email the moment a new lead comes in (at launch), and your own review link. No texts on Found.",
     items: [
       "A fast, phone-first website, with hosting and small edits included",
       "Your Google Business Profile set up right",
@@ -95,7 +95,7 @@ var TIERS = [
     short: "Growth",
     price: 149,
     pick: true,
-    blurb: "Everything in Found, plus a text to your phone the moment a new lead comes in, and we ask every customer for a review after the job.",
+    blurb: "Everything in Found, plus a text to your phone the moment a new lead comes in, and we ask every customer for a review after the job (both at launch).",
     items: [
       "Everything in Found",
       `A text to your phone the moment a new lead comes in ${LAUNCH}`,
@@ -108,7 +108,7 @@ var TIERS = [
     name: "Money List",
     short: "Money List",
     price: 497,
-    blurb: "Everything in Growth, plus we organize your customer book and text you each week who is due for service again.",
+    blurb: "Everything in Growth, plus we organize your customer book and text you each week who is due for service again (both at launch).",
     items: [
       "Everything in Growth",
       `We organize your customer book: notebook, spreadsheet, phone or old invoices ${LAUNCH}`,
@@ -218,7 +218,7 @@ const HOME_FAQ = [
   },
   {
     q: "How much does it cost?",
-    a: "Plans are $49, $149 or $497 a month. Found ($49) is your website, your Google profile set up right, an email the moment a new lead comes in, and your own review link with a ready-to-send review request. Growth ($149) adds a text to your phone for every new lead, and we ask every customer for a review after the job. Money List ($497) adds your customer book organized and a weekly text of who is due for service again. Setup is quoted on your call. See the <a href=\"pricing/\">pricing page</a>."
+    a: "Plans are $49, $149 or $497 a month. Found ($49) is your website, your Google profile set up right, an email the moment a new lead comes in (at launch), and your own review link with a ready-to-send review request. Growth ($149) adds a text to your phone for every new lead, and we ask every customer for a review after the job (both at launch). Money List ($497) adds your customer book organized and a weekly text of who is due for service again (both at launch). Setup is quoted on your call. See the <a href=\"pricing/\">pricing page</a>."
   },
   {
     q: "Do you guarantee rankings, leads or reviews?",
@@ -226,7 +226,7 @@ const HOME_FAQ = [
   },
   {
     q: "Do you contact my customers?",
-    a: "Only to ask for a review. On Growth and Money List, we ask every customer for a review after the job. Everything else comes to you, the owner, and you reach out to your customers yourself. Review asks are included at launch."
+    a: "Only to ask for a review. On Growth and Money List, we ask every customer for a review after the job (at launch). Everything else comes to you, the owner, and you reach out to your customers yourself."
   },
   {
     q: "Do I own my website and domain?",
@@ -283,9 +283,9 @@ const home = {
         <div class="phone-screen" aria-hidden="true">
           <div class="notif">
             <span class="notif-app">SM</span>
-            <span class="notif-body"><span class="notif-top">Text &middot; now ${EXAMPLE}</span>New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</span>
+            <span class="notif-body"><span class="notif-top">Text &middot; now</span>New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</span>
           </div>
-          <div class="maps-search"><span class="pin"></span>heating repair near me ${EXAMPLE}</div>
+          <div class="maps-search"><span class="pin"></span>heating repair near me</div>
           <div class="maps-map"></div>
           <ol class="maps-list">
             <li class="you"><strong>Your Business Name</strong><span class="stars">★★★★★</span><span class="muted">Open now &middot; Heating contractor</span><span class="chip">Call</span></li>
@@ -351,7 +351,7 @@ const home = {
     </div>
     <ol class="playbook">
       <li><strong>Ask at the end of the job,</strong> when they can see the clean unit or the fixed leak.</li>
-      <li><strong>Send one tap to your review page</strong> the same day. Every plan gets a ready-to-send request, and on Growth and Money List we send the ask for you.</li>
+      <li><strong>Send one tap to your review page</strong> the same day. Every plan gets a ready-to-send request, and on Growth and Money List we send the ask for you ${LAUNCH}.</li>
       <li><strong>Ask every customer,</strong> not only the ones you think are happy. Google does not allow picking.</li>
       <li><strong>Never pay, discount or trade</strong> for a review. Ask for it on its own.</li>
       <li><strong>Reply to every review,</strong> good or bad, in a few days.</li>
@@ -367,7 +367,7 @@ ${proofBlock(rel)}
       <h2>Your past customers are your easiest next jobs</h2>
     </div>
     <div>
-      <p>Once you are found and reviewed, the next step is the people who already paid you. On Money List we organize your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices, and text you each week who is due for service again. You reach out to them yourself. Included at launch.</p>
+      <p>Once you are found and reviewed, the next step is the people who already paid you. On Money List we organize your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices, and text you each week who is due for service again ${LAUNCH}. You reach out to them yourself.</p>
       <p><a class="link-arrow" href="past-customers/">How Money List works</a></p>
     </div>
   </div>
@@ -553,7 +553,7 @@ const REVIEW_FAQ = [
   },
   {
     q: "Which plan sends review requests?",
-    a: "Every plan gets your own review link and a ready-to-send review request. On Growth and Money List, we ask every customer for a review after the job, so you do not have to remember. This is included at launch."
+    a: "Every plan gets your own review link and a ready-to-send review request. On Growth and Money List, we ask every customer for a review after the job (at launch), so you do not have to remember."
   }
 ];
 
@@ -612,7 +612,7 @@ ${pageHead("The honest review playbook", "How to get more 5-star Google reviews"
       <li>Find and set up your one-tap Google review link.</li>
       <li>Add a review link to your website.</li>
       <li>Write your ready-to-send review request.</li>
-      <li>On Growth and Money List, ask every customer for a review after the job.</li>
+      <li>On Growth and Money List, ask every customer for a review after the job ${LAUNCH}.</li>
       <li>Set up your Google Business Profile right.</li>
     </ul>
     <p class="included">Your review link and request are in <a href="${rel}pricing/">every plan</a> and are set up the day your site goes live. Asking every customer for you is in Growth and Money List and starts at launch.</p>
@@ -636,7 +636,7 @@ const SPEED_FAQ = [
   },
   {
     q: "How do I hear about a new lead?",
-    a: "On Growth and Money List, by a text from the Service Momentum number to your phone, with the name, number and job. On Found, by email. Before texts go out, the phone carriers have to approve our number, which usually takes a week or two. This is included at launch."
+    a: "On Growth and Money List, by a text from the Service Momentum number to your phone, with the name, number and job (at launch). On Found, by email (at launch). Before texts go out, the phone carriers have to approve our number, which usually takes a week or two."
   },
   {
     q: "Does the lead get a text from you?",
@@ -655,13 +655,13 @@ const speed = {
   title: "Speed to Lead: Reply to Every Lead Fast | Service Momentum",
   ogTitle: "Reply to every lead fast",
   description:
-    "Know the moment a new lead comes in, with their name, number and the job: by text on Growth and Money List, by email on Found. Call back first.",
+    "Know the moment a new lead comes in, with their name, number and the job: by text on Growth and Money List, by email on Found (at launch). Call back first.",
   faq: SPEED_FAQ,
   schema: () => [
     serviceSchema(
       "New-lead alerts to the owner",
       "speed-to-lead/",
-      "An alert to the owner for every new website lead, with the name, number and job: a text on Growth and Money List, an email on Found.",
+      "An alert to the owner for every new website lead, with the name, number and job: a text on Growth and Money List, an email on Found (at launch).",
       "Lead response"
     )
   ],
@@ -669,7 +669,7 @@ const speed = {
 ${pageHead("Reply to every lead fast", "Be the first business that answers", "You are on a roof or under a sink. The lead is on your website. Here is how they still hear back fast.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("The first business to answer a new lead has the best shot at the job. You hear the moment a lead comes in, with their name, number and the job: by text on Growth and Money List, by email on Found. Then you call back from your own phone. This is included at launch.")}
+    ${answer("The first business to answer a new lead has the best shot at the job. You hear the moment a lead comes in, with their name, number and the job: by text on Growth and Money List, by email on Found (at launch). Then you call back from your own phone.")}
     <h2>How it works</h2>
     <ol class="numbered big-steps">
       <li><strong>A lead fills in your website form.</strong> Name, phone, the job and a good time.</li>
@@ -683,7 +683,7 @@ ${pageHead("Reply to every lead fast", "Be the first business that answers", "Yo
     </div>
     <h2>Why a text, not an app</h2>
     <p>You are busy and on the job. A text is the one thing you already read. There is nothing to install and nothing to remember. The phone carriers must approve our texting number before texts start, which usually takes a week or two, so we start that early.</p>
-    <p class="included">Lead texts are in <a href="${rel}pricing/">Growth and Money List</a>. Found sends lead emails.</p>
+    <p class="included">Lead texts ${LAUNCH} are in <a href="${rel}pricing/">Growth and Money List</a>. Found sends lead emails ${LAUNCH}.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -712,7 +712,7 @@ const WEB_FAQ = [
   },
   {
     q: "How much is a website?",
-    a: "Found is $49 a month with hosting and small edits included, plus your Google profile set up right, an email for every new lead and your own review link. Setup is quoted on your call."
+    a: "Found is $49 a month with hosting and small edits included, plus your Google profile set up right, an email for every new lead (at launch) and your own review link. Setup is quoted on your call."
   }
 ];
 
@@ -765,7 +765,7 @@ ${ctaBand(rel)}`
 const PAST_FAQ = [
   {
     q: "What is the weekly due list?",
-    a: "Once a week we text you who is due for service again, like a yearly cleaning or a tune-up, based on when you last did the work for them."
+    a: "Once a week we text you who is due for service again (at launch), like a yearly cleaning or a tune-up, based on when you last did the work for them."
   },
   {
     q: "Do you text my customers for me?",
@@ -788,21 +788,21 @@ const past = {
   title: "Bring Back Past Customers: Money List | Service Momentum",
   ogTitle: "Bring back past customers",
   description:
-    "Money List organizes your customer book and texts you each week who is due for service again, so past customers turn into your next jobs.",
+    "Money List organizes your customer book and texts you each week who is due for service again (at launch), so past customers turn into your next jobs.",
   faq: PAST_FAQ,
   schema: () => [
     serviceSchema(
       "Past-customer follow-up lists for home-service businesses",
       "past-customers/",
-      "We organize the owner's customer book and text the owner each week with the customers who are due for service again.",
+      "We organize the owner's customer book and text the owner each week with the customers who are due for service again (at launch).",
       "Customer reactivation"
     )
   ],
   body: (rel, { faqHtml }) => `
-${pageHead("Money List", "Your past customers are your easiest next jobs", "They already know you and already paid you once. Money List tells you each week who is due for service again.", rel)}
+${pageHead("Money List", "Your past customers are your easiest next jobs", "They already know you and already paid you once. Money List tells you each week who is due for service again (at launch).", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("Money List organizes your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices, and texts you each week who is due for service again. You reach out to them yourself. It is the top plan, $497 a month. Included at launch.")}
+    ${answer("Money List organizes your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices, and texts you each week who is due for service again (at launch). You reach out to them yourself. It is the top plan, $497 a month.")}
     <h2>What Money List adds</h2>
     <ul class="checks">
       <li><strong>Your customer book, organized.</strong> From a notebook, a spreadsheet, your phone or old invoices. ${LAUNCH}</li>
@@ -819,7 +819,7 @@ ${pageHead("Money List", "Your past customers are your easiest next jobs", "They
           <tr><td>Customer C</td><td>Water heater flush</td><td>In 2 months</td></tr>
         </tbody>
       </table>
-      <p class="fine">Made-up names. This is the kind of list we text you each week. We never show a client&rsquo;s customer data.</p>
+      <p class="fine">Made-up names. This is the kind of list we text you each week (at launch). We never show a client&rsquo;s customer data.</p>
     </div>
     <p class="included">Money List is <a href="${rel}pricing/">$497 a month</a> and includes everything in Growth.</p>
   </div>
@@ -850,7 +850,7 @@ const PRICE_FAQ = [
   },
   {
     q: "Can I start with Found and add more later?",
-    a: "Yes. Many owners start with Found and add Growth or Money List when they are ready."
+    a: "Yes. Found is the simplest place to start, and you can add Growth or Money List when you are ready."
   },
   {
     q: "Do I log in to anything?",

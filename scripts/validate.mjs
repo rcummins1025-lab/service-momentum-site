@@ -103,7 +103,11 @@ for (const f of marketing) {
 }
 
 // Every count of "Example" card above is a best effort; also require labels on the home hero.
-check((read("index.html").match(/tag-example">Example/g) || []).length >= 3, "index.html: hero example cards must be labelled");
+check((read("index.html").match(/tag-example">Example/g) || []).length >= 2 && read("index.html").includes('class="art-label"'), "index.html: hero phone and AI card must be labelled Example");
+for (const f of ["index.html", "pricing/index.html", "google-reviews/index.html", "speed-to-lead/index.html", "past-customers/index.html", "websites/index.html", "llms.txt"]) {
+  check(!/included at launch/i.test(read(f)), `${f}: use "(at launch)", not "Included at launch"`);
+  check(!/many owners/i.test(read(f)), `${f}: no "many owners" claims`);
+}
 
 // Legal pages keep the A2P quote
 check(text(read("sms-consent.html")).includes("I agree to receive text messages from Service Momentum (T&R Growth LLC) about my inquiry"), "sms-consent.html: opt-in quote missing");

@@ -250,7 +250,7 @@ p { margin: 0 0 1em; }
 @media (min-width: 900px) { .review-grid { grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; } }
 .playbook { list-style: none; counter-reset: r; margin: 0; padding: 0; border-top: 1px solid var(--sm-line); }
 .playbook li { counter-increment: r; padding: 16px 0 16px 48px; position: relative; border-bottom: 1px solid var(--sm-line); }
-.playbook li::before { content: counter(r); position: absolute; left: 0; top: 14px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: #FFF3D6; color: #6B4500; font-weight: 800; font-size: 0.95rem; }
+.playbook li::before { content: counter(r); position: absolute; left: 0; top: 16px; width: 32px; text-align: left; color: var(--sm-blue-ink); font-weight: 800; font-size: 1.05rem; }
 
 /* Prose pages */
 .prose h2 { font-size: clamp(1.35rem, 3.6vw, 1.75rem); margin-top: 1.8em; }
@@ -351,6 +351,11 @@ p { margin: 0 0 1em; }
   box-shadow: 0 -8px 24px rgba(14, 26, 54, 0.1);
 }
 .mobile-bar .btn { min-height: 48px; padding: 10px 8px; font-size: 0.95rem; }
+/* On home the hero has the same two buttons, so the bar waits until they scroll away
+   and never covers the example phone on the first screen. */
+.mobile-bar { transition: transform 0.2s ease, visibility 0.2s; }
+.mobile-bar.is-tucked { transform: translateY(110%); visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .mobile-bar { transition: none; } }
 @media (min-width: 980px) { .mobile-bar { display: none; } body { padding-bottom: 0; } }
 .page-contact .mobile-bar { display: none; }
 .page-contact { padding-bottom: 0; }
