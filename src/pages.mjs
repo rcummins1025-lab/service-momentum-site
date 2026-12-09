@@ -77,14 +77,15 @@ const serviceSchema = (name, path, description, serviceType) => ({
 var TIERS = [
   {
     id: "tier1",
-    name: "Tier 1: Website",
-    short: "Website",
+    name: "Found",
+    short: "Found",
     price: 49,
-    blurb: "A fast website built to get calls, with hosting and upkeep included.",
+    blurb: "A fast website, your Google profile set up right, and a text to your phone the moment a new lead comes in.",
     items: [
       "A fast, phone-first website built to get calls",
-      "Hosting included",
-      "Upkeep, fixes and small edits",
+      "Your Google Business Profile set up right",
+      `Every new website lead texted to your phone in seconds ${LAUNCH}`,
+      "Hosting, upkeep, fixes and small edits included",
       "Built so Google and AI tools can read it",
       "You own your domain"
     ],
@@ -92,32 +93,30 @@ var TIERS = [
   },
   {
     id: "tier2",
-    name: "Tier 2: Get Found",
-    short: "Get Found",
+    name: "Growth",
+    short: "Growth",
     price: 149,
     pick: true,
-    blurb: "Everything in Tier 1, plus Google Business Profile upkeep. A text to your phone for every new lead, instant lead replies, review requests and a monthly report are included at launch.",
+    blurb: "Everything in Found, plus a weekly list of customers to ask for a review, a monthly report, and call and text tracking.",
     items: [
-      "Everything in Tier 1",
-      "Google Business Profile upkeep",
-      `A text to your phone for every new website lead ${LAUNCH}`,
-      `An instant text to each new lead from your own business number ${LAUNCH}`,
-      `Review requests after each job ${LAUNCH}`,
-      `A plain monthly report ${LAUNCH}`
+      "Everything in Found",
+      `A weekly review-ask list: tap to send each text from your own phone ${LAUNCH}`,
+      `A monthly report: leads, calls and reviews ${LAUNCH}`,
+      `Call and text tracking, so you see what your website brings in ${LAUNCH}`
     ],
     cta: "call"
   },
   {
     id: "tier3",
-    name: "Tier 3: Bring Back",
-    short: "Bring Back",
+    name: "Money List",
+    short: "Money List",
     price: 497,
-    blurb: "Everything in Tier 2, plus a Due list of who is due for service, your past customers loaded in, and win-back messages written with AI help and reviewed by us. The Due list is live today; the import and win-back messages are included at launch.",
+    blurb: "Everything in Growth, plus a daily list on your phone, built from your past jobs. Tap to send each personal message from your own phone.",
     items: [
-      "Everything in Tier 2",
-      `Your past customers loaded in ${LAUNCH}`,
-      `A Due list: who is due for service and when`,
-      `Win-back messages written with AI help, every message reviewed by us ${LAUNCH}`
+      "Everything in Growth",
+      `Your past jobs loaded in from QuickBooks, Google Sheets, your calendar, Jobber or Housecall Pro ${LAUNCH}`,
+      `A daily tap-to-send list: customers due for service (repeat trades) or open quotes (one-time trades) ${LAUNCH}`,
+      "A short personal message ready for each name"
     ],
     cta: "call"
   }
@@ -138,8 +137,9 @@ function tierCards(rel, headingLevel = "h3") {
   }
 </article>`
   ).join("")}</div>
-<p class="tier-note"><strong>One-time setup, quoted on your free call.</strong> It depends on the tier and what we build.</p>
-<p class="tier-note"><span class="tag tag-launch">Included at launch</span> means it is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once your own texting number is approved by the phone carriers. On the call we tell you exactly what is on today.</p>`;
+<p class="tier-note"><strong>Setup is quoted on your call.</strong> It depends on what we build for you.</p>
+<p class="tier-note">There is nothing to log in to. The texts come to your phone, and you tap to send from your own phone. We never text your customers for you.</p>
+<p class="tier-note"><span class="tag tag-launch">Included at launch</span> means it is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once the phone carriers approve our texting number. On the call we tell you exactly what is on today.</p>`;
 }
 
 function ctaBand(rel, title = "See how you look on Google today", text = "On a free 15-minute call we pull up your business on Google Maps, in AI answers and in reviews, next to the shops near you. You leave with a short list of fixes, whether you work with us or not.") {
@@ -198,12 +198,12 @@ function answer(text) {
 
 function related(rel, skip) {
   const all = [
-    ["google-maps/", "Get found on Google Maps", "Keep your Google Business Profile full, fresh and correct."],
+    ["google-maps/", "Get found on Google Maps", "Get your Google Business Profile set up right."],
     ["ai-search/", "Show up in AI answers", "Make your business easy for ChatGPT and Google AI to find and trust."],
     ["google-reviews/", "Get more 5-star reviews", "Ask every happy customer, the honest way."],
-    ["speed-to-lead/", "Reply to every lead fast", "A new lead hears back fast, not hours later."],
+    ["speed-to-lead/", "Reply to every lead fast", "A text to your phone the moment a lead comes in."],
     ["websites/", "A website built to get calls", "Fast on phones, easy to read, yours to keep."],
-    ["past-customers/", "Bring back past customers", "See who is due and win them back. Tier 3."]
+    ["past-customers/", "Bring back past customers", "A daily tap-to-send list of who to text. Money List."]
   ].filter(([p]) => p !== skip);
   return `<section class="band">
   <div class="wrap">
@@ -227,15 +227,15 @@ const HOME_FAQ = [
   },
   {
     q: "How much does it cost?",
-    a: "Plans are $49, $149 or $497 a month. Tier 1 is your website with hosting and upkeep. Tier 2 adds Google Business Profile upkeep, lead alerts, review requests and fast lead replies. Tier 3 adds the past-customer system. One-time setup, quoted on your free call. See the <a href=\"pricing/\">pricing page</a>."
+    a: "Plans are $49, $149 or $497 a month. Found ($49) is your website, your Google profile set up right, and a text to your phone for every new lead. Growth ($149) adds a weekly review-ask list, a monthly report, and call and text tracking. Money List ($497) adds a daily tap-to-send list built from your past jobs. Setup is quoted on your call. See the <a href=\"pricing/\">pricing page</a>."
   },
   {
     q: "Do you guarantee rankings, leads or reviews?",
     a: "No. Nobody can honestly promise a spot on Google Maps or in an AI answer, and we never will. What we do is fix and keep up the things Google and AI tools look at, and make it easy for happy customers to leave a review."
   },
   {
-    q: "Does AI send messages to my customers on its own?",
-    a: "No. In Tier 3 we use AI to help write win-back messages, and every message is reviewed by us before it goes out. Lead alerts and review requests are plain, set messages, not AI."
+    q: "Do you text my customers for me?",
+    a: "No. We never text your customers for you. You get a list on your phone with a short personal message ready for each name, and you tap to send it from your own phone."
   },
   {
     q: "Do I own my website and domain?",
@@ -243,7 +243,7 @@ const HOME_FAQ = [
   },
   {
     q: "Do I have to switch from Jobber, Housecall Pro or QuickBooks?",
-    a: "No. We are not a CRM and we do not replace your job software or your books. You keep what you use today."
+    a: "No. We are not a CRM and we do not replace your job software or your books. You keep what you use today. We read your past jobs from QuickBooks, Google Sheets, your calendar, Jobber or Housecall Pro to build your list."
   },
   {
     q: "What happens on the free Google check?",
@@ -302,8 +302,8 @@ const home = {
         <p class="ai-a"><strong>Your Business Name</strong> is a well-reviewed local option. They list mini-split cleaning, the towns they serve and their prices on their site&hellip;</p>
       </div>
       <div class="card-x card-text">
-        <p class="card-top"><span class="dot" aria-hidden="true"></span> New lead, 8:02 PM ${EXAMPLE}</p>
-        <p class="bubble">Hi Sam, this is Your Business Name. We got your request for a furnace tune-up. The owner will text you to confirm a time.</p>
+        <p class="card-top"><span class="dot" aria-hidden="true"></span> Text to your phone, 8:02 PM ${EXAMPLE}</p>
+        <p class="bubble bubble-in">New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</p>
       </div>
     </div>
   </div>
@@ -331,7 +331,7 @@ const home = {
       </li>
       <li>
         <h3><a href="speed-to-lead/">Reply to every lead fast</a></h3>
-        <p>In Tier 2 you get a text on every new website lead, and the lead gets an instant text from your own business number. ${LAUNCH}</p>
+        <p>Every new website lead is texted to your phone in seconds, with their name, number and the job. Tap to call back. ${LAUNCH}</p>
       </li>
     </ol>
   </div>
@@ -347,8 +347,8 @@ ${proofBlock(rel)}
     </div>
     <ol class="steps">
       <li><h3>Free Google check</h3><p>A 15-minute call. We look at how you show up on Maps, in AI answers and in reviews, next to the shops near you.</p></li>
-      <li><h3>We build and set up</h3><p>Your website, your Google Business Profile, your review link and your lead alerts. You answer a short form and we handle the rest.</p></li>
-      <li><h3>We run it every month</h3><p>We keep your site and profile up to date, fix what breaks and tell you what changed. You keep running jobs.</p></li>
+      <li><h3>We build and set up</h3><p>Your website, your Google Business Profile, your review link and your lead texts. You answer a short form and we handle the rest.</p></li>
+      <li><h3>We run it every month</h3><p>We keep your site up to date, fix what breaks and tell you what changed. You keep running jobs.</p></li>
     </ol>
   </div>
 </section>
@@ -374,7 +374,7 @@ ${proofBlock(rel)}
     </div>
     <ol class="playbook">
       <li><strong>Ask at the end of the job,</strong> when they can see the clean unit or the fixed leak.</li>
-      <li><strong>Send one tap to your review page</strong> the same day, by text from your own number.</li>
+      <li><strong>Send one tap to your review page</strong> the same day. We hand you the text, you tap send from your own phone.</li>
       <li><strong>Ask every customer,</strong> not only the ones you think are happy. Google does not allow picking.</li>
       <li><strong>Never pay, discount or trade</strong> for a review. Ask for it on its own.</li>
       <li><strong>Reply to every review,</strong> good or bad, in a few days.</li>
@@ -385,12 +385,12 @@ ${proofBlock(rel)}
 <section class="band band-ink" id="between-jobs">
   <div class="wrap split">
     <div>
-      <p class="kicker">Tier 3: Bring Back</p>
+      <p class="kicker">Money List</p>
       <h2>Your past customers are your easiest next jobs</h2>
     </div>
     <div>
-      <p>Once you are found and reviewed, the next step is the people who already paid you. Tier 3 shows a Due list of who is due for service, loads in your past customers, and sends win-back messages written with AI help. Every message is reviewed by us before it goes out. The Due list is live today. The import and win-back messages are included at launch.</p>
-      <p><a class="link-arrow light" href="past-customers/">How Bring Back works</a></p>
+      <p>Once you are found and reviewed, the next step is the people who already paid you. Money List loads in your past jobs and texts you a daily list: who is due for service, or who got a quote and never booked. Each name comes with a short personal message. You tap to send it from your own phone. We never text your customers for you. Included at launch.</p>
+      <p><a class="link-arrow light" href="past-customers/">How Money List works</a></p>
     </div>
   </div>
 </section>
@@ -424,8 +424,8 @@ const MAPS_FAQ = [
     a: "Yes. You can hide your home address and list the towns you serve instead. We set that up so your address stays private."
   },
   {
-    q: "Which plan includes Google Business Profile upkeep?",
-    a: "Tier 2 ($149 a month) and Tier 3 ($497 a month)."
+    q: "Which plan includes my Google Business Profile?",
+    a: "Every plan. Found ($49 a month) includes your Google Business Profile set up right, and Growth and Money List include that too."
   }
 ];
 
@@ -447,7 +447,7 @@ const maps = {
     )
   ],
   body: (rel, { faqHtml }) => `
-${pageHead("Get found on Google Maps", "Show up on Google Maps when people search for your trade", "We set up your Google Business Profile the right way, then keep it full, fresh and correct every month.", rel)}
+${pageHead("Get found on Google Maps", "Show up on Google Maps when people search for your trade", "We set up your Google Business Profile the right way, so it is full and correct from day one.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
     ${answer("To show up on Google Maps, your Google Business Profile needs to match what people search for, be complete and correct, and earn steady reviews. Distance also counts, and nobody can change that. We handle the parts you can control.")}
@@ -458,15 +458,14 @@ ${pageHead("Get found on Google Maps", "Show up on Google Maps when people searc
       <li><strong>Your service area.</strong> The towns you really cover, with your home address hidden if you have no shop.</li>
       <li><strong>Hours, phone and website</strong> that match your site exactly, so Google trusts the details.</li>
       <li><strong>Real job photos,</strong> added over time. No stock photos.</li>
-      <li><strong>Posts and updates</strong> so your profile does not go stale.</li>
-      <li><strong>Questions answered</strong> on your profile, in your words.</li>
+            <li><strong>Questions answered</strong> on your profile, in your words.</li>
       <li><strong>A review link</strong> you can send in one tap. See the <a href="${rel}google-reviews/">review playbook</a>.</li>
     </ul>
     <h2>Why your website matters for the map</h2>
     <p>Google checks your profile against your website. We build your site with a page for each main service and the towns you serve, with the same name, phone and hours as your profile. That match helps Google, and it helps <a href="${rel}ai-search/">AI tools</a> too.</p>
     <h2>What we will not do</h2>
     <p>No fake addresses, no keyword-stuffed business names and no bought reviews. Those can get a profile suspended. We keep you inside Google&rsquo;s rules.</p>
-    <p class="included">Included in <a href="${rel}pricing/">Tier 2 and Tier 3</a>.</p>
+    <p class="included">Included in <a href="${rel}pricing/">every plan</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -495,7 +494,7 @@ const AI_FAQ = [
   },
   {
     q: "Which plan helps with AI answers?",
-    a: "Every plan. Tier 1 builds your website so AI tools can read it. Tier 2 adds Google Business Profile upkeep and review requests, which feed the same signals."
+    a: "Every plan. Found builds your website so AI tools can read it and sets up your Google profile. Growth adds a weekly review-ask list, which feeds the same signals."
   }
 ];
 
@@ -540,7 +539,7 @@ ${pageHead("Show up in AI answers", "Be the business AI tools can find, read and
     </div>
     <h2>What we will not do</h2>
     <p>No fake reviews, no spam pages for towns you do not serve and no promise of a ranking. Those tricks fail, and they can hurt your Google profile.</p>
-    <p class="included">The website side is in every plan. Google profile and reviews are in <a href="${rel}pricing/">Tier 2 and up</a>.</p>
+    <p class="included">The website side is in every plan. Your Google profile is in every plan. The review-ask list is in <a href="${rel}pricing/">Growth and up</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -561,7 +560,7 @@ const REVIEW_FAQ = [
   },
   {
     q: "How do I find my Google review link?",
-    a: "Sign in to the Google account that manages your business, search your business name on Google, and open your profile. Tap the option to ask for reviews (some accounts say &ldquo;Get more reviews&rdquo;) and copy the link. We set this up for you in Tier 2."
+    a: "Sign in to the Google account that manages your business, search your business name on Google, and open your profile. Tap the option to ask for reviews (some accounts say &ldquo;Get more reviews&rdquo;) and copy the link. We set this up for you."
   },
   {
     q: "Can I offer a discount for a review?",
@@ -577,7 +576,7 @@ const REVIEW_FAQ = [
   },
   {
     q: "Which plan sends review requests?",
-    a: "Tier 2 and Tier 3. After each job, your customer gets a text from your own business number with a one-tap link to your review page. This is included at launch."
+    a: "Growth and Money List. Each week you get a list of customers to ask, with a ready text and your one-tap review link. You tap to send each one from your own phone. We never text your customers for you. This is included at launch."
   }
 ];
 
@@ -594,7 +593,7 @@ const reviews = {
     serviceSchema(
       "Google review requests for home-service businesses",
       "google-reviews/",
-      "Review requests sent after each job with a one-tap link to the business's Google review page, following Google's review rules.",
+      "A weekly review-ask list with a ready text and a one-tap link to the business's Google review page, following Google's review rules.",
       "Online reputation management"
     ),
     {
@@ -618,7 +617,7 @@ ${pageHead("The honest review playbook", "How to get more 5-star Google reviews"
     <h2>The playbook, step by step</h2>
     <ol class="numbered big-steps">
       <li><strong>Ask in person at the end of the job.</strong> Right when they see the clean unit or the fixed leak. Keep it simple: &ldquo;If you were happy with the work, a Google review really helps a local business like mine.&rdquo;</li>
-      <li><strong>Send the link the same day.</strong> A short text from your business number with a link straight to your review box. The longer you wait, the less likely they are to do it.</li>
+      <li><strong>Send the link the same day.</strong> A short text from your own phone with a link straight to your review box. The longer you wait, the less likely they are to do it.</li>
       <li><strong>Make it one tap.</strong> Link right to the review page, not to your website or a search. Every extra step loses people.</li>
       <li><strong>Ask everyone.</strong> Do not filter out customers who might be unhappy. Google calls that review gating and does not allow it.</li>
       <li><strong>Never trade for a review.</strong> No discounts, gift cards or entries in a drawing. Ask for the review on its own.</li>
@@ -629,16 +628,16 @@ ${pageHead("The honest review playbook", "How to get more 5-star Google reviews"
     <div class="example-box">
       <p class="card-top">${EXAMPLE}</p>
       <p class="bubble">Hi Pat, thanks for having us out today. If you were happy with the work, would you leave us a quick Google review? It takes a minute: [your review link]. Thank you! Your Business Name</p>
-      <p class="fine">Sent from your own business number, after the job. Never AI-written, never with a discount attached.</p>
+      <p class="fine">Sent from your own phone when you tap send, after the job. Never with a discount attached.</p>
     </div>
     <h2>What we do for you</h2>
     <ul class="checks">
       <li>Find and set up your one-tap Google review link.</li>
       <li>Add a review link to your website.</li>
-      <li>Send a review request text after each job from your own number. ${LAUNCH}</li>
-      <li>Keep your Google Business Profile up to date.</li>
+      <li>Text you a weekly list of customers to ask, each with a ready message. You tap to send from your own phone. ${LAUNCH}</li>
+      <li>Set up your Google Business Profile right.</li>
     </ul>
-    <p class="included">Review requests are in <a href="${rel}pricing/">Tier 2 and Tier 3</a>.</p>
+    <p class="included">The review-ask list is in <a href="${rel}pricing/">Growth and Money List</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -658,16 +657,16 @@ const SPEED_FAQ = [
     a: "It is how fast a new lead hears back from you after they call, text or fill in your form. People often reach out to more than one business, so the first one that answers has a better shot at the job."
   },
   {
-    q: "Is the instant text sent from my number?",
-    a: "Yes. In Tier 2 the instant text comes from your own business number, in your business name. Before any texts go out, your number has to be registered with the phone carriers, which usually takes a week or two. This is included at launch."
+    q: "Where does the text come from?",
+    a: "From the Service Momentum number, to your phone. It shows the name, number and job. Before texts go out, the phone carriers have to approve our number, which usually takes a week or two. This is included at launch."
   },
   {
-    q: "Will customers know it is automatic?",
-    a: "The first text is short and honest: it says you got the request and that the owner will confirm a time. It does not pretend to book the job or make up details."
+    q: "Does the lead get a text from you?",
+    a: "No. We do not text your customers for you. You call or text the lead yourself, from your own phone, so they hear from you."
   },
   {
-    q: "What if the customer texts back?",
-    a: "Their reply goes straight to your phone, word for word. No AI reads it or answers for you. This is included at launch."
+    q: "Do I have to log in to anything?",
+    a: "No. There is no app to open and no login. The text comes to your phone and you tap the number to call."
   }
 ];
 
@@ -678,13 +677,13 @@ const speed = {
   title: "Speed to Lead: Reply to Every Lead Fast | Service Momentum",
   ogTitle: "Reply to every lead fast",
   description:
-    "In Tier 2, every new website lead gets a fast reply: you get a text on your phone and the lead gets an instant text from your own business number.",
+    "Every new website lead is texted to your phone in seconds, with their name, number and the job, so you can call back first.",
   faq: SPEED_FAQ,
   schema: () => [
     serviceSchema(
-      "Lead alerts and instant lead replies",
+      "Lead texts to the owner",
       "speed-to-lead/",
-      "Owner text alerts for every new website lead, plus an instant text to the lead from the business's own number.",
+      "A text to the owner's phone for every new website lead, with the name, number and job.",
       "Lead response"
     )
   ],
@@ -692,23 +691,21 @@ const speed = {
 ${pageHead("Reply to every lead fast", "Be the first business that answers", "You are on a roof or under a sink. The lead is on your website. Here is how they still hear back fast.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("The first business to answer a new lead has the best shot at the job. In Tier 2 you get a text the moment a lead comes in, and the lead gets an instant text from your own business number saying you will confirm a time. Both are included at launch.")}
+    ${answer("The first business to answer a new lead has the best shot at the job. You get a text on your phone the moment a lead comes in, with their name, number and the job. Then you call back from your own phone. This is included at launch.")}
     <h2>How it works</h2>
     <ol class="numbered big-steps">
       <li><strong>A lead fills in your website form.</strong> Name, phone, the job and a good time.</li>
-      <li><strong>You get a text on your phone.</strong> Who it is, what they need and how to reach them. ${LAUNCH}</li>
-      <li><strong>The lead gets a text from your number.</strong> It says you got the request and the owner will confirm a time. ${LAUNCH}</li>
-      <li><strong>Replies come straight to you.</strong> Word for word, no AI in the middle. ${LAUNCH}</li>
+      <li><strong>You get a text on your phone in seconds.</strong> Who it is, what they need and how to reach them. ${LAUNCH}</li>
+      <li><strong>You call or text back from your own phone.</strong> The lead hears from you, not from a robot. No app and no login.</li>
     </ol>
     <div class="example-box">
       <p class="card-top">${EXAMPLE}</p>
       <p class="bubble bubble-in">New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</p>
-      <p class="bubble">Hi Sam, this is Your Business Name. We got your request for a furnace tune-up. The owner will text you to confirm a time.</p>
-      <p class="fine">Top: the alert you get. Bottom: the text the lead gets from your number.</p>
+      <p class="fine">This is the text that comes to your phone. We never text your customers for you.</p>
     </div>
-    <h2>Why your own number</h2>
-    <p>Customers trust a text from the business they asked, and they can save it. Every client gets their own number, registered with the phone carriers before any text goes out. That registration usually takes a week or two, so we start it on day one.</p>
-    <p class="included">Lead alerts and instant replies are in <a href="${rel}pricing/">Tier 2 and Tier 3</a>.</p>
+    <h2>Why a text, not an app</h2>
+    <p>You are busy and on the job. A text is the one thing you already read. There is nothing to install and nothing to remember. The phone carriers must approve our texting number before texts start, which usually takes a week or two, so we start that early.</p>
+    <p class="included">Lead texts are in <a href="${rel}pricing/">every plan</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -737,7 +734,7 @@ const WEB_FAQ = [
   },
   {
     q: "How much is a website?",
-    a: "Tier 1 is $49 a month with hosting and upkeep included. One-time setup, quoted on your free call."
+    a: "Found is $49 a month with hosting and upkeep included, plus your Google profile set up right and a text to your phone for every new lead. Setup is quoted on your call."
   }
 ];
 
@@ -759,10 +756,10 @@ const websites = {
     )
   ],
   body: (rel, { faqHtml }) => `
-${pageHead("Tier 1: Website", "A website built to get calls", "Fast on phones, easy to read and built so Google and AI tools understand what you do and where. Hosting and upkeep included.", rel)}
+${pageHead("Found", "A website built to get calls", "Fast on phones, easy to read and built so Google and AI tools understand what you do and where. Hosting and upkeep included.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("A good home-service website loads fast on a phone, says your trade and towns in the first line, puts your phone number one tap away, and has a short quote form. We build it, host it and keep it running for $49 a month after setup.")}
+    ${answer("A good home-service website loads fast on a phone, says your trade and towns in the first line, puts your phone number one tap away, and has a short quote form. We build it, host it and keep it running for $49 a month. Setup is quoted on your call.")}
     <h2>What every site gets</h2>
     <ul class="checks">
       <li><strong>Phone-first design</strong> with call and quote buttons always in reach.</li>
@@ -774,7 +771,7 @@ ${pageHead("Tier 1: Website", "A website built to get calls", "Fast on phones, e
       <li><strong>You own your domain.</strong></li>
     </ul>
     <p>Want to see one live? <a href="${SITE.proofUrl}" rel="noopener" target="_blank">Gavin&rsquo;s Mini Split Cleaning</a> runs on a site we built.</p>
-    <p class="included">Tier 1 is <a href="${rel}pricing/">$49 a month</a>. One-time setup, quoted on your free call.</p>
+    <p class="included">Found is <a href="${rel}pricing/">$49 a month</a>. Setup is quoted on your call.</p>
   </div>
 </section>
 ${proofBlock(rel)}
@@ -788,19 +785,23 @@ ${related(rel, "websites/")}
 ${ctaBand(rel)}`
 };
 
-/* ---------- Past customers (Tier 3) ---------- */
+/* ---------- Past customers (Money List) ---------- */
 const PAST_FAQ = [
   {
-    q: "What is the Due list?",
-    a: "A simple list of past customers who are due for service now, like a yearly cleaning or a tune-up, based on when you last did the work. It is part of Tier 3 and it is live today."
+    q: "What is the daily list?",
+    a: "A short list on your phone each day. For repeat trades, it is customers who are due for service now, like a yearly cleaning or a tune-up, based on when you last did the work. For one-time trades, it is people who got a quote and never booked. Each name comes with a short personal message."
   },
   {
-    q: "Does AI text my customers on its own?",
-    a: "No. AI helps write the win-back messages, and every message is reviewed by us before it goes out. Anyone who opts out is never texted again."
+    q: "Do you text my customers for me?",
+    a: "No. You tap to send each message from your own phone, so it comes from you. We never text your customers for you."
   },
   {
     q: "What do you need from me?",
-    a: "A list of past customers from your job software or spreadsheet: names, contact details, the work done and the date. We load it in for you."
+    a: "Your past jobs from QuickBooks, Google Sheets, your calendar, Jobber or Housecall Pro: names, contact details, the work done and the date. We load it in for you. Your customer list stays yours, and we never share it."
+  },
+  {
+    q: "Do I have to log in to anything?",
+    a: "No. The list comes to your phone as a text. There is no app and no login."
   }
 ];
 
@@ -808,33 +809,33 @@ const past = {
   file: "past-customers/index.html",
   path: "past-customers/",
   crumb: "Past customers",
-  title: "Bring Back Past Customers | Service Momentum",
+  title: "Bring Back Past Customers: Money List | Service Momentum",
   ogTitle: "Bring back past customers",
   description:
-    "Tier 3 loads your past customers, shows who is due for service, and sends win-back messages written with AI help. Every message is reviewed by us first.",
+    "Money List texts you a daily list built from your past jobs: customers due for service, or open quotes. Tap to send each personal message from your own phone.",
   faq: PAST_FAQ,
   schema: () => [
     serviceSchema(
-      "Past-customer win-back for home-service businesses",
+      "Past-customer follow-up lists for home-service businesses",
       "past-customers/",
-      "Past-customer import, a Due list of customers due for service, and win-back messages written with AI help and reviewed by a person before sending.",
+      "Past-job import, plus a daily text to the owner listing customers due for service or open quotes, each with a personal message the owner taps to send from his own phone.",
       "Customer reactivation"
     )
   ],
   body: (rel, { faqHtml }) => `
-${pageHead("Tier 3: Bring Back", "Your past customers are your easiest next jobs", "They already know you and already paid you once. Tier 3 shows you who is due and helps you reach them.", rel)}
+${pageHead("Money List", "Your past customers are your easiest next jobs", "They already know you and already paid you once. Money List shows you who to contact today, and you tap to send.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("Tier 3 loads your past customers, shows a Due list of who needs service now, and sends win-back messages written with AI help. Every message is reviewed by us before it goes out. It is the top plan, $497 a month. The Due list is live today; the import and win-back messages are included at launch.")}
-    <h2>What Tier 3 adds</h2>
+    ${answer("Money List loads your past jobs and texts you a daily list: customers due for service now, or open quotes that never booked. Each name has a short personal message, and you tap to send it from your own phone. It is the top plan, $497 a month. Included at launch.")}
+    <h2>What Money List adds</h2>
     <ul class="checks">
-      <li><strong>Your past customers loaded in</strong> from your job software or a spreadsheet. ${LAUNCH}</li>
-      <li><strong>A Due list</strong> of who is due for service and when. Live today.</li>
-      <li><strong>Win-back messages written with AI help,</strong> every message reviewed by us. ${LAUNCH}</li>
-      <li><strong>Opt-outs honored every time.</strong> Anyone who says stop is never texted again.</li>
+      <li><strong>Your past jobs loaded in</strong> from QuickBooks, Google Sheets, your calendar, Jobber or Housecall Pro. ${LAUNCH}</li>
+      <li><strong>A daily list on your phone.</strong> Repeat trades see who is due. One-time trades see open quotes. ${LAUNCH}</li>
+      <li><strong>A personal message for each name.</strong> You tap to send it from your own phone.</li>
+      <li><strong>You stay in control.</strong> We never text your customers for you, and there is nothing to log in to.</li>
     </ul>
     <div class="example-box">
-      <p class="card-top">${EXAMPLE} Due list</p>
+      <p class="card-top">${EXAMPLE} Your daily list</p>
       <table class="due">
         <thead><tr><th scope="col">Customer</th><th scope="col">Last service</th><th scope="col">Due</th></tr></thead>
         <tbody>
@@ -843,14 +844,15 @@ ${pageHead("Tier 3: Bring Back", "Your past customers are your easiest next jobs
           <tr><td>Customer C</td><td>Water heater flush</td><td>In 2 months</td></tr>
         </tbody>
       </table>
-      <p class="fine">Made-up names. We never show a client&rsquo;s customer data.</p>
+      <p class="bubble">Hi Customer A, it is Your Business Name. Your yearly cleaning is due. Want me to set a time this week?</p>
+      <p class="fine">Made-up names. This is the message you tap to send from your own phone. We never show a client&rsquo;s customer data.</p>
     </div>
-    <p class="included">Tier 3 is <a href="${rel}pricing/">$497 a month</a> and includes everything in Tier 2.</p>
+    <p class="included">Money List is <a href="${rel}pricing/">$497 a month</a> and includes everything in Growth.</p>
   </div>
 </section>
 <section class="band band-paper">
   <div class="wrap narrow">
-    <h2>Bring Back questions</h2>
+    <h2>Money List questions</h2>
     ${faqHtml(PAST_FAQ)}
   </div>
 </section>
@@ -862,7 +864,7 @@ ${ctaBand(rel)}`
 const PRICE_FAQ = [
   {
     q: "How much does Service Momentum cost?",
-    a: "Tier 1 is $49 a month, Tier 2 is $149 a month and Tier 3 is $497 a month. One-time setup, quoted on your free call. It depends on the tier and what we build."
+    a: "Found is $49 a month, Growth is $149 a month and Money List is $497 a month. Setup is quoted on your call. It depends on what we build for you."
   },
   {
     q: "Is hosting extra?",
@@ -870,11 +872,15 @@ const PRICE_FAQ = [
   },
   {
     q: "What does “Included at launch” mean?",
-    a: "It is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once your own number is approved by the phone carriers. On the call we tell you exactly what is on today."
+    a: "It is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once the phone carriers approve our texting number. On the call we tell you exactly what is on today."
   },
   {
-    q: "Can I start with Tier 1 and add more later?",
-    a: "Yes. Many owners start with the website and add Tier 2 when they are ready."
+    q: "Can I start with Found and add more later?",
+    a: "Yes. Many owners start with Found and add Growth or Money List when they are ready."
+  },
+  {
+    q: "Do I log in to anything?",
+    a: "No. The leads and lists come to your phone as texts. You tap to send each message from your own phone. There is no dashboard to learn."
   }
 ];
 
@@ -885,7 +891,7 @@ const pricing = {
   title: "Pricing: $49, $149 or $497 a Month | Service Momentum",
   ogTitle: "Service Momentum pricing",
   description:
-    "Simple monthly plans for home-service businesses: Website $49, Get Found $149, Bring Back $497 a month. Hosting included. Setup quoted on a free call.",
+    "Simple monthly plans for home-service businesses: Found $49, Growth $149, Money List $497 a month. Hosting included. Setup is quoted on your call.",
   faq: PRICE_FAQ,
   schema: () => [orgSchema()],
   body: (rel, { faqHtml }) => `
@@ -945,7 +951,7 @@ const contact = {
         <legend>What would you like?</legend>
         <label><input type="radio" name="want" value="google-check" checked /> <span><strong>Free Google check</strong> See how you look on Maps, AI answers and reviews</span></label>
         <label><input type="radio" name="want" value="call" /> <span><strong>Book a call</strong> Talk through the plans</span></label>
-        <label><input type="radio" name="want" value="tier1" /> <span><strong>Start Tier 1</strong> Website, $49 a month</span></label>
+        <label><input type="radio" name="want" value="tier1" /> <span><strong>Start Found</strong> Website, Google profile and lead texts, $49 a month</span></label>
       </fieldset>
       <div class="field-row">
         <label class="field">Your name<input name="name" autocomplete="name" required maxlength="80" /></label>

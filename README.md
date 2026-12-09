@@ -24,8 +24,8 @@ with Ryan's OK.
 | `/ai-search/` | Show up in AI answers (AEO) |
 | `/google-reviews/` | The honest review playbook |
 | `/speed-to-lead/` | Reply to every lead fast |
-| `/websites/` | Websites (Tier 1) |
-| `/past-customers/` | Bring Back (Tier 3) |
+| `/websites/` | Websites (Found) |
+| `/past-customers/` | Money List |
 | `/pricing/` | Plans |
 | `/contact.html` | Book a free call / free Google check (the form) |
 
