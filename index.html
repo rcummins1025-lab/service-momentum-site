@@ -60,8 +60,8 @@
     "itemListElement": [
      {
       "@type": "Offer",
-      "name": "Tier 1: Website",
-      "description": "A fast website built to get calls, with hosting and upkeep included.",
+      "name": "Found",
+      "description": "A fast website, your Google profile set up right, and a text to your phone the moment a new lead comes in.",
       "priceCurrency": "USD",
       "price": "49",
       "priceSpecification": {
@@ -78,8 +78,8 @@
      },
      {
       "@type": "Offer",
-      "name": "Tier 2: Get Found",
-      "description": "Everything in Tier 1, plus Google Business Profile upkeep. A text to your phone for every new lead, instant lead replies, review requests and a monthly report are included at launch.",
+      "name": "Growth",
+      "description": "Everything in Found, plus a weekly list of customers to ask for a review, a monthly report, and call and text tracking.",
       "priceCurrency": "USD",
       "price": "149",
       "priceSpecification": {
@@ -96,8 +96,8 @@
      },
      {
       "@type": "Offer",
-      "name": "Tier 3: Bring Back",
-      "description": "Everything in Tier 2, plus a Due list of who is due for service, your past customers loaded in, and win-back messages written with AI help and reviewed by us. The Due list is live today; the import and win-back messages are included at launch.",
+      "name": "Money List",
+      "description": "Everything in Growth, plus a daily list on your phone, built from your past jobs. Tap to send each personal message from your own phone.",
       "priceCurrency": "USD",
       "price": "497",
       "priceSpecification": {
@@ -148,7 +148,7 @@
      "name": "How much does it cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Plans are $49, $149 or $497 a month. Tier 1 is your website with hosting and upkeep. Tier 2 adds Google Business Profile upkeep, lead alerts, review requests and fast lead replies. Tier 3 adds the past-customer system. One-time setup, quoted on your free call. See the pricing page."
+      "text": "Plans are $49, $149 or $497 a month. Found ($49) is your website, your Google profile set up right, and a text to your phone for every new lead. Growth ($149) adds a weekly review-ask list, a monthly report, and call and text tracking. Money List ($497) adds a daily tap-to-send list built from your past jobs. Setup is quoted on your call. See the pricing page."
      }
     },
     {
@@ -161,10 +161,10 @@
     },
     {
      "@type": "Question",
-     "name": "Does AI send messages to my customers on its own?",
+     "name": "Do you text my customers for me?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. In Tier 3 we use AI to help write win-back messages, and every message is reviewed by us before it goes out. Lead alerts and review requests are plain, set messages, not AI."
+      "text": "No. We never text your customers for you. You get a list on your phone with a short personal message ready for each name, and you tap to send it from your own phone."
      }
     },
     {
@@ -180,7 +180,7 @@
      "name": "Do I have to switch from Jobber, Housecall Pro or QuickBooks?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. We are not a CRM and we do not replace your job software or your books. You keep what you use today."
+      "text": "No. We are not a CRM and we do not replace your job software or your books. You keep what you use today. We read your past jobs from QuickBooks, Google Sheets, your calendar, Jobber or Housecall Pro to build your list."
      }
     },
     {
@@ -251,8 +251,8 @@
         <p class="ai-a"><strong>Your Business Name</strong> is a well-reviewed local option. They list mini-split cleaning, the towns they serve and their prices on their site&hellip;</p>
       </div>
       <div class="card-x card-text">
-        <p class="card-top"><span class="dot" aria-hidden="true"></span> New lead, 8:02 PM <span class="tag tag-example">Example</span></p>
-        <p class="bubble">Hi Sam, this is Your Business Name. We got your request for a furnace tune-up. The owner will text you to confirm a time.</p>
+        <p class="card-top"><span class="dot" aria-hidden="true"></span> Text to your phone, 8:02 PM <span class="tag tag-example">Example</span></p>
+        <p class="bubble bubble-in">New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</p>
       </div>
     </div>
   </div>
@@ -280,7 +280,7 @@
       </li>
       <li>
         <h3><a href="speed-to-lead/">Reply to every lead fast</a></h3>
-        <p>In Tier 2 you get a text on every new website lead, and the lead gets an instant text from your own business number. <span class="tag tag-launch">Included at launch</span></p>
+        <p>Every new website lead is texted to your phone in seconds, with their name, number and the job. Tap to call back. <span class="tag tag-launch">Included at launch</span></p>
       </li>
     </ol>
   </div>
@@ -314,8 +314,8 @@
     </div>
     <ol class="steps">
       <li><h3>Free Google check</h3><p>A 15-minute call. We look at how you show up on Maps, in AI answers and in reviews, next to the shops near you.</p></li>
-      <li><h3>We build and set up</h3><p>Your website, your Google Business Profile, your review link and your lead alerts. You answer a short form and we handle the rest.</p></li>
-      <li><h3>We run it every month</h3><p>We keep your site and profile up to date, fix what breaks and tell you what changed. You keep running jobs.</p></li>
+      <li><h3>We build and set up</h3><p>Your website, your Google Business Profile, your review link and your lead texts. You answer a short form and we handle the rest.</p></li>
+      <li><h3>We run it every month</h3><p>We keep your site up to date, fix what breaks and tell you what changed. You keep running jobs.</p></li>
     </ol>
   </div>
 </section>
@@ -329,28 +329,29 @@
     </div>
     <div class="tiers"><article class="tier" id="tier1">
   
-  <h3 class="tier-name">Tier 1: Website</h3>
+  <h3 class="tier-name">Found</h3>
   <p class="tier-price"><span class="num">$49</span><span>/month</span></p>
-  <p class="tier-blurb">A fast website built to get calls, with hosting and upkeep included.</p>
-  <ul class="checks"><li>A fast, phone-first website built to get calls</li><li>Hosting included</li><li>Upkeep, fixes and small edits</li><li>Built so Google and AI tools can read it</li><li>You own your domain</li></ul>
+  <p class="tier-blurb">A fast website, your Google profile set up right, and a text to your phone the moment a new lead comes in.</p>
+  <ul class="checks"><li>A fast, phone-first website built to get calls</li><li>Your Google Business Profile set up right</li><li>Every new website lead texted to your phone in seconds <span class="tag tag-launch">Included at launch</span></li><li>Hosting, upkeep, fixes and small edits included</li><li>Built so Google and AI tools can read it</li><li>You own your domain</li></ul>
   <a class="btn btn-block" data-checkout="tier1" href="contact.html?want=tier1">Start now</a>
 </article><article class="tier tier-pick" id="tier2">
   <p class="tier-flag">Best place to start</p>
-  <h3 class="tier-name">Tier 2: Get Found</h3>
+  <h3 class="tier-name">Growth</h3>
   <p class="tier-price"><span class="num">$149</span><span>/month</span></p>
-  <p class="tier-blurb">Everything in Tier 1, plus Google Business Profile upkeep. A text to your phone for every new lead, instant lead replies, review requests and a monthly report are included at launch.</p>
-  <ul class="checks"><li>Everything in Tier 1</li><li>Google Business Profile upkeep</li><li>A text to your phone for every new website lead <span class="tag tag-launch">Included at launch</span></li><li>An instant text to each new lead from your own business number <span class="tag tag-launch">Included at launch</span></li><li>Review requests after each job <span class="tag tag-launch">Included at launch</span></li><li>A plain monthly report <span class="tag tag-launch">Included at launch</span></li></ul>
+  <p class="tier-blurb">Everything in Found, plus a weekly list of customers to ask for a review, a monthly report, and call and text tracking.</p>
+  <ul class="checks"><li>Everything in Found</li><li>A weekly review-ask list: tap to send each text from your own phone <span class="tag tag-launch">Included at launch</span></li><li>A monthly report: leads, calls and reviews <span class="tag tag-launch">Included at launch</span></li><li>Call and text tracking, so you see what your website brings in <span class="tag tag-launch">Included at launch</span></li></ul>
   <a class="btn btn-block btn-ghost" href="contact.html?want=call&amp;plan=tier2">Book a free call</a>
 </article><article class="tier" id="tier3">
   
-  <h3 class="tier-name">Tier 3: Bring Back</h3>
+  <h3 class="tier-name">Money List</h3>
   <p class="tier-price"><span class="num">$497</span><span>/month</span></p>
-  <p class="tier-blurb">Everything in Tier 2, plus a Due list of who is due for service, your past customers loaded in, and win-back messages written with AI help and reviewed by us. The Due list is live today; the import and win-back messages are included at launch.</p>
-  <ul class="checks"><li>Everything in Tier 2</li><li>Your past customers loaded in <span class="tag tag-launch">Included at launch</span></li><li>A Due list: who is due for service and when</li><li>Win-back messages written with AI help, every message reviewed by us <span class="tag tag-launch">Included at launch</span></li></ul>
+  <p class="tier-blurb">Everything in Growth, plus a daily list on your phone, built from your past jobs. Tap to send each personal message from your own phone.</p>
+  <ul class="checks"><li>Everything in Growth</li><li>Your past jobs loaded in from QuickBooks, Google Sheets, your calendar, Jobber or Housecall Pro <span class="tag tag-launch">Included at launch</span></li><li>A daily tap-to-send list: customers due for service (repeat trades) or open quotes (one-time trades) <span class="tag tag-launch">Included at launch</span></li><li>A short personal message ready for each name</li></ul>
   <a class="btn btn-block btn-ghost" href="contact.html?want=call&amp;plan=tier3">Book a free call</a>
 </article></div>
-<p class="tier-note"><strong>One-time setup, quoted on your free call.</strong> It depends on the tier and what we build.</p>
-<p class="tier-note"><span class="tag tag-launch">Included at launch</span> means it is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once your own texting number is approved by the phone carriers. On the call we tell you exactly what is on today.</p>
+<p class="tier-note"><strong>Setup is quoted on your call.</strong> It depends on what we build for you.</p>
+<p class="tier-note">There is nothing to log in to. The texts come to your phone, and you tap to send from your own phone. We never text your customers for you.</p>
+<p class="tier-note"><span class="tag tag-launch">Included at launch</span> means it is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once the phone carriers approve our texting number. On the call we tell you exactly what is on today.</p>
   </div>
 </section>
 
@@ -364,7 +365,7 @@
     </div>
     <ol class="playbook">
       <li><strong>Ask at the end of the job,</strong> when they can see the clean unit or the fixed leak.</li>
-      <li><strong>Send one tap to your review page</strong> the same day, by text from your own number.</li>
+      <li><strong>Send one tap to your review page</strong> the same day. We hand you the text, you tap send from your own phone.</li>
       <li><strong>Ask every customer,</strong> not only the ones you think are happy. Google does not allow picking.</li>
       <li><strong>Never pay, discount or trade</strong> for a review. Ask for it on its own.</li>
       <li><strong>Reply to every review,</strong> good or bad, in a few days.</li>
@@ -375,12 +376,12 @@
 <section class="band band-ink" id="between-jobs">
   <div class="wrap split">
     <div>
-      <p class="kicker">Tier 3: Bring Back</p>
+      <p class="kicker">Money List</p>
       <h2>Your past customers are your easiest next jobs</h2>
     </div>
     <div>
-      <p>Once you are found and reviewed, the next step is the people who already paid you. Tier 3 shows a Due list of who is due for service, loads in your past customers, and sends win-back messages written with AI help. Every message is reviewed by us before it goes out. The Due list is live today. The import and win-back messages are included at launch.</p>
-      <p><a class="link-arrow light" href="past-customers/">How Bring Back works</a></p>
+      <p>Once you are found and reviewed, the next step is the people who already paid you. Money List loads in your past jobs and texts you a daily list: who is due for service, or who got a quote and never booked. Each name comes with a short personal message. You tap to send it from your own phone. We never text your customers for you. Included at launch.</p>
+      <p><a class="link-arrow light" href="past-customers/">How Money List works</a></p>
     </div>
   </div>
 </section>
@@ -391,7 +392,7 @@
       <p class="kicker">FAQ</p>
       <h2>Straight answers</h2>
     </div>
-    <div class="faq"><details><summary><h3>What is Service Momentum?</h3></summary><div class="faq-a"><p>Service Momentum is a done-for-you growth system for home-service businesses running 1 to 5 trucks. We help you get found on Google Maps and in AI answers like ChatGPT and Google AI, get more 5-star Google reviews, and reply to every new lead fast. We set it up and run it for you.</p></div></details><details><summary><h3>Who is it for?</h3></summary><div class="faq-a"><p>Owner-run home-service businesses with 1 to 5 trucks: HVAC and mini-split, plumbing, water heaters, boilers, electrical, chimney, septic, tree work and similar trades. It fits best if you already do good work and want more people to find you and call you.</p></div></details><details><summary><h3>How much does it cost?</h3></summary><div class="faq-a"><p>Plans are $49, $149 or $497 a month. Tier 1 is your website with hosting and upkeep. Tier 2 adds Google Business Profile upkeep, lead alerts, review requests and fast lead replies. Tier 3 adds the past-customer system. One-time setup, quoted on your free call. See the <a href="pricing/">pricing page</a>.</p></div></details><details><summary><h3>Do you guarantee rankings, leads or reviews?</h3></summary><div class="faq-a"><p>No. Nobody can honestly promise a spot on Google Maps or in an AI answer, and we never will. What we do is fix and keep up the things Google and AI tools look at, and make it easy for happy customers to leave a review.</p></div></details><details><summary><h3>Does AI send messages to my customers on its own?</h3></summary><div class="faq-a"><p>No. In Tier 3 we use AI to help write win-back messages, and every message is reviewed by us before it goes out. Lead alerts and review requests are plain, set messages, not AI.</p></div></details><details><summary><h3>Do I own my website and domain?</h3></summary><div class="faq-a"><p>You own your domain. Hosting is included in every plan, so there is no separate hosting bill.</p></div></details><details><summary><h3>Do I have to switch from Jobber, Housecall Pro or QuickBooks?</h3></summary><div class="faq-a"><p>No. We are not a CRM and we do not replace your job software or your books. You keep what you use today.</p></div></details><details><summary><h3>What happens on the free Google check?</h3></summary><div class="faq-a"><p>It is a 15-minute call. We search for your service and town the way a customer would, then look at your Google Maps listing, your reviews and what AI tools say, next to the shops near you. You get a short list of fixes either way.</p></div></details><details><summary><h3>Where do you work?</h3></summary><div class="faq-a"><p>We are based in Maine and work with home-service owners anywhere in the US. Everything is done remotely.</p></div></details></div>
+    <div class="faq"><details><summary><h3>What is Service Momentum?</h3></summary><div class="faq-a"><p>Service Momentum is a done-for-you growth system for home-service businesses running 1 to 5 trucks. We help you get found on Google Maps and in AI answers like ChatGPT and Google AI, get more 5-star Google reviews, and reply to every new lead fast. We set it up and run it for you.</p></div></details><details><summary><h3>Who is it for?</h3></summary><div class="faq-a"><p>Owner-run home-service businesses with 1 to 5 trucks: HVAC and mini-split, plumbing, water heaters, boilers, electrical, chimney, septic, tree work and similar trades. It fits best if you already do good work and want more people to find you and call you.</p></div></details><details><summary><h3>How much does it cost?</h3></summary><div class="faq-a"><p>Plans are $49, $149 or $497 a month. Found ($49) is your website, your Google profile set up right, and a text to your phone for every new lead. Growth ($149) adds a weekly review-ask list, a monthly report, and call and text tracking. Money List ($497) adds a daily tap-to-send list built from your past jobs. Setup is quoted on your call. See the <a href="pricing/">pricing page</a>.</p></div></details><details><summary><h3>Do you guarantee rankings, leads or reviews?</h3></summary><div class="faq-a"><p>No. Nobody can honestly promise a spot on Google Maps or in an AI answer, and we never will. What we do is fix and keep up the things Google and AI tools look at, and make it easy for happy customers to leave a review.</p></div></details><details><summary><h3>Do you text my customers for me?</h3></summary><div class="faq-a"><p>No. We never text your customers for you. You get a list on your phone with a short personal message ready for each name, and you tap to send it from your own phone.</p></div></details><details><summary><h3>Do I own my website and domain?</h3></summary><div class="faq-a"><p>You own your domain. Hosting is included in every plan, so there is no separate hosting bill.</p></div></details><details><summary><h3>Do I have to switch from Jobber, Housecall Pro or QuickBooks?</h3></summary><div class="faq-a"><p>No. We are not a CRM and we do not replace your job software or your books. You keep what you use today. We read your past jobs from QuickBooks, Google Sheets, your calendar, Jobber or Housecall Pro to build your list.</p></div></details><details><summary><h3>What happens on the free Google check?</h3></summary><div class="faq-a"><p>It is a 15-minute call. We search for your service and town the way a customer would, then look at your Google Maps listing, your reviews and what AI tools say, next to the shops near you. You get a short list of fixes either way.</p></div></details><details><summary><h3>Where do you work?</h3></summary><div class="faq-a"><p>We are based in Maine and work with home-service owners anywhere in the US. Everything is done remotely.</p></div></details></div>
   </div>
 </section>
 

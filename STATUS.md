@@ -1,6 +1,6 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 9, 2026 (catch-up fixes on PR #9). Current state only.
+Updated Dec 8, 2026 (text-first offer PR on top of PR #9). Current state only.
 
 ## Where things stand
 - PR #9 (branch `claude/sm-site-rebuild`) has a full rebuild of the site. NOT merged.
@@ -29,17 +29,21 @@ Updated Dec 9, 2026 (catch-up fixes on PR #9). Current state only.
 - Legal pages (privacy, terms, sms-consent) now use the same header and footer, built from `src/legal/`.
   Brand is Service Momentum; "T&R Growth LLC dba Service Momentum" only as the company name line.
 - Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (849 checks, incl. no raw entities like "&amp;ldquo;").
-- Plans: $49 / $149 / $497 a month (match Stripe, Dec 8). Setup has no number:
-  "One-time setup, quoted on your free call." Validate fails if "Setup from" comes back.
+- Plans: Found $49 / Growth $149 / Money List $497 a month (match Stripe, Dec 8). Setup has no number:
+  "Setup is quoted on your call." Validate fails if a setup amount or "Setup from" comes back.
+- Text-first: the owner gets texts (new leads, review-ask list, daily list). No dashboard or login
+  promised. We never text a client's customers; the owner taps to send from his own phone.
+  Validate fails if "Tier 1/2/3", "dashboard" promises, or "instant text to the lead" come back.
 - Features not live today are tagged "Included at launch".
 - Proof: Gavin's Mini Split Cleaning screenshots (top of page only, no customer data).
 - SEO: titles, descriptions, canonical, schema (ProfessionalService, Service, FAQPage, HowTo), sitemap.xml, robots.txt, llms.txt.
 - Form posts to Formspree (public form ID in js/config.js). Tested on a mock only.
-- Tier 1 "Start now" Stripe link is a placeholder until Ryan's yes.
+- Found "Start now" Stripe link is a placeholder until Ryan's yes.
 
 ## Not live yet (marked "at launch" on the site)
-- Tier 2: owner text for each new lead, instant text to new leads, review requests, monthly report.
-- Tier 3: past-customer import, win-back. (The Due list is live for Gavin and marked live.)
+- Found: lead text to the owner (needs carrier approval of our texting number).
+- Growth: weekly review-ask list, monthly report, call and text tracking.
+- Money List: past-job import and the daily tap-to-send list. (The in-app Due list is live for Gavin, but the daily text is not built yet, so the site marks it "at launch".)
 
 ## What's left
 - Ryan's OK to merge, after hello@ is confirmed.

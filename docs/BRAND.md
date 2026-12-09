@@ -21,9 +21,10 @@ truck count. **Never call them "small"** (the validator checks).
 
 Service Momentum is a **done-for-you growth system**: get found on Google Maps
 and in AI answers, get more 5-star reviews, reply to every lead fast. Bringing
-back past customers (Tier 3) is the top tier, not the headline. It is **not** a
-CRM and **not** self-serve software. Plans: $49 / $149 / $497 a month, setup
-from $2,000 (Ryan, Dec 7 2026).
+back past customers (Money List) is the top tier, not the headline. It is **not** a
+CRM and **not** self-serve software. Plans: Found $49 / Growth $149 / Money List $497 a month. Setup is
+quoted on the call, with no amount on the public site (Ryan, Dec 8 2026). The
+product is text-first: texts to the owner's phone, no dashboard or login.
 
 ## Logo
 

@@ -117,6 +117,17 @@ for (const f of LEGAL) {
 }
 for (const f of html) check(!/ServiceMomentum/.test(text(read(f)).replace(/servicemomentumsystems/gi, "")), `${f}: "ServiceMomentum" as one word`);
 for (const f of html) check(!/Setup (from|starts at)/i.test(text(read(f))), `${f}: setup price wording is back`);
+// Text-first offer: no setup amounts, old tier names, dashboard/login promises or texts sent to the lead
+for (const f of html) {
+  const t = text(read(f));
+  check(!/setup[^.]{0,40}\$\d/i.test(t) && !/\$\d[\d,]*[^.]{0,30}setup/i.test(t.replace(/\$(49|149|497)\b[^.]{0,20} a month/g, "")), `${f}: a setup amount is on the page`);
+  check(!/Tier [123]\b/.test(t), `${f}: old "Tier 1/2/3" names are back`);
+  check(!/\b(Get Found|Bring Back) (plan|\$|\()/.test(t), `${f}: old plan names are back`);
+  check(!/(log in to|login to|sign in to) (your|our|the) (dashboard|portal|account)|client (dashboard|portal)|your (dashboard|portal)(?! to)/i.test(t.replace(/no dashboard[^.]*/gi, "")), `${f}: dashboard or login promise`);
+  check(!/instant text to (each|the) (new )?lead|the lead gets an instant|win-back messages/i.test(t), `${f}: text-to-the-lead wording is back`);
+}
+check(!/\$\s?2,000|\$\s?1,000/.test(read("brand.config.json") + read("llms.txt") + read("docs/BRAND.md")), "setup amounts in brand.config.json, llms.txt or BRAND.md");
+check(read("pricing/index.html").includes("Setup is quoted on your call."), "pricing: must say Setup is quoted on your call.");
 
 // No double-escaped entities (they show as raw text like "&ldquo;")
 for (const f of tracked.filter((x) => /\.html$/.test(x) && existsSync(join(root, x)))) {
