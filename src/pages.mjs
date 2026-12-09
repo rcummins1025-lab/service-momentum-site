@@ -350,7 +350,7 @@ const home = {
     </div>
     <ol class="playbook">
       <li><strong>Ask at the end of the job,</strong> when they can see the clean unit or the fixed leak.</li>
-      <li><strong>Send one tap to your review page</strong> the same day. Every plan gets a ready-to-send request, and on Growth we send the ask for you. ${LAUNCH}</li>
+      <li><strong>Send one tap to your review page</strong> the same day. Every plan gets a ready-to-send request, and on Growth and Money List we send the ask for you. ${LAUNCH}</li>
       <li><strong>Ask every customer,</strong> not only the ones you think are happy. Google does not allow picking.</li>
       <li><strong>Never pay, discount or trade</strong> for a review. Ask for it on its own.</li>
       <li><strong>Reply to every review,</strong> good or bad, in a few days.</li>
@@ -470,7 +470,7 @@ const AI_FAQ = [
   },
   {
     q: "Which plan helps with AI answers?",
-    a: "Every plan. Found builds your website so AI tools can read it and sets up your Google profile. Growth adds a review ask to every customer after the job, which feeds the same signals."
+    a: "Every plan. Found builds your website so AI tools can read it and sets up your Google profile. Growth and Money List add a review ask to every customer after the job, which feeds the same signals."
   }
 ];
 
@@ -515,7 +515,7 @@ ${pageHead("Show up in AI answers", "Be the business AI tools can find, read and
     </div>
     <h2>What we will not do</h2>
     <p>No fake reviews, no spam pages for towns you do not serve and no promise of a ranking. Those tricks fail, and they can hurt your Google profile.</p>
-    <p class="included">The website side is in every plan. Your Google profile is in every plan. Asking every customer for a review is in <a href="${rel}pricing/">Growth and up</a>.</p>
+    <p class="included">The website side is in every plan. Your Google profile is in every plan. Asking every customer for a review is in <a href="${rel}pricing/">Growth and Money List</a>.</p>
   </div>
 </section>
 <section class="band band-paper">

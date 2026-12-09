@@ -1,11 +1,10 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 9, 2026 evening (PR #9 fixes from Ryan). Current state only.
+Updated Dec 9, 2026 evening (PR #9 fixes, then Service review fixes). Current state only.
 
 ## Where things stand
 - PR #9 (`claude/sm-site-rebuild`): full rebuild. NOT merged; live site is old. Hold merge until hello@ gets mail.
-- Merging `main` publishes the live site (GitHub Pages, CNAME servicemomentumsystems.com).
-- Preview (form switched off): private Claude page Ryan can open.
+- Merging `main` publishes the live site (GitHub Pages). Preview with the form off: private Claude page.
 
 ## Domain and tools
 - Tool advice (skills and MCP servers) given to Ryan Dec 9 in chat. Nothing installed or connected.
@@ -30,6 +29,8 @@ Updated Dec 9, 2026 evening (PR #9 fixes from Ryan). Current state only.
 - Plan wording (Ryan, Dec 9): Found = website, Google profile, lead EMAIL (no texts), own review link
   + ready-to-send review request. Growth = + lead text to the owner, we ask every customer for a review
   after the job. Money List = + we organize the customer book, weekly text of who is due again.
+- Review ask wording names Growth AND Money List everywhere (Service review, Dec 9).
+- LinkedIn sameAs in schema held: waits on Ryan confirming the company page is his.
 - No app, dashboard, login or calendar for clients. Everything happens by text with the owner.
   Validate fails if "Tier 1/2/3", "dashboard" promises, or "instant text to the lead" come back.
 - Features not live today are tagged "Included at launch".
