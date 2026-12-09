@@ -27,7 +27,7 @@ const LEGAL = ["privacy.html", "terms.html", "sms-consent.html"];
 const marketing = html.filter((f) => !LEGAL.includes(f));
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&rsquo;/g, "'").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ");
 const urlOf = (f) => SITE + "/" + f.replace(/(^|\/)index\.html$/, "$1");
-const SMS_WORDING = "I agree to receive text messages from T&amp;R Growth / ServiceMomentum about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase.";
+const SMS_WORDING = "I agree to receive text messages from Service Momentum (T&amp;R Growth LLC) about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase.";
 
 console.log(`\nPages: ${marketing.length} marketing, ${LEGAL.length} legal`);
 const ids = {};
@@ -85,7 +85,7 @@ for (const f of marketing) {
   if (f.includes("/") && f !== "pricing/index.html") check(types.includes("Service") && types.includes("BreadcrumbList"), `${f}: needs Service + BreadcrumbList schema`);
   // Honest copy
   const prices = [...t.matchAll(/\$\s?\d[\d,]*\d|\$\d/g)].map((m) => m[0].replace(/\s/g, ""));
-  for (const p of prices) check(["$49", "$149", "$497", "$2,000"].includes(p), `${f}: price ${p} is not an approved price`);
+  for (const p of prices) check(["$49", "$149", "$497"].includes(p), `${f}: price ${p} is not an approved price`);
   for (const bad of [/\bwe guarantee\b|guaranteed (results|leads|rankings|jobs|reviews)/i, /\b(10x|#1 ranking|rank #1|first page guaranteed)\b/i, /AI does (it )?all/i, /database reactivation/i, /\bsmall business(es)?\b/i, /\b\d{2,3}% (more|increase|of (owners|customers|leads))\b/i, /most popular/i, /trusted by \d/i]) {
     check(!bad.test(t), `${f}: banned claim ${bad}`);
   }
@@ -106,7 +106,17 @@ for (const f of marketing) {
 check((read("index.html").match(/tag-example">Example/g) || []).length >= 3, "index.html: hero example cards must be labelled");
 
 // Legal pages keep the A2P quote
-check(read("sms-consent.html").includes("T&amp;R Growth /\n          ServiceMomentum about my inquiry") || text(read("sms-consent.html")).includes("I agree to receive text messages from T&R Growth / ServiceMomentum about my inquiry"), "sms-consent.html: A2P quote missing");
+check(text(read("sms-consent.html")).includes("I agree to receive text messages from Service Momentum (T&R Growth LLC) about my inquiry"), "sms-consent.html: opt-in quote missing");
+// Brand: Service Momentum only. Legal pages may name the company (T&R Growth LLC dba Service Momentum,
+// or Service Momentum (T&R Growth LLC)) and quote real message text that names it. Nothing else.
+const LEGAL_TR_OK = /T&amp;R Growth LLC dba Service Momentum|Service Momentum \(T&amp;R Growth LLC\)|T&amp;R Growth LLC \(Service Momentum\)/g;
+for (const f of LEGAL) {
+  const h = read(f);
+  check(h.includes('class="site-head"') && h.includes('class="site-foot"'), `${f}: must use the site header and footer`);
+  check(!/T&(amp;)?R\b/.test(h.replace(LEGAL_TR_OK, "")), `${f}: T&R outside the company name line`);
+}
+for (const f of html) check(!/ServiceMomentum/.test(text(read(f)).replace(/servicemomentumsystems/gi, "")), `${f}: "ServiceMomentum" as one word`);
+for (const f of html) check(!/Setup (from|starts at)/i.test(text(read(f))), `${f}: setup price wording is back`);
 
 // No double-escaped entities (they show as raw text like "&ldquo;")
 for (const f of tracked.filter((x) => /\.html$/.test(x) && existsSync(join(root, x)))) {

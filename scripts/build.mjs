@@ -3,9 +3,10 @@
  * build.mjs: writes every marketing page from src/pages.mjs.
  * Run: npm run build. The output is plain static HTML that GitHub Pages serves
  * as is. Edit the words in src/pages.mjs, never the built HTML by hand.
- * Legal pages (privacy.html, terms.html, sms-consent.html) are not built here.
+ * Legal pages (privacy.html, terms.html, sms-consent.html) are built here too,
+ * from src/legal/*.html, inside the same header and footer.
  */
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE, PAGES } from "../src/pages.mjs";
@@ -168,8 +169,36 @@ ${page.form ? `<script src="${rel}js/lead-form.js" defer></script>\n` : ""}</bod
 `;
 }
 
+// Legal pages: same layout as the rest of the site, words from src/legal/.
+const LEGAL_UPDATED = "December 9, 2026";
+const LEGAL = [
+  { file: "privacy.html", crumb: "Privacy", h1: "Privacy Policy", title: "Privacy Policy | Service Momentum",
+    description: "How Service Momentum handles information from this website and its text messages. No cookies or analytics." },
+  { file: "terms.html", crumb: "Terms", h1: "Terms of Service", title: "Terms of Service | Service Momentum",
+    description: "Terms of Service for the Service Momentum website, including the SMS Terms for Service Momentum text messages." },
+  { file: "sms-consent.html", crumb: "SMS consent", h1: "SMS Consent", title: "SMS Consent | Service Momentum",
+    description: "How Service Momentum collects consent for its text messages. This page is for information only and is not a sign-up form." }
+].map((l) => ({
+  ...l,
+  path: l.file,
+  bodyClass: "legal",
+  schema: () => [{ "@type": "WebPage", name: l.h1, url: urlFor(l.file), publisher: { "@type": "Organization", name: "Service Momentum", url: SITE.url + "/" } }],
+  body: () => `<section class="page-head page-head-tight">
+  <div class="wrap narrow">
+    <p class="kicker">Legal</p>
+    <h1>${l.h1}</h1>
+    <p class="lead">Last updated: ${LEGAL_UPDATED}</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap narrow prose legal-prose">
+${readFileSync(join(root, "src/legal", l.file), "utf8").trim()}
+  </div>
+</section>`
+}));
+
 let n = 0;
-for (const page of PAGES) {
+for (const page of [...PAGES, ...LEGAL]) {
   const out = join(root, page.file);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, render(page));

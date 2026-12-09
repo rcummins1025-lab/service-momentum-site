@@ -6,7 +6,7 @@
  * - No fake stats, no fake reviews, no "AI does it all". Made-up data is
  *   always labelled "Example".
  * - Never show a client's customer data.
- * - Prices: $49 / $149 / $497 a month, "setup from $2,000". Nothing else.
+ * - Prices: $49 / $149 / $497 a month. Setup has no number: "One-time setup, quoted on your free call."
  */
 
 export const SITE = {
@@ -96,11 +96,11 @@ var TIERS = [
     short: "Get Found",
     price: 149,
     pick: true,
-    blurb: "Everything in Tier 1, plus Google Business Profile upkeep and a text alert for every new lead. Instant lead replies, review requests and a monthly report are included at launch.",
+    blurb: "Everything in Tier 1, plus Google Business Profile upkeep. A text to your phone for every new lead, instant lead replies, review requests and a monthly report are included at launch.",
     items: [
       "Everything in Tier 1",
       "Google Business Profile upkeep",
-      "A text alert to your phone for every new lead",
+      `A text to your phone for every new website lead ${LAUNCH}`,
       `An instant text to each new lead from your own business number ${LAUNCH}`,
       `Review requests after each job ${LAUNCH}`,
       `A plain monthly report ${LAUNCH}`
@@ -138,7 +138,7 @@ function tierCards(rel, headingLevel = "h3") {
   }
 </article>`
   ).join("")}</div>
-<p class="tier-note"><strong>Setup from $2,000.</strong> We quote it on the call. It depends on the tier and what we build.</p>
+<p class="tier-note"><strong>One-time setup, quoted on your free call.</strong> It depends on the tier and what we build.</p>
 <p class="tier-note"><span class="tag tag-launch">Included at launch</span> means it is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once your own texting number is approved by the phone carriers. On the call we tell you exactly what is on today.</p>`;
 }
 
@@ -201,7 +201,7 @@ function related(rel, skip) {
     ["google-maps/", "Get found on Google Maps", "Keep your Google Business Profile full, fresh and correct."],
     ["ai-search/", "Show up in AI answers", "Make your business easy for ChatGPT and Google AI to find and trust."],
     ["google-reviews/", "Get more 5-star reviews", "Ask every happy customer, the honest way."],
-    ["speed-to-lead/", "Reply to every lead fast", "A new lead hears back in seconds, not hours."],
+    ["speed-to-lead/", "Reply to every lead fast", "A new lead hears back fast, not hours later."],
     ["websites/", "A website built to get calls", "Fast on phones, easy to read, yours to keep."],
     ["past-customers/", "Bring back past customers", "See who is due and win them back. Tier 3."]
   ].filter(([p]) => p !== skip);
@@ -227,7 +227,7 @@ const HOME_FAQ = [
   },
   {
     q: "How much does it cost?",
-    a: "Plans are $49, $149 or $497 a month. Tier 1 is your website with hosting and upkeep. Tier 2 adds Google Business Profile upkeep, lead alerts, review requests and fast lead replies. Tier 3 adds the past-customer system. Setup starts at $2,000 and we quote it on the call. See the <a href=\"pricing/\">pricing page</a>."
+    a: "Plans are $49, $149 or $497 a month. Tier 1 is your website with hosting and upkeep. Tier 2 adds Google Business Profile upkeep, lead alerts, review requests and fast lead replies. Tier 3 adds the past-customer system. One-time setup, quoted on your free call. See the <a href=\"pricing/\">pricing page</a>."
   },
   {
     q: "Do you guarantee rankings, leads or reviews?",
@@ -331,7 +331,7 @@ const home = {
       </li>
       <li>
         <h3><a href="speed-to-lead/">Reply to every lead fast</a></h3>
-        <p>You get a text alert on every new lead. In Tier 2, the lead also gets an instant text from your own business number. ${LAUNCH}</p>
+        <p>In Tier 2 you get a text on every new website lead, and the lead gets an instant text from your own business number. ${LAUNCH}</p>
       </li>
     </ol>
   </div>
@@ -678,7 +678,7 @@ const speed = {
   title: "Speed to Lead: Reply to Every Lead Fast | Service Momentum",
   ogTitle: "Reply to every lead fast",
   description:
-    "Every new lead gets a fast reply. You get a text alert on your phone, and in Tier 2 the lead gets an instant text from your own business number.",
+    "In Tier 2, every new website lead gets a fast reply: you get a text on your phone and the lead gets an instant text from your own business number.",
   faq: SPEED_FAQ,
   schema: () => [
     serviceSchema(
@@ -689,14 +689,14 @@ const speed = {
     )
   ],
   body: (rel, { faqHtml }) => `
-${pageHead("Reply to every lead fast", "Be the first business that answers", "You are on a roof or under a sink. The lead is on your website. Here is how they still hear back in seconds.", rel)}
+${pageHead("Reply to every lead fast", "Be the first business that answers", "You are on a roof or under a sink. The lead is on your website. Here is how they still hear back fast.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("The first business to answer a new lead has the best shot at the job. We send you a text alert the moment a lead comes in, and in Tier 2 the lead also gets an instant text from your own business number saying you will confirm a time.")}
+    ${answer("The first business to answer a new lead has the best shot at the job. In Tier 2 you get a text the moment a lead comes in, and the lead gets an instant text from your own business number saying you will confirm a time. Both are included at launch.")}
     <h2>How it works</h2>
     <ol class="numbered big-steps">
       <li><strong>A lead fills in your website form.</strong> Name, phone, the job and a good time.</li>
-      <li><strong>You get a text alert on your phone.</strong> Who it is, what they need and how to reach them.</li>
+      <li><strong>You get a text on your phone.</strong> Who it is, what they need and how to reach them. ${LAUNCH}</li>
       <li><strong>The lead gets a text from your number.</strong> It says you got the request and the owner will confirm a time. ${LAUNCH}</li>
       <li><strong>Replies come straight to you.</strong> Word for word, no AI in the middle. ${LAUNCH}</li>
     </ol>
@@ -737,7 +737,7 @@ const WEB_FAQ = [
   },
   {
     q: "How much is a website?",
-    a: "Tier 1 is $49 a month with hosting and upkeep included. Setup starts at $2,000 and we quote it on the call."
+    a: "Tier 1 is $49 a month with hosting and upkeep included. One-time setup, quoted on your free call."
   }
 ];
 
@@ -774,7 +774,7 @@ ${pageHead("Tier 1: Website", "A website built to get calls", "Fast on phones, e
       <li><strong>You own your domain.</strong></li>
     </ul>
     <p>Want to see one live? <a href="${SITE.proofUrl}" rel="noopener" target="_blank">Gavin&rsquo;s Mini Split Cleaning</a> runs on a site we built.</p>
-    <p class="included">Tier 1 is <a href="${rel}pricing/">$49 a month</a>. Setup from $2,000.</p>
+    <p class="included">Tier 1 is <a href="${rel}pricing/">$49 a month</a>. One-time setup, quoted on your free call.</p>
   </div>
 </section>
 ${proofBlock(rel)}
@@ -862,7 +862,7 @@ ${ctaBand(rel)}`
 const PRICE_FAQ = [
   {
     q: "How much does Service Momentum cost?",
-    a: "Tier 1 is $49 a month, Tier 2 is $149 a month and Tier 3 is $497 a month. Setup starts at $2,000 and depends on the tier and what we build. We quote it on the call."
+    a: "Tier 1 is $49 a month, Tier 2 is $149 a month and Tier 3 is $497 a month. One-time setup, quoted on your free call. It depends on the tier and what we build."
   },
   {
     q: "Is hosting extra?",
@@ -885,7 +885,7 @@ const pricing = {
   title: "Pricing: $49, $149 or $497 a Month | Service Momentum",
   ogTitle: "Service Momentum pricing",
   description:
-    "Simple monthly plans for home-service businesses: Website $49, Get Found $149, Bring Back $497 a month. Hosting included. Setup from $2,000.",
+    "Simple monthly plans for home-service businesses: Website $49, Get Found $149, Bring Back $497 a month. Hosting included. Setup quoted on a free call.",
   faq: PRICE_FAQ,
   schema: () => [orgSchema()],
   body: (rel, { faqHtml }) => `
@@ -981,7 +981,7 @@ const contact = {
              without updating the registration and that page together. -->
         <label class="consent">
           <input type="checkbox" name="sms_consent" value="yes" />
-          <span>I agree to receive text messages from T&amp;R Growth / ServiceMomentum about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html#sms-terms" target="_blank" rel="noopener">Terms of Service</a>.</span>
+          <span>I agree to receive text messages from Service Momentum (T&amp;R Growth LLC) about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html#sms-terms" target="_blank" rel="noopener">Terms of Service</a>.</span>
         </label>
         <label class="consent">
           <input type="checkbox" name="contact_consent" value="yes" required />
