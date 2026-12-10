@@ -27,7 +27,7 @@ const LEGAL = ["privacy.html", "terms.html", "sms-consent.html"];
 const marketing = html.filter((f) => !LEGAL.includes(f));
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&rsquo;/g, "'").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ");
 const urlOf = (f) => SITE + "/" + f.replace(/(^|\/)index\.html$/, "$1");
-const SMS_WORDING = "I agree to receive text messages from Service Momentum (T&amp;R Growth LLC) about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase.";
+const SMS_WORDING = "I agree to receive text messages from T&amp;R Growth / ServiceMomentum about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase.";
 
 console.log(`\nPages: ${marketing.length} marketing, ${LEGAL.length} legal`);
 const ids = {};
@@ -141,16 +141,21 @@ for (const f of ["index.html", "pricing/index.html", "google-reviews/index.html"
 }
 
 // Legal pages keep the A2P quote
-check(text(read("sms-consent.html")).includes("I agree to receive text messages from Service Momentum (T&R Growth LLC) about my inquiry"), "sms-consent.html: opt-in quote missing");
-// Brand: Service Momentum only. Legal pages may name the company (T&R Growth LLC dba Service Momentum,
-// or Service Momentum (T&R Growth LLC)) and quote real message text that names it. Nothing else.
-const LEGAL_TR_OK = /T&amp;R Growth LLC dba Service Momentum|Service Momentum \(T&amp;R Growth LLC\)|T&amp;R Growth LLC \(Service Momentum\)/g;
+check(text(read("sms-consent.html")).includes("I agree to receive text messages from T&R Growth / ServiceMomentum about my inquiry"), "sms-consent.html: opt-in quote missing");
+// Brand: Service Momentum only. Legal pages may name the company (T&R Growth LLC dba Service Momentum),
+// use the registered A2P brand "T&R Growth / ServiceMomentum" (Ryan, Dec 10: revert optin), and quote
+// real message text that names the company. Nothing else.
+const LEGAL_TR_OK = /T&amp;R Growth \/ ServiceMomentum|T&amp;R Growth LLC dba Service Momentum|Service Momentum \(T&amp;R Growth LLC\)|T&amp;R Growth LLC \(Service Momentum\)/g;
 for (const f of LEGAL) {
   const h = read(f);
   check(h.includes('class="site-head"') && h.includes('class="site-foot"'), `${f}: must use the site header and footer`);
   check(!/T&(amp;)?R\b/.test(h.replace(LEGAL_TR_OK, "")), `${f}: T&R outside the company name line`);
 }
-for (const f of html) check(!/ServiceMomentum/.test(text(read(f)).replace(/servicemomentumsystems/gi, "")), `${f}: "ServiceMomentum" as one word`);
+// "ServiceMomentum" (one word) only inside the registered A2P brand, and only on legal pages and the contact form.
+const A2P_PAGES = new Set([...LEGAL, "contact.html"]);
+for (const f of html) check(!/ServiceMomentum/.test(text(read(f)).replace(/servicemomentumsystems/gi, "").replace(A2P_PAGES.has(f) ? /T&R Growth \/ ServiceMomentum/g : /$^/g, "")), `${f}: "ServiceMomentum" as one word`);
+// The registered A2P brand must be back on the legal pages (revert optin, Dec 10).
+for (const f of LEGAL) check(read(f).includes("T&amp;R Growth / ServiceMomentum"), `${f}: registered A2P brand "T&R Growth / ServiceMomentum" missing`);
 for (const f of html) check(!/Setup (from|starts at)/i.test(text(read(f))), `${f}: setup price wording is back`);
 // Text-first offer: no setup amounts, old tier names, dashboard/login promises or texts sent to the lead
 for (const f of html) {

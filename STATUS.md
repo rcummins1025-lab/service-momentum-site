@@ -1,6 +1,6 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 10, 2026 (headline confirmed by Ryan, PR #9). Repo renamed to `service-momentum-site`. Current state only.
+Updated Dec 10, 2026 (revert optin, PR #9). Repo renamed to `service-momentum-site`. Current state only.
 
 ## Where things stand
 - PR #9 (`claude/sm-site-rebuild`): full rebuild. NOT merged; live site is old. Hold merge until hello@ gets mail.
@@ -25,8 +25,9 @@ Updated Dec 10, 2026 (headline confirmed by Ryan, PR #9). Repo renamed to `servi
 
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
-- Legal pages built from `src/legal/`. "T&R Growth LLC dba Service Momentum" only as the company name line.
-- Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (1046 checks).
+- Legal pages built from `src/legal/`. "Revert optin" (Ryan via Service, Dec 10): the opt-in box, sms-consent quote and
+  brand lines on legal pages use the registered "T&R Growth / ServiceMomentum", word for word as main. Marketing pages: Service Momentum only.
+- Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (1049 checks).
 - Plans: Found $49 / Growth $149 / Money List $497 a month (match Stripe, Dec 8). Setup has no number:
   "Setup is quoted on your call." Validate blocks any setup amount.
 - Plan wording (Ryan, Dec 9): Found = website, Google profile, lead EMAIL (no texts), own review link
@@ -52,8 +53,6 @@ Updated Dec 10, 2026 (headline confirmed by Ryan, PR #9). Repo renamed to `servi
 
 ## Risks
 - hello@servicemomentumsystems.com is not confirmed working.
-- SMS opt-in box now reads "Service Momentum (T&R Growth LLC)" instead of the registered
-  "T&R Growth / ServiceMomentum". Carriers may want the campaign's opt-in text updated to match. Ryan decides before merge.
 - Legal pages still use hello@tnrgrowthagency.com until hello@servicemomentumsystems.com is confirmed. Sample texts on sms-consent still name T&R Growth LLC.
 - Growth "we ask every customer for a review" means WE contact customers; how it is sent is not decided or built.
 - No public phone number, so no Call button and no number on the first screen (the website playbook wants one).

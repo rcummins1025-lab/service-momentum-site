@@ -6,6 +6,7 @@
 | --- | --- |
 | **Service Momentum** | Everywhere a visitor looks: titles, header, copy, share card. |
 | **T&R Growth LLC** | Only as the legal operator: the Privacy, Terms and SMS Consent pages, and the one optional SMS opt-in box on the form (its wording is registered for A2P texting, so it is copied word for word). Nowhere else. |
+| **T&R Growth / ServiceMomentum** | The registered A2P texting brand (Ryan, Dec 10: "revert optin"). Word for word in the SMS opt-in box on the contact form, the opt-in quote on SMS Consent, and the brand lines on Privacy, Terms and SMS Consent. Never on marketing pages. |
 
 `scripts/validate.mjs` fails if T&R/TNR branding shows up anywhere else.
 

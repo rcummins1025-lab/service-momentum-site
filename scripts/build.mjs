@@ -174,11 +174,11 @@ ${page.form ? `<script src="${rel}js/lead-form.js" defer></script>\n` : ""}</bod
 const LEGAL_UPDATED = "December 9, 2026";
 const LEGAL = [
   { file: "privacy.html", crumb: "Privacy", h1: "Privacy Policy", title: "Privacy Policy | Service Momentum",
-    description: "How Service Momentum handles information from this website and its text messages. No cookies or analytics." },
+    description: "How T&R Growth LLC dba Service Momentum handles information from this website and its T&R Growth / ServiceMomentum text messages. No cookies or analytics." },
   { file: "terms.html", crumb: "Terms", h1: "Terms of Service", title: "Terms of Service | Service Momentum",
-    description: "Terms of Service for the Service Momentum website, including the SMS Terms for Service Momentum text messages." },
+    description: "Terms of Service for the Service Momentum website, including the SMS Terms for T&R Growth / ServiceMomentum text messages." },
   { file: "sms-consent.html", crumb: "SMS consent", h1: "SMS Consent", title: "SMS Consent | Service Momentum",
-    description: "How Service Momentum collects consent for its text messages. This page is for information only and is not a sign-up form." }
+    description: "How T&R Growth LLC dba Service Momentum collects consent for T&R Growth / ServiceMomentum text messages. This page is for information only and is not a sign-up form." }
 ].map((l) => ({
   ...l,
   path: l.file,

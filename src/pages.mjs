@@ -956,7 +956,7 @@ const contact = {
              without updating the registration and that page together. -->
         <label class="consent">
           <input type="checkbox" name="sms_consent" value="yes" />
-          <span>I agree to receive text messages from Service Momentum (T&amp;R Growth LLC) about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html#sms-terms" target="_blank" rel="noopener">Terms of Service</a>.</span>
+          <span>I agree to receive text messages from T&amp;R Growth / ServiceMomentum about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html#sms-terms" target="_blank" rel="noopener">Terms of Service</a>.</span>
         </label>
         <label class="consent">
           <input type="checkbox" name="contact_consent" value="yes" required />
