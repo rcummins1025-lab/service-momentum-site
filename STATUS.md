@@ -3,7 +3,7 @@
 Updated Dec 10, 2026 (revert optin, PR #9). Repo renamed to `service-momentum-site`. Current state only.
 
 ## Where things stand
-- PR #9 (`claude/sm-site-rebuild`): full rebuild. NOT merged; live site is old. Hold merge until hello@ gets mail.
+- PR #9 merged Dec 10 2:39 PM ET by Service (bb616ad), citing Ryan's "merge 9" in its chat. Live home checked same minute: new hero shows. hello@ mail test still not done.
 - Merging `main` publishes the live site (GitHub Pages). Preview with the form off: private Claude page.
 - Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex (Dec 8).
 
@@ -46,7 +46,7 @@ Updated Dec 10, 2026 (revert optin, PR #9). Repo renamed to `service-momentum-si
   middleware dueService.js has the in-app Due list only and says "Nothing here messages anyone" (main cf6711f).
 
 ## What's left
-- Ryan's OK to merge, after hello@ is confirmed.
+- Ryan sends a test email to hello@servicemomentumsystems.com (now public in the footer).
 - LinkedIn sameAs on home and pricing schema (Service says Ryan OK'd it Dec 10). Validate keeps it.
 - One test lead to the live form, with Ryan's OK.
 - Search Console (sitemap, Change of Address) and Service Momentum's own Google Business Profile.
