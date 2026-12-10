@@ -113,6 +113,15 @@ check((read("index.html").match(/tag-example">Example/g) || []).length >= 2 && r
 for (const f of html) {
   check(!/\bwe (will )?(text|contact|call|message) your (past )?customers/i.test(read(f)), `${f}: never say we text or contact the owner's customers`);
 }
+// Anything we send to a client's customers is not built yet, so every such line says "at launch".
+for (const f of [...html, "llms.txt"]) {
+  const text = read(f).replace(/<script[\s\S]*?<\/script>/g, (m) => m.replace(/[{}\[\]"]/g, " ")).replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ");
+  for (const sent of text.split(/(?<=[.!?])\s+|\n/)) {
+    if (/\bwe (send|ask|text|message|email)\b[^.]*\bcustomers?\b/i.test(sent) && !/\bnever\b/i.test(sent) && !/at launch/i.test(sent) && !/^\s*(Ask|Send)/.test(sent)) {
+      check(false, `${f}: a line about messaging customers needs "(at launch)": ${sent.trim().slice(0, 90)}`);
+    }
+  }
+}
 for (const f of ["index.html", "pricing/index.html", "google-reviews/index.html", "speed-to-lead/index.html", "past-customers/index.html", "websites/index.html", "llms.txt"]) {
   check(!/included at launch/i.test(read(f)), `${f}: use "(at launch)", not "Included at launch"`);
   check(!/many owners/i.test(read(f)), `${f}: no "many owners" claims`);

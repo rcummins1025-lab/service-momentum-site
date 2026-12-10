@@ -12,7 +12,7 @@
 ## What we do not do
 - No guarantees of rankings, leads, reviews or revenue.
 - No fake or paid reviews, no review gating, no discounts traded for reviews.
-- No sales texts to a client's customers. The only message we send customers is a review ask after the job, on Growth and Money List. Leads and due lists go to the owner, who reaches out personally.
+- No sales texts to a client's customers. On Growth and Money List, we ask every customer for a review after the job (at launch). Leads and due lists go to the owner, who reaches out personally.
 - No app, dashboard or login for clients. Everything happens by text with the owner.
 - Not a CRM. Clients keep whatever they use today.
 

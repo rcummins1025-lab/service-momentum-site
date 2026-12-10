@@ -351,10 +351,11 @@ p { margin: 0 0 1em; }
   box-shadow: 0 -8px 24px rgba(14, 26, 54, 0.1);
 }
 .mobile-bar .btn { min-height: 48px; padding: 10px 8px; font-size: 0.95rem; }
-/* On home the hero has the same two buttons, so the bar waits until they scroll away
-   and never covers the example phone on the first screen. */
+/* On home the hero has the same two buttons, so the bar is hidden by default (also with
+   no JavaScript) and only shows once they scroll away. It never covers the hero phone. */
 .mobile-bar { transition: transform 0.2s ease, visibility 0.2s; }
-.mobile-bar.is-tucked { transform: translateY(110%); visibility: hidden; }
+.page-home .mobile-bar { transform: translateY(110%); visibility: hidden; }
+.page-home .mobile-bar.is-shown { transform: none; visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .mobile-bar { transition: none; } }
 @media (min-width: 980px) { .mobile-bar { display: none; } body { padding-bottom: 0; } }
 .page-contact .mobile-bar { display: none; }
@@ -385,8 +386,14 @@ p { margin: 0 0 1em; }
 .compare td:last-child { padding-right: 0; }
 @media (min-width: 860px) { .compare { font-size: 1.02rem; } .compare th, .compare td { padding: 18px 16px; } }
 
-/* Light motion: sections below the first screen fade in once; off for reduced motion */
+/* Light motion. Nothing is ever hidden by default: a section only gets .rise
+   (a short fade up) the moment it is about to scroll into view, so with no
+   JavaScript, in a full-page capture or in print, everything shows. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
-  .reveal.in { opacity: 1; transform: none; }
+  .rise { animation: rise 0.55s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+@media print {
+  .rise { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .mobile-bar { display: none !important; }
 }

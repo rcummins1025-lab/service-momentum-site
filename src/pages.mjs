@@ -250,6 +250,7 @@ const home = {
   file: "index.html",
   path: "",
   crumb: "Home",
+  bodyClass: "page-home",
   title: "Get Found on Google Maps and AI Answers | Service Momentum",
   ogTitle: "Service Momentum: get found, get reviewed, reply first",
   description:
@@ -312,7 +313,7 @@ const home = {
     <ul class="results">
       <li><p class="result-num"><span data-count="3">3</span></p><h3>Places you get found</h3><p>Google Maps, AI answers like ChatGPT, and your own fast website.</p></li>
       <li><p class="result-num"><span data-count="1">1</span> tap</p><h3>To your review page</h3><p>Your own review link and a ready-to-send request, in every plan.</p></li>
-      <li><p class="result-num"><span data-count="5">5</span> in 1</p><h3>Tools in one system</h3><p>Website, reviews and listings, plus lead alerts and your who&rsquo;s-due list ${LAUNCH}. One monthly bill.</p></li>
+      <li><p class="result-num"><span data-count="5">5</span> in 1</p><h3>Tools in one system</h3><p>Website, reviews and your Google profile, plus lead alerts and your who&rsquo;s-due list (both at launch). One monthly bill.</p></li>
     </ul>
   </div>
 </section>
@@ -357,9 +358,9 @@ const home = {
         <tbody>
           <tr><th scope="row">A web designer</th><td>Your fast, phone-first website, with hosting and small edits included.</td></tr>
           <tr><th scope="row">A review app</th><td>Your own review link and a ready-to-send request. On Growth and Money List, we ask every customer for you ${LAUNCH}.</td></tr>
-          <tr><th scope="row">An answering service</th><td>Every new website lead sent to you right away, by email on Found or by text on Growth and Money List ${LAUNCH}. You call back first.</td></tr>
+          <tr><th scope="row">Missing website leads</th><td>Every new website lead sent to you, by email on Found or by text on Growth and Money List ${LAUNCH}. You call them back yourself.</td></tr>
           <tr><th scope="row">A reminder or CRM app</th><td>On Money List, a text to you each week with who is due again: name, number and last job ${LAUNCH}.</td></tr>
-          <tr><th scope="row">A listings service</th><td>Your Google Business Profile set up right, and your business easy for AI answers to read.</td></tr>
+          <tr><th scope="row">A listings service</th><td>Your Google Business Profile set up right, and your website set up so AI answers can read it.</td></tr>
         </tbody>
         <tfoot><tr><td colspan="2">One monthly bill. No app, no login. Everything happens by text with you, the owner.</td></tr></tfoot>
       </table>
@@ -806,7 +807,7 @@ const PAST_FAQ = [
   },
   {
     q: "Do you text my customers for me?",
-    a: "The due list comes to you, the owner, and you reach out to each customer yourself, so it comes from you. The only thing we send your customers is a review ask after the job, on Growth and Money List."
+    a: "No. On Growth and Money List, we ask every customer for a review after the job (at launch). The due list itself comes only to you, the owner, and you reach out to each customer yourself."
   },
   {
     q: "What do you need from me?",

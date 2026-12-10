@@ -1,6 +1,6 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 10, 2026 (Adaptify-style home on PR #9). Current state only.
+Updated Dec 10, 2026 (Service review fixes on the Adaptify home, PR #9). Current state only.
 
 ## Where things stand
 - PR #9 (`claude/sm-site-rebuild`): full rebuild. NOT merged; live site is old. Hold merge until hello@ gets mail.
@@ -12,14 +12,14 @@ Updated Dec 10, 2026 (Adaptify-style home on PR #9). Current state only.
 ## Design (Dec 9 and 10)
 - Headlines: Barlow Semi Condensed 800, self-hosted (~31 KB). Body: system font. No eyebrow labels.
 - Home hero phone: lead text drops in once, Maps list, AI card below. Listings readable 360 to 1440 px.
-- Gavin: no proof in the hero. One short "See it running for a real shop" section lower on home,
-  one screenshot, link opens in a new tab. Removed from the websites page; one line in llms.txt.
+- Gavin: no proof in the hero; one short "See it running for a real shop" section low on home, one line in llms.txt.
 - Lighthouse phone (local) home 100/100/100/100, LCP 1.2 s, CLS 0.
 - No pills, glows, blur, sparkle icons or filled number squares (Service, Dec 9). "Example" is plain uppercase, one label on the hero phone.
 - One launch phrase everywhere: "(at launch)" on every not-live item, schema and llms.txt too. Validate fails on "Included at launch" or "many owners".
-- Home phone: bottom button bar stays tucked while the hero buttons show, so it never covers the phone on the first screen.
+- Home phone: bottom button bar is hidden in CSS on home and shows only after the hero buttons scroll away (never with JS off).
 - Home (Dec 10, Ryan): Adaptify-style order. Headline "Get found, get booked, and know who's due", 3 result boxes
-  (3 places, 1 tap, 5 in 1), 3 steps, "Instead of 5 tools" table. Fade-in and count-up once, off for reduced motion.
+  (3 places, 1 tap, 5 in 1), 3 steps, "Instead of 5 tools" table. Rise-in and count-up run only as a section
+  enters view; nothing is hidden by default, so print, full-page captures and no-JS show everything.
 
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
@@ -33,7 +33,8 @@ Updated Dec 10, 2026 (Adaptify-style home on PR #9). Current state only.
   after the job. Money List = + we organize the customer book, weekly text of who is due again.
 - Review ask names Growth AND Money List. Reviews copy says only the review link and request are set up on day one.
 - No app, dashboard, login or calendar for clients. Everything happens by text with the owner.
-  Validate fails if "Tier 1/2/3", "dashboard" promises, or "instant text to the lead" come back.
+  Validate fails on "Tier 1/2/3", "dashboard" promises, "instant text to the lead", or a "we text/ask/send
+  ... customers" line without "(at launch)" or "never".
 - SEO: titles, descriptions, canonical, schema (ProfessionalService, Service, FAQPage, HowTo), sitemap.xml, robots.txt, llms.txt.
 - Form posts to Formspree (public form ID in js/config.js). Tested on a mock only.
 - Found "Start now" Stripe link is a placeholder until Ryan's yes.
@@ -55,5 +56,4 @@ Updated Dec 10, 2026 (Adaptify-style home on PR #9). Current state only.
   "T&R Growth / ServiceMomentum". Carriers may want the campaign's opt-in text updated to match. Ryan decides before merge.
 - Legal pages still use hello@tnrgrowthagency.com until hello@servicemomentumsystems.com is confirmed. Sample texts on sms-consent still name T&R Growth LLC.
 - Growth "we ask every customer for a review" means WE contact customers; how it is sent is not decided or built.
-- "Instead of an answering service" is only partly true: we send leads to the owner, we do not answer calls.
 - No public phone number, so no Call button and no number on the first screen (the website playbook wants one).

@@ -155,9 +155,12 @@ least 48px tall.
 - **Steps:** big blue numerals, no filled circles.
 - **Compare table:** two columns, "Instead of" and "With Service Momentum",
   hairline rows, a bold footer line.
-- **Motion:** new-lead text drops in once; sections below the first screen fade
-  in once; result numbers count up once. All off for reduced motion, and
-  everything shows with no JavaScript.
+- **Motion:** new-lead text drops in once; sections below the first screen rise
+  in once as they enter view; result numbers count up once. Nothing is hidden
+  by default (no opacity 0 in CSS), so print, full-page captures and no-JS show
+  everything. All off for reduced motion.
+- **Mobile bar on home:** hidden in CSS, shown by JS only after the hero buttons
+  scroll off the top. Other pages show it as before.
 - **What we do board:** four full-width link rows with a hairline between them.
 - **Proof band:** one short navy section low on the home page, "See it running
   for a real shop", with one browser-frame screenshot and a link. No proof in the
