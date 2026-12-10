@@ -27,35 +27,20 @@
 
   // Light motion, skipped for people who ask for less motion. Nothing starts
   // hidden: a section gets a short fade up only as it is about to scroll into
-  // view, and result numbers count up once when seen.
+  // view.
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!still && "IntersectionObserver" in window) {
     var once = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         once.unobserve(en.target);
-        if (en.target.hasAttribute("data-count")) countUp(en.target);
-        else en.target.classList.add("rise");
+        en.target.classList.add("rise");
       });
     }, { rootMargin: "0px 0px 0px 0px", threshold: 0 });
     var secs = document.querySelectorAll("main .band");
     for (var j = 0; j < secs.length; j++) {
       if (secs[j].getBoundingClientRect().top > window.innerHeight) once.observe(secs[j]);
     }
-    var nums = document.querySelectorAll("[data-count]");
-    for (var k = 0; k < nums.length; k++) once.observe(nums[k]);
-  }
-  function countUp(el) {
-    var end = parseInt(el.getAttribute("data-count"), 10);
-    if (!(end > 0)) return;
-    var t0 = null;
-    function step(t) {
-      if (t0 === null) t0 = t;
-      var p = Math.min((t - t0) / 900, 1);
-      el.textContent = String(Math.max(1, Math.round(end * (1 - Math.pow(1 - p, 3)))));
-      if (p < 1) window.requestAnimationFrame(step);
-    }
-    window.requestAnimationFrame(step);
   }
 
   // "Start now" goes to the Tier 1 Stripe link only when one is set and safe.

@@ -1,6 +1,6 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 10, 2026 (Service review fixes on the Adaptify home, PR #9). Current state only.
+Updated Dec 10, 2026 (Service trim pass on the Adaptify home, PR #9; Claude was out of usage). Current state only.
 
 ## Where things stand
 - PR #9 (`claude/sm-site-rebuild`): full rebuild. NOT merged; live site is old. Hold merge until hello@ gets mail.
@@ -13,19 +13,25 @@ Updated Dec 10, 2026 (Service review fixes on the Adaptify home, PR #9). Current
 - Headlines: Barlow Semi Condensed 800, self-hosted (~31 KB). Body: system font. No eyebrow labels.
 - Home hero phone: lead text drops in once, Maps list, AI card below. Listings readable 360 to 1440 px.
 - Gavin: no proof in the hero; one short "See it running for a real shop" section low on home, one line in llms.txt.
-- Lighthouse phone (local) home 100/100/100/100, LCP 1.2 s, CLS 0.
+- Lighthouse phone (local, Service, Dec 10) home 99 to 100 / 100 / 100 / 100, LCP 1.4 s, CLS 0 (score moves 99 to 100 run to run).
 - No pills, glows, blur, sparkle icons or filled number squares (Service, Dec 9). "Example" is plain uppercase, one label on the hero phone.
 - One launch phrase everywhere: "(at launch)" on every not-live item, schema and llms.txt too. Validate fails on "Included at launch" or "many owners".
 - Home phone: bottom button bar is hidden in CSS on home and shows only after the hero buttons scroll away (never with JS off).
-- Home (Dec 10, Ryan): Adaptify-style order. Headline "Get found, get booked, and know who's due", 3 result boxes
-  (3 places, 1 tap, 5 in 1), 3 steps, "Instead of 5 tools" table. Rise-in and count-up run only as a section
-  enters view; nothing is hidden by default, so print, full-page captures and no-JS show everything.
+- Home (Dec 10, Ryan): Adaptify-style order, trimmed. Hero, 3 steps, "Instead of 5 tools" table, plans, reviews,
+  one real-shop example (Gavin), FAQ, closing call to action. Rise-in runs only as a section enters view;
+  nothing is hidden by default, so print, full-page captures and no-JS show everything.
+- Cut as repeats (Dec 10, Service): the 3 result boxes (and the count-up JS and CSS), the "Four things" board,
+  the past-customers block (still on /past-customers/ and in the plans, table and FAQ), the table footer line
+  about no app and no login (said again under the plans), and the "every plan gets a request" half of review step 2.
+- Hero label is "Example: Your phone and an AI answer"; the AI card has no label of its own (validate allows one label).
+- Headline is unchanged ("Get found, get booked, and know who's due"). Ryan has not decided: "more calls" or "keep booked".
+- Gavin screenshot loads right away (low priority) so a full-page capture without scrolling shows it.
 
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
 - Legal pages (privacy, terms, sms-consent) now use the same header and footer, built from `src/legal/`.
   Brand is Service Momentum; "T&R Growth LLC dba Service Momentum" only as the company name line.
-- Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (1032 checks).
+- Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (1031 checks).
 - Plans: Found $49 / Growth $149 / Money List $497 a month (match Stripe, Dec 8). Setup has no number:
   "Setup is quoted on your call." Validate fails if a setup amount or "Setup from" comes back.
 - Plan wording (Ryan, Dec 9): Found = website, Google profile, lead EMAIL (no texts), own review link

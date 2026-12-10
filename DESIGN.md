@@ -144,24 +144,22 @@ least 48px tall.
 
 - **Buttons:** solid blue (Blue Ink on light, Working Blue with navy text on
   dark), plus a ghost outline for the second choice.
-- **Home order (Dec 10, Adaptify-style):** hero, three result boxes, the four
-  things board, 3 steps, "Instead of 5 tools" table, plans, reviews, proof,
-  past customers, FAQ, closing call to action.
+- **Home order (Dec 10, trimmed by Service):** hero, 3 steps, "Instead of 5 tools"
+  table, plans, reviews, one short real-shop example, FAQ, closing call to action.
+  Cut as repeats: the three result boxes, the "four things" board and the
+  past-customers block (all said again by the table, plans and FAQ).
 - **Hero phone:** an example phone showing a new-lead text dropping in over a
   Google Maps list with "Your Business Name" first. One "Example" label above
-  the phone; the AI answer card below it keeps its own.
-- **Result boxes:** three white cards with a big blue number (3 places, 1 tap,
-  5 in 1). Facts about the system only, never customer counts or results.
+  the phone and the AI answer card under it; the card has no label of its own.
 - **Steps:** big blue numerals, no filled circles.
 - **Compare table:** two columns, "Instead of" and "With Service Momentum",
   hairline rows, a bold footer line.
 - **Motion:** new-lead text drops in once; sections below the first screen rise
-  in once as they enter view; result numbers count up once. Nothing is hidden
+  in once as they enter view. Nothing is hidden
   by default (no opacity 0 in CSS), so print, full-page captures and no-JS show
   everything. All off for reduced motion.
 - **Mobile bar on home:** hidden in CSS, shown by JS only after the hero buttons
   scroll off the top. Other pages show it as before.
-- **What we do board:** four full-width link rows with a hairline between them.
 - **Proof band:** one short navy section low on the home page, "See it running
   for a real shop", with one browser-frame screenshot and a link. No proof in the
   hero, no logos, counts, testimonials or stats.

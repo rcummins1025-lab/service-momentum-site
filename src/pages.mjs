@@ -162,7 +162,7 @@ function proofBlock(rel) {
     <div class="proof-shots">
       <a href="${SITE.proofUrl}" rel="noopener" target="_blank" class="shot shot-desk" aria-label="A live client website, opens in a new tab">
         <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>gavinsminisplitcleaning.com</span></span>
-        <img src="${rel}assets/proof/gavin-desktop.webp" srcset="${rel}assets/proof/gavin-desktop-632.webp 632w, ${rel}assets/proof/gavin-desktop.webp 1200w" sizes="(max-width: 760px) 92vw, 560px" width="1200" height="760" loading="lazy" decoding="async" alt="Screenshot of a live client website on a computer: the headline reads Professional mini-split cleaning in York County, Maine and the NH Seacoast, with prices, a Request a Cleaning button and a photo of a unit being cleaned." />
+        <img src="${rel}assets/proof/gavin-desktop.webp" srcset="${rel}assets/proof/gavin-desktop-632.webp 632w, ${rel}assets/proof/gavin-desktop.webp 1200w" sizes="(max-width: 760px) 92vw, 560px" width="1200" height="760" fetchpriority="low" decoding="async" alt="Screenshot of a live client website on a computer: the headline reads Professional mini-split cleaning in York County, Maine and the NH Seacoast, with prices, a Request a Cleaning button and a photo of a unit being cleaned." />
       </a>
     </div>
   </div>
@@ -279,7 +279,7 @@ const home = {
       <p class="hero-note">15 minutes. We show you how you look next to the shops near you. No pressure.</p>
     </div>
     <div class="hero-art">
-      <p class="art-label">${EXAMPLE} The Growth plan on your phone</p>
+      <p class="art-label">${EXAMPLE} Your phone and an AI answer</p>
       <div class="phone" role="img" aria-label="Example of the Growth plan on an owner's phone, with made-up businesses: a text about a new lead, and a Google Maps search for heating repair near me with Your Business Name listed first.">
         <div class="phone-screen" aria-hidden="true">
           <div class="notif">
@@ -296,40 +296,11 @@ const home = {
         </div>
       </div>
       <div class="card-x card-ai">
-        <p class="card-top">AI answer ${EXAMPLE}</p>
+        <p class="card-top">AI answer</p>
         <p class="ai-q">Who cleans mini-splits near me?</p>
         <p class="ai-a"><strong>Your Business Name</strong> is a well-reviewed local option. They list mini-split cleaning, the towns they serve and their prices on their site&hellip;</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band band-paper" id="results">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>One system, done for you</h2>
-      <p>What the system does for your shop, in three numbers.</p>
-    </div>
-    <ul class="results">
-      <li><p class="result-num"><span data-count="3">3</span></p><h3>Places you get found</h3><p>Google Maps, AI answers like ChatGPT, and your own fast website.</p></li>
-      <li><p class="result-num"><span data-count="1">1</span> tap</p><h3>To your review page</h3><p>Your own review link and a ready-to-send request, in every plan.</p></li>
-      <li><p class="result-num"><span data-count="5">5</span> in 1</p><h3>Tools in one system</h3><p>Website, reviews and your Google profile, plus lead alerts and your who&rsquo;s-due list (both at launch). One monthly bill.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="band" id="leads">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Four things that decide who gets the call</h2>
-      <p>When someone needs a plumber or a heating tech, they search, read reviews and call the first business that looks right and answers. We work on all four for you.</p>
-    </div>
-    <ol class="board">
-      <li><a class="board-row" href="google-maps/"><h3>Show up on Google&nbsp;Maps</h3><p>Most local jobs start on the map. We keep your Google Business Profile complete and current: services, towns, hours, photos and posts.</p></a></li>
-      <li><a class="board-row" href="ai-search/"><h3>Show up in AI answers</h3><p>People now ask ChatGPT and Google AI who to call. We make your business easy for these tools to find, read and trust.</p></a></li>
-      <li><a class="board-row" href="google-reviews/"><h3>Get more 5-star reviews</h3><p>Happy customers forget to post. We make asking easy, right after the job, with one tap to your review page. Never bought, never traded.</p></a></li>
-      <li><a class="board-row" href="speed-to-lead/"><h3>Reply to every lead fast</h3><p>You hear about every new lead fast: by email on Found, by text to your phone on Growth and Money List. Tap to call back. ${LAUNCH}</p></a></li>
-    </ol>
   </div>
 </section>
 
@@ -362,7 +333,7 @@ const home = {
           <tr><th scope="row">A reminder or CRM app</th><td>On Money List, a text to you each week with who is due again: name, number and last job ${LAUNCH}.</td></tr>
           <tr><th scope="row">A listings service</th><td>Your Google Business Profile set up right, and your website set up so AI answers can read it.</td></tr>
         </tbody>
-        <tfoot><tr><td colspan="2">One monthly bill. No app, no login. Everything happens by text with you, the owner.</td></tr></tfoot>
+        <tfoot><tr><td colspan="2">One monthly bill for all of it.</td></tr></tfoot>
       </table>
     </div>
   </div>
@@ -388,7 +359,7 @@ const home = {
     </div>
     <ol class="playbook">
       <li><strong>Ask at the end of the job,</strong> when they can see the clean unit or the fixed leak.</li>
-      <li><strong>Send one tap to your review page</strong> the same day. Every plan gets a ready-to-send request, and on Growth and Money List we send the ask for you ${LAUNCH}.</li>
+      <li><strong>Send one tap to your review page</strong> the same day. On Growth and Money List we send the ask for you ${LAUNCH}.</li>
       <li><strong>Ask every customer,</strong> not only the ones you think are happy. Google does not allow picking.</li>
       <li><strong>Never pay, discount or trade</strong> for a review. Ask for it on its own.</li>
       <li><strong>Reply to every review,</strong> good or bad, in a few days.</li>
@@ -397,19 +368,6 @@ const home = {
 </section>
 
 ${proofBlock(rel)}
-
-<section class="band" id="between-jobs">
-  <div class="wrap split">
-    <div>
-      <h2>Your past customers are your easiest next jobs</h2>
-    </div>
-    <div>
-      <p>On Money List we organize your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices. Each week we text you, the owner, who is due for service again, with their name, number and last job ${LAUNCH}.</p>
-      <p>We never text your customers about it. You reach out to them yourself.</p>
-      <p><a class="link-arrow" href="past-customers/">How Money List works</a></p>
-    </div>
-  </div>
-</section>
 
 <section class="band band-paper" id="faq">
   <div class="wrap narrow">

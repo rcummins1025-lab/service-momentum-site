@@ -189,19 +189,6 @@ p { margin: 0 0 1em; }
 .split { display: grid; gap: 16px; }
 @media (min-width: 860px) { .split { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; } }
 
-/* What we do: a board of four rows, each a link */
-.board { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--sm-ink); }
-.board li { border-bottom: 1px solid var(--sm-line); }
-.board-row { display: grid; gap: 6px; padding: 22px 0; color: var(--sm-ink); text-decoration: none; transition: background 0.2s; }
-.board-row h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.55rem, 4.4vw, 2.1rem); letter-spacing: -0.005em; line-height: 1.02; margin: 0; }
-.board-row h3::after { content: " \2192"; color: var(--sm-blue-ink); transition: margin 0.2s; }
-.board-row p { margin: 0; color: var(--sm-muted); max-width: 62ch; }
-.board-row:hover h3 { color: var(--sm-blue-ink); }
-@media (min-width: 860px) {
-  .board-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: baseline; padding: 28px 8px; }
-  .board-row:hover { background: var(--sm-paper); }
-}
-
 /* Steps */
 .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 22px; }
 .steps li { counter-increment: s; padding-left: 58px; position: relative; }
@@ -360,14 +347,6 @@ p { margin: 0 0 1em; }
 @media (min-width: 980px) { .mobile-bar { display: none; } body { padding-bottom: 0; } }
 .page-contact .mobile-bar { display: none; }
 .page-contact { padding-bottom: 0; }
-
-/* Home: three result boxes */
-.results { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.results li { background: var(--sm-white); border: 1px solid var(--sm-line); border-radius: 12px; padding: 22px 22px 20px; }
-.result-num { margin: 0 0 4px; font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 9vw, 3.4rem); line-height: 1; color: var(--sm-blue-ink); font-variant-numeric: tabular-nums; }
-.results h3 { font-size: 1.1rem; margin: 0 0 6px; }
-.results p:last-child { margin: 0; color: var(--sm-muted); }
-@media (min-width: 860px) { .results { grid-template-columns: repeat(3, 1fr); gap: 20px; } .results li { padding: 28px 26px; } }
 
 /* Home: big step numbers, no fill */
 .steps-big li::before { width: auto; height: auto; border-radius: 0; background: none; color: var(--sm-blue-ink); font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; display: block; top: -4px; }
