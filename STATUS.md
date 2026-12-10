@@ -1,6 +1,6 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 10, 2026 (trimmed Adaptify home, new headline, PR #9). Current state only.
+Updated Dec 10, 2026 (headline confirmed by Ryan, PR #9). Repo renamed to `service-momentum-site`. Current state only.
 
 ## Where things stand
 - PR #9 (`claude/sm-site-rebuild`): full rebuild. NOT merged; live site is old. Hold merge until hello@ gets mail.
@@ -21,7 +21,7 @@ Updated Dec 10, 2026 (trimmed Adaptify home, new headline, PR #9). Current state
 - Cut as repeats (Dec 10, Service): the 3 result boxes (and the count-up JS and CSS), the "Four things" board,
   the past-customers block (still on /past-customers/ and in the plans, table and FAQ), the table footer line
   about no app and no login (said again under the plans), and the "every plan gets a request" half of review step 2.
-- Headline (Dec 10): "Get found, get more calls, and know who's due". Only the h1 changed. Validate blocks "get booked".
+- Headline (Dec 10, Ryan picked "more calls"): "Get found, get more calls, and know who's due". Validate blocks "get booked".
 
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
