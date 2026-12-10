@@ -24,7 +24,7 @@ Updated Dec 10, 2026 (Service trim pass on the Adaptify home, PR #9; Claude was 
   the past-customers block (still on /past-customers/ and in the plans, table and FAQ), the table footer line
   about no app and no login (said again under the plans), and the "every plan gets a request" half of review step 2.
 - Hero label is "Example: Your phone and an AI answer"; the AI card has no label of its own (validate allows one label).
-- Headline is unchanged ("Get found, get booked, and know who's due"). Ryan has not decided: "more calls" or "keep booked".
+- Headline (Dec 10, Ryan picked): "Get found, get more calls, and know who's due". The title, meta and og tags do not use the headline, so only the h1 changed. Validate fails if "get booked" comes back.
 - Gavin screenshot loads right away (low priority) so a full-page capture without scrolling shows it.
 
 ## What the rebuild has
@@ -52,7 +52,8 @@ Updated Dec 10, 2026 (Service trim pass on the Adaptify home, PR #9; Claude was 
   middleware dueService.js has the in-app Due list only and says "Nothing here messages anyone" (main cf6711f).
 
 ## What's left
-- Ryan's OK to merge, after hello@ is confirmed. LinkedIn sameAs held until Ryan says the page is his.
+- Ryan's OK to merge, after hello@ is confirmed.
+- LinkedIn (Dec 10, Ryan said OK): Organization schema on home and pricing has sameAs https://www.linkedin.com/company/service-momentum (page title reads "Service Momentum | LinkedIn"). Validate fails if it is removed.
 - One test lead to the live form, with Ryan's OK.
 - Search Console (sitemap, Change of Address after the 301) and Service Momentum's own Google Business Profile.
 

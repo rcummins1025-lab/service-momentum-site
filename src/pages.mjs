@@ -25,6 +25,7 @@ const orgSchema = () => ({
   "@id": ORG_ID,
   name: "Service Momentum",
   url: SITE.url + "/",
+  sameAs: ["https://www.linkedin.com/company/service-momentum"],
   logo: SITE.url + "/assets/sm-logo-512.png",
   image: SITE.url + "/assets/og-image.png",
   email: SITE.email,
@@ -270,7 +271,7 @@ const home = {
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>Get found, get booked, and know who&rsquo;s&nbsp;due.</h1>
+      <h1>Get found, get more calls, and know who&rsquo;s&nbsp;due.</h1>
       <p class="lead">One done-for-you system for home-service shops running 1 to 5 trucks. We get you showing up on Google Maps and in AI answers, help you win more 5-star reviews, and tell you who to call next.</p>
       <div class="btn-row">
         <a class="btn btn-big" href="contact.html?want=google-check">Get your free Google check</a>
