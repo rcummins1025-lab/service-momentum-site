@@ -144,11 +144,20 @@ least 48px tall.
 
 - **Buttons:** solid blue (Blue Ink on light, Working Blue with navy text on
   dark), plus a ghost outline for the second choice.
-- **Hero phone:** an example phone showing a new-lead text dropping in (the one
-  motion on the site, off for reduced motion) over a Google Maps list with
-  "Your Business Name" first, labeled "Example: the Growth plan on your phone".
-  The AI answer card sits below the phone and never covers the map list.
-  Each part carries an "Example" tag.
+- **Home order (Dec 10, Adaptify-style):** hero, three result boxes, the four
+  things board, 3 steps, "Instead of 5 tools" table, plans, reviews, proof,
+  past customers, FAQ, closing call to action.
+- **Hero phone:** an example phone showing a new-lead text dropping in over a
+  Google Maps list with "Your Business Name" first. One "Example" label above
+  the phone; the AI answer card below it keeps its own.
+- **Result boxes:** three white cards with a big blue number (3 places, 1 tap,
+  5 in 1). Facts about the system only, never customer counts or results.
+- **Steps:** big blue numerals, no filled circles.
+- **Compare table:** two columns, "Instead of" and "With Service Momentum",
+  hairline rows, a bold footer line.
+- **Motion:** new-lead text drops in once; sections below the first screen fade
+  in once; result numbers count up once. All off for reduced motion, and
+  everything shows with no JavaScript.
 - **What we do board:** four full-width link rows with a hairline between them.
 - **Proof band:** one short navy section low on the home page, "See it running
   for a real shop", with one browser-frame screenshot and a link. No proof in the

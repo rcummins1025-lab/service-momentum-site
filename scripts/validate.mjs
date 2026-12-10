@@ -104,6 +104,15 @@ for (const f of marketing) {
 
 // Every count of "Example" card above is a best effort; also require labels on the home hero.
 check((read("index.html").match(/tag-example">Example/g) || []).length >= 2 && read("index.html").includes('class="art-label"'), "index.html: hero phone and AI card must be labelled Example");
+{
+  const home = read("index.html");
+  check((home.match(/<tr><th scope="row">/g) || []).length === 5 && home.includes("Instead of 5 tools"), "index.html: Instead of 5 tools table must have 5 rows");
+  check(/text you, the owner, who is due/.test(home), "index.html: past-customer text goes to the owner");
+  check((home.match(/data-count="/g) || []).length === 3, "index.html: three result boxes");
+}
+for (const f of html) {
+  check(!/\bwe (will )?(text|contact|call|message) your (past )?customers/i.test(read(f)), `${f}: never say we text or contact the owner's customers`);
+}
 for (const f of ["index.html", "pricing/index.html", "google-reviews/index.html", "speed-to-lead/index.html", "past-customers/index.html", "websites/index.html", "llms.txt"]) {
   check(!/included at launch/i.test(read(f)), `${f}: use "(at launch)", not "Included at launch"`);
   check(!/many owners/i.test(read(f)), `${f}: no "many owners" claims`);

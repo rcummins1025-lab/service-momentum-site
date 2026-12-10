@@ -5,7 +5,7 @@
 ## Plans (monthly)
 - Found, $49 a month: a fast, phone-first website with hosting and small edits, the Google Business Profile set up right, an email to the owner the moment a new lead comes in (at launch), and the business's own review link plus a ready-to-send review request. No texts on Found.
 - Growth, $149 a month: everything in Found, plus a text to the owner's phone the moment a new lead comes in, and we ask every customer for a review after the job (both at launch).
-- Money List, $497 a month: everything in Growth, plus we organize the customer book (notebook, spreadsheet, phone or old invoices) and text the owner each week who is due for service again (at launch).
+- Money List, $497 a month: everything in Growth, plus we organize the customer book (notebook, spreadsheet, phone or old invoices) and text the owner each week who is due for service again, with name, number and last job (at launch). We never text the customers about it.
 - Setup is quoted on your call.
 - "(at launch)" means part of the plan and switched on once ready (texts also need carrier approval of our texting number).
 

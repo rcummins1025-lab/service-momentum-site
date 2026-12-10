@@ -1,6 +1,6 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 9, 2026 night (PR #9 fixes, Service reviews, no pills, one launch phrase). Current state only.
+Updated Dec 10, 2026 (Adaptify-style home on PR #9). Current state only.
 
 ## Where things stand
 - PR #9 (`claude/sm-site-rebuild`): full rebuild. NOT merged; live site is old. Hold merge until hello@ gets mail.
@@ -9,23 +9,23 @@ Updated Dec 9, 2026 night (PR #9 fixes, Service reviews, no pills, one launch ph
 ## Domain and tools
 - Tool advice given Dec 9, nothing installed. Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex (Dec 8). Detail in docs/status-history.md.
 
-## Design (Dec 9)
+## Design (Dec 9 and 10)
 - Headlines: Barlow Semi Condensed 800, self-hosted (~31 KB). Body: system font. No eyebrow labels.
-- Home hero: example phone labeled "Example: the Growth plan on your phone" (lead text drops in once,
-  off for reduced motion), Maps list, and an AI answer card BELOW the phone. All 3 listings readable,
-  checked at 360, 390, 768, 1024, 1280, 1440 px. At 390 the label and phone top show on the first screen.
+- Home hero phone: lead text drops in once, Maps list, AI card below. Listings readable 360 to 1440 px.
 - Gavin: no proof in the hero. One short "See it running for a real shop" section lower on home,
   one screenshot, link opens in a new tab. Removed from the websites page; one line in llms.txt.
 - Lighthouse phone (local) home 100/100/100/100, LCP 1.2 s, CLS 0.
 - No pills, glows, blur, sparkle icons or filled number squares (Service, Dec 9). "Example" is plain uppercase, one label on the hero phone.
 - One launch phrase everywhere: "(at launch)" on every not-live item, schema and llms.txt too. Validate fails on "Included at launch" or "many owners".
 - Home phone: bottom button bar stays tucked while the hero buttons show, so it never covers the phone on the first screen.
+- Home (Dec 10, Ryan): Adaptify-style order. Headline "Get found, get booked, and know who's due", 3 result boxes
+  (3 places, 1 tap, 5 in 1), 3 steps, "Instead of 5 tools" table. Fade-in and count-up once, off for reduced motion.
 
 ## What the rebuild has
 - 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
 - Legal pages (privacy, terms, sms-consent) now use the same header and footer, built from `src/legal/`.
   Brand is Service Momentum; "T&R Growth LLC dba Service Momentum" only as the company name line.
-- Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (1003 checks; fewer image and link checks after Gavin cuts).
+- Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (1032 checks).
 - Plans: Found $49 / Growth $149 / Money List $497 a month (match Stripe, Dec 8). Setup has no number:
   "Setup is quoted on your call." Validate fails if a setup amount or "Setup from" comes back.
 - Plan wording (Ryan, Dec 9): Found = website, Google profile, lead EMAIL (no texts), own review link
@@ -41,19 +41,19 @@ Updated Dec 9, 2026 night (PR #9 fixes, Service reviews, no pills, one launch ph
 ## Not live yet (marked "at launch" on the site)
 - Found: lead email (Resend emails are off until "emails on").
 - Growth: lead text to the owner (needs carrier approval), review ask to every customer.
-- Money List: customer book organizing and the weekly due text. (The in-app Due list is live for Gavin.)
+- Money List: customer book organizing and the weekly who's-due text to the owner (name, number, last job). Not built:
+  middleware dueService.js has the in-app Due list only and says "Nothing here messages anyone" (main cf6711f).
 
 ## What's left
 - Ryan's OK to merge, after hello@ is confirmed. LinkedIn sameAs held until Ryan says the page is his.
 - One test lead to the live form, with Ryan's OK.
-- Search Console: submit sitemap, Change of Address after the 301.
-- Service Momentum's own Google Business Profile.
+- Search Console (sitemap, Change of Address after the 301) and Service Momentum's own Google Business Profile.
 
 ## Risks
 - hello@servicemomentumsystems.com is not confirmed working.
 - SMS opt-in box now reads "Service Momentum (T&R Growth LLC)" instead of the registered
   "T&R Growth / ServiceMomentum". Carriers may want the campaign's opt-in text updated to match. Ryan decides before merge.
 - Legal pages still use hello@tnrgrowthagency.com until hello@servicemomentumsystems.com is confirmed. Sample texts on sms-consent still name T&R Growth LLC.
-- Growth "we ask every customer for a review" means WE contact customers. Old copy said we never do.
-  How the ask is sent (which number, carrier approval) is not decided or built.
+- Growth "we ask every customer for a review" means WE contact customers; how it is sent is not decided or built.
+- "Instead of an answering service" is only partly true: we send leads to the owner, we do not answer calls.
 - No public phone number, so no Call button and no number on the first screen (the website playbook wants one).

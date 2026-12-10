@@ -108,11 +108,11 @@ var TIERS = [
     name: "Money List",
     short: "Money List",
     price: 497,
-    blurb: "Everything in Growth, plus we organize your customer book and text you each week who is due for service again (both at launch).",
+    blurb: "Everything in Growth, plus we organize your customer book and text you, the owner, each week who is due for service again, with their name, number and last job (both at launch).",
     items: [
       "Everything in Growth",
       `We organize your customer book: notebook, spreadsheet, phone or old invoices ${LAUNCH}`,
-      `A text each week with who is due for service again ${LAUNCH}`
+      `A text to you each week with who is due again: name, number and last job ${LAUNCH}`
     ],
     cta: "call"
   }
@@ -269,8 +269,8 @@ const home = {
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>Get found on Google Maps and in AI&nbsp;answers.</h1>
-      <p class="lead">Done for you, for home-service shops running 1 to 5 trucks. We get your business showing up where people search, help you win more 5-star reviews, and make sure every new lead hears back fast.</p>
+      <h1>Get found, get booked, and know who&rsquo;s&nbsp;due.</h1>
+      <p class="lead">One done-for-you system for home-service shops running 1 to 5 trucks. We get you showing up on Google Maps and in AI answers, help you win more 5-star reviews, and tell you who to call next.</p>
       <div class="btn-row">
         <a class="btn btn-big" href="contact.html?want=google-check">Get your free Google check</a>
         <a class="btn btn-big btn-ghost-light" href="contact.html?want=call">Book a free call</a>
@@ -303,6 +303,20 @@ const home = {
   </div>
 </section>
 
+<section class="band band-paper" id="results">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>One system, done for you</h2>
+      <p>What the system does for your shop, in three numbers.</p>
+    </div>
+    <ul class="results">
+      <li><p class="result-num"><span data-count="3">3</span></p><h3>Places you get found</h3><p>Google Maps, AI answers like ChatGPT, and your own fast website.</p></li>
+      <li><p class="result-num"><span data-count="1">1</span> tap</p><h3>To your review page</h3><p>Your own review link and a ready-to-send request, in every plan.</p></li>
+      <li><p class="result-num"><span data-count="5">5</span> in 1</p><h3>Tools in one system</h3><p>Website, reviews and listings, plus lead alerts and your who&rsquo;s-due list ${LAUNCH}. One monthly bill.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="band" id="leads">
   <div class="wrap">
     <div class="section-head">
@@ -318,16 +332,38 @@ const home = {
   </div>
 </section>
 
-<section class="band" id="done-for-you">
+<section class="band band-paper" id="how-it-works">
   <div class="wrap">
     <div class="section-head">
-      <h2>Done for you, in three steps</h2>
+      <h2>From first call to running, in three steps</h2>
     </div>
-    <ol class="steps">
-      <li><h3>Free Google check</h3><p>A 15-minute call. We look at how you show up on Maps, in AI answers and in reviews, next to the shops near you.</p></li>
-      <li><h3>We build and set up</h3><p>Your website, your Google Business Profile, your review link and your lead alerts. You answer a short form and we handle the rest.</p></li>
-      <li><h3>We run it every month</h3><p>We keep your site up to date, fix what breaks and tell you what changed. You keep running jobs.</p></li>
+    <ol class="steps steps-big">
+      <li><h3>Free Google check</h3><p>A 15-minute call. We show you how you look on Maps, in AI answers and in reviews, next to the shops near you.</p></li>
+      <li><h3>We build and set up</h3><p>Your website, Google Business Profile, review link and lead alerts. You fill in a short form and we do the rest.</p></li>
+      <li><h3>We run it every month</h3><p>We keep it all up to date and keep you posted by text or email. No app to learn, no login.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Instead of 5 tools, one system</h2>
+      <p>Here is what each tool turns into with Service Momentum.</p>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr><th scope="col">Instead of</th><th scope="col">With Service Momentum</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A web designer</th><td>Your fast, phone-first website, with hosting and small edits included.</td></tr>
+          <tr><th scope="row">A review app</th><td>Your own review link and a ready-to-send request. On Growth and Money List, we ask every customer for you ${LAUNCH}.</td></tr>
+          <tr><th scope="row">An answering service</th><td>Every new website lead sent to you right away, by email on Found or by text on Growth and Money List ${LAUNCH}. You call back first.</td></tr>
+          <tr><th scope="row">A reminder or CRM app</th><td>On Money List, a text to you each week with who is due again: name, number and last job ${LAUNCH}.</td></tr>
+          <tr><th scope="row">A listings service</th><td>Your Google Business Profile set up right, and your business easy for AI answers to read.</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">One monthly bill. No app, no login. Everything happens by text with you, the owner.</td></tr></tfoot>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -367,13 +403,14 @@ ${proofBlock(rel)}
       <h2>Your past customers are your easiest next jobs</h2>
     </div>
     <div>
-      <p>Once you are found and reviewed, the next step is the people who already paid you. On Money List we organize your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices, and text you each week who is due for service again ${LAUNCH}. You reach out to them yourself.</p>
+      <p>On Money List we organize your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices. Each week we text you, the owner, who is due for service again, with their name, number and last job ${LAUNCH}.</p>
+      <p>We never text your customers about it. You reach out to them yourself.</p>
       <p><a class="link-arrow" href="past-customers/">How Money List works</a></p>
     </div>
   </div>
 </section>
 
-<section class="band" id="faq">
+<section class="band band-paper" id="faq">
   <div class="wrap narrow">
     <div class="section-head">
       <h2>Straight answers</h2>
@@ -765,7 +802,7 @@ ${ctaBand(rel)}`
 const PAST_FAQ = [
   {
     q: "What is the weekly due list?",
-    a: "Once a week we text you who is due for service again (at launch), like a yearly cleaning or a tune-up, based on when you last did the work for them."
+    a: "Once a week we text you, the owner, who is due for service again, with each customer's name, number and last job (at launch). It is based on when you last did the work for them, like a yearly cleaning or a tune-up. We never text your customers about it. You reach out yourself."
   },
   {
     q: "Do you text my customers for me?",
@@ -794,7 +831,7 @@ const past = {
     serviceSchema(
       "Past-customer follow-up lists for home-service businesses",
       "past-customers/",
-      "We organize the owner's customer book and text the owner each week with the customers who are due for service again (at launch).",
+      "We organize the owner's customer book and text the owner each week with the customers who are due for service again, with name, number and last job (at launch). We never text the customers.",
       "Customer reactivation"
     )
   ],
@@ -802,11 +839,11 @@ const past = {
 ${pageHead("Money List", "Your past customers are your easiest next jobs", "They already know you and already paid you once. Money List tells you each week who is due for service again (at launch).", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("Money List organizes your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices, and texts you each week who is due for service again (at launch). You reach out to them yourself. It is the top plan, $497 a month.")}
+    ${answer("Money List organizes your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices, and texts you, the owner, each week who is due for service again, with their name, number and last job (at launch). We never text your customers. You reach out to them yourself. It is the top plan, $497 a month.")}
     <h2>What Money List adds</h2>
     <ul class="checks">
       <li><strong>Your customer book, organized.</strong> From a notebook, a spreadsheet, your phone or old invoices. ${LAUNCH}</li>
-      <li><strong>A text each week</strong> with who is due for service again. ${LAUNCH}</li>
+      <li><strong>A text to you each week</strong> with who is due for service again: name, number and last job. ${LAUNCH}</li>
       <li><strong>You stay in control.</strong> You reach out to your customers yourself, and there is no app, dashboard or login.</li>
     </ul>
     <div class="example-box">
