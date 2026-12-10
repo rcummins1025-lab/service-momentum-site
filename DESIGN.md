@@ -144,7 +144,7 @@ least 48px tall.
 
 - **Buttons:** solid blue (Blue Ink on light, Working Blue with navy text on
   dark), plus a ghost outline for the second choice.
-- **Home order (Dec 10, trimmed by Service):** hero, 3 steps, "Instead of 5 tools"
+- **Home order (Dec 10, trimmed by Service):** hero, 3 steps, "Instead of 3 tools"
   table, plans, reviews, one short real-shop example, FAQ, closing call to action.
   Cut as repeats: the three result boxes, the "four things" board and the
   past-customers block (all said again by the table, plans and FAQ).

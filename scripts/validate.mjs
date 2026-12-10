@@ -112,7 +112,8 @@ for (const f of marketing) {
 }
 {
   const home = read("index.html");
-  check((home.match(/<tr><th scope="row">/g) || []).length === 5 && home.includes("Instead of 5 tools"), "index.html: Instead of 5 tools table must have 5 rows");
+  check((home.match(/<tr><th scope="row">/g) || []).length === 3 && home.includes("Instead of 3 tools") && /One monthly bill for all of it/.test(home), "index.html: Instead of 3 tools table must have 3 rows and the one-bill row (Ryan trim, Dec 10)");
+  check(/start at launch\. The <a href="pricing\/">pricing page<\/a> shows what is on today/.test(home), "index.html: plain at-launch line under the tools table");
   check(/text to you each week with who is due/.test(home), "index.html: the who's-due text goes to the owner");
   check(!/data-count=|class="results"|id="results"|id="leads"|id="between-jobs"/.test(home), "index.html: result boxes and repeat sections stay cut (Ryan, Dec 10)");
   check(!/Four things that decide|One system, done for you/.test(home), "index.html: trimmed sections must not return");

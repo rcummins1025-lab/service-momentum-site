@@ -15,7 +15,7 @@ Updated Dec 10, 2026 (revert optin, PR #9). Repo renamed to `service-momentum-si
 - No pills, glows, blur, sparkle icons or filled number squares. Home has no Example pill; the hero phone uses a plain made-up-info caption.
 - One launch phrase everywhere: "(at launch)" on every not-live item, schema and llms.txt too. Validate fails on "Included at launch" or "many owners".
 - Home phone: bottom button bar is hidden in CSS on home and shows only after the hero buttons scroll away (never with JS off).
-- Home (Dec 10, Ryan): Adaptify-style order, trimmed. Hero, 3 steps, "Instead of 5 tools" table, plans, reviews,
+- Home (Dec 10, Ryan): Adaptify-style order, trimmed. Hero, 3 steps, "Instead of 3 tools" table (trimmed Dec 10, one at-launch line under it), plans, reviews,
   one real-shop example (Gavin), FAQ, closing call to action. Rise-in runs only as a section enters view;
   nothing is hidden by default, so print, full-page captures and no-JS show everything.
 - Cut as repeats (Dec 10, Service): the 3 result boxes (and the count-up JS and CSS), the "Four things" board,
