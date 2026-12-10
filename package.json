@@ -5,9 +5,8 @@
   "description": "Static marketing site for Service Momentum. Deploys as static files from the repo root via GitHub Pages.",
   "type": "module",
   "scripts": {
+    "build": "node scripts/build.mjs",
     "validate": "node scripts/validate.mjs",
-    "mock": "node scripts/mock-endpoint.mjs",
-    "brand": "node scripts/apply-brand.mjs",
     "serve": "node scripts/preview.mjs"
   },
   "engines": {

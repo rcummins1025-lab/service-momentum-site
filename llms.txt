@@ -1,0 +1,35 @@
+# Service Momentum
+
+> Service Momentum is a done-for-you growth system for home-service businesses running 1 to 5 trucks (HVAC and mini-split, plumbing, water heaters, boilers, electrical, chimney, septic, tree work and similar trades). We help owners get found on Google Maps and in AI answers, get more 5-star Google reviews, and reply to every new lead fast. Based in Maine, working with owners across the US.
+
+## Plans (monthly)
+- Found, $49 a month: a fast, phone-first website with hosting and small edits, the Google Business Profile set up right, an email to the owner the moment a new lead comes in (at launch), and the business's own review link plus a ready-to-send review request. No texts on Found.
+- Growth, $149 a month: everything in Found, plus a text to the owner's phone the moment a new lead comes in, and we ask every customer for a review after the job (both at launch).
+- Money List, $497 a month: everything in Growth, plus we organize the customer book (notebook, spreadsheet, phone or old invoices) and text the owner each week who is due for service again, with name, number and last job (at launch). We never text the customers about it.
+- Setup is quoted on your call.
+- "(at launch)" means part of the plan and switched on once ready (texts also need carrier approval of our texting number).
+
+## What we do not do
+- No guarantees of rankings, leads, reviews or revenue.
+- No fake or paid reviews, no review gating, no discounts traded for reviews.
+- No sales texts to a client's customers. On Growth and Money List, we ask every customer for a review after the job (at launch). Leads and due lists go to the owner, who reaches out personally.
+- No app, dashboard or login for clients. Everything happens by text with the owner.
+- Not a CRM. Clients keep whatever they use today.
+
+## Example of our work
+- A live client site we built and run: https://www.gavinsminisplitcleaning.com
+
+## Pages
+- [Home](https://servicemomentumsystems.com/): overview, plans, review playbook, FAQ
+- [Google Maps and Business Profile](https://servicemomentumsystems.com/google-maps/)
+- [Show up in AI answers (AEO)](https://servicemomentumsystems.com/ai-search/)
+- [How to get more 5-star Google reviews](https://servicemomentumsystems.com/google-reviews/)
+- [Reply to every lead fast (speed to lead)](https://servicemomentumsystems.com/speed-to-lead/)
+- [Websites for home-service businesses](https://servicemomentumsystems.com/websites/)
+- [Bring back past customers](https://servicemomentumsystems.com/past-customers/)
+- [Pricing](https://servicemomentumsystems.com/pricing/)
+- [Book a free call or Google check](https://servicemomentumsystems.com/contact.html)
+
+## Contact
+- Email: hello@servicemomentumsystems.com
+- Book a free 15-minute call: https://servicemomentumsystems.com/contact.html

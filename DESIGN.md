@@ -17,14 +17,14 @@ colors:
   green: "#1E8E5A"
 typography:
   display:
-    fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
-    fontSize: "clamp(2.1rem, 7.2vw, 3.6rem)"
+    fontFamily: "'Barlow Semi Condensed', 'Arial Narrow', sans-serif"
+    fontSize: "clamp(2.6rem, 9.6vw, 4.6rem)"
     fontWeight: 800
-    lineHeight: 1.05
+    lineHeight: 0.98
   headline:
-    fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
-    fontSize: "clamp(1.6rem, 4.6vw, 2.4rem)"
-    fontWeight: 780
+    fontFamily: "'Barlow Semi Condensed', 'Arial Narrow', sans-serif"
+    fontSize: "clamp(2rem, 5.6vw, 3rem)"
+    fontWeight: 800
   title:
     fontFamily: "-apple-system, 'SF Pro Text', Inter, 'Segoe UI', Roboto, Arial, sans-serif"
     fontSize: "1.15rem"
@@ -110,18 +110,18 @@ enough to compete with the booking button.
 
 ## 3. Typography
 
-**Display, headings and body:** the phone's own system font (SF Pro on iPhone,
-Roboto on Android). Guessed reason: it looks like the owner's phone, loads
-instantly and needs no font files.
-
-**Character:** plain, heavy and direct. Weight does the work, not a fancy face.
+**Display and headlines:** Barlow Semi Condensed 800 (SIL Open Font License),
+self-hosted in `assets/fonts/`, latin only, the 800 file preloaded. It reads
+like lettering on a truck door or a road sign: sturdy, plain, made for trades.
+**Body, labels and buttons:** the phone's own system font (SF Pro on iPhone,
+Roboto on Android). It loads instantly and looks like the owner's phone.
 
 ### Hierarchy
-- **Display** (800, clamp 2.1rem to 3.6rem, 1.05): one per page, the hero promise.
-- **Headline** (780, clamp 1.6rem to 2.4rem): section titles.
-- **Title** (720, 1.15rem): card titles.
-- **Body** (400, 17px, 1.6): all reading text, capped near 65 characters.
-- **Label** (700, 0.8rem, 0.12em, uppercase): kickers above section titles.
+- **Display** (800, clamp 2.6rem to 4.6rem, 0.98): one per page, the hero promise.
+- **Headline** (800, clamp 2rem to 3rem): section titles. Board rows and plan prices use the same face.
+- **Title** (system, 720, 1.15rem): card titles.
+- **Body** (system, 400, 17px, 1.6): reading text, capped near 65 characters.
+- No eyebrow labels above headings (removed Dec 9). The heading carries itself.
 
 ## 4. Layout
 
@@ -131,20 +131,38 @@ thumb reach. Sections alternate navy and paper.
 
 ## 5. Elevation & Depth
 
-Mostly flat. Depth comes from navy against paper, plus a soft radial blue glow
-in the hero. Cards use a thin line, not heavy shadows.
+Flat. Depth comes from navy against paper. No glows, blur or sparkle icons
+(removed Dec 9). Cards use a thin line, not heavy shadows.
 
 ## 6. Shapes
 
-Cards round at 14px, buttons at 10px, small tags fully rounded. Buttons are at
+Cards round at 14px, buttons at 10px. No pill tags or badges: "Example" is plain
+uppercase text and "(at launch)" is plain body text (Dec 9). Buttons are at
 least 48px tall.
 
 ## 7. Components
 
 - **Buttons:** solid blue (Blue Ink on light, Working Blue with navy text on
   dark), plus a ghost outline for the second choice.
-- **Example cards:** a Google Maps list with "you" highlighted, an AI answer
-  card, a text bubble. Each carries a small "Example" tag.
+- **Home order (Dec 10, trimmed by Service):** hero, 3 steps, "Instead of 5 tools"
+  table, plans, reviews, one short real-shop example, FAQ, closing call to action.
+  Cut as repeats: the three result boxes, the "four things" board and the
+  past-customers block (all said again by the table, plans and FAQ).
+- **Hero phone:** an example phone showing a new-lead text dropping in over a
+  Google Maps list with "Your Business Name" first. One "Example" label above
+  the phone and the AI answer card under it; the card has no label of its own.
+- **Steps:** big blue numerals, no filled circles.
+- **Compare table:** two columns, "Instead of" and "With Service Momentum",
+  hairline rows, a bold footer line.
+- **Motion:** new-lead text drops in once; sections below the first screen rise
+  in once as they enter view. Nothing is hidden
+  by default (no opacity 0 in CSS), so print, full-page captures and no-JS show
+  everything. All off for reduced motion.
+- **Mobile bar on home:** hidden in CSS, shown by JS only after the hero buttons
+  scroll off the top. Other pages show it as before.
+- **Proof band:** one short navy section low on the home page, "See it running
+  for a real shop", with one browser-frame screenshot and a link. No proof in the
+  hero, no logos, counts, testimonials or stats.
 - **Tier cards:** three plans; the recommended one gets a blue border and a
   "Best place to start" flag.
 - **FAQ:** native details/summary rows.

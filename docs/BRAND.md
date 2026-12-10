@@ -1,16 +1,18 @@
-# Brand — Service Momentum
+# Brand: Service Momentum
 
 ## Names
 
 | Name | Where it appears |
 | --- | --- |
 | **Service Momentum** | Everywhere a visitor looks: titles, header, copy, share card. |
-| **T&R Growth LLC** | Only as the legal operator: the Privacy, Terms and SMS Consent pages, the two consent checkboxes (A2P-registered wording), and `legalName` in the JSON-LD. Not in the footer. |
+| **T&R Growth LLC** | Only as the legal operator: the Privacy, Terms and SMS Consent pages, and the one optional SMS opt-in box on the form (its wording is registered for A2P texting, so it is copied word for word). Nowhere else. |
+| **T&R Growth / ServiceMomentum** | The registered A2P texting brand (Ryan, Dec 10: "revert optin"). Word for word in the SMS opt-in box on the contact form, the opt-in quote on SMS Consent, and the brand lines on Privacy, Terms and SMS Consent. Never on marketing pages. |
 
 `scripts/validate.mjs` fails if T&R/TNR branding shows up anywhere else.
 
 The site lives on `servicemomentumsystems.com`; `tnrgrowthagency.com` forwards
-to it. The email stays `hello@tnrgrowthagency.com` for now.
+to it. Marketing pages use `hello@servicemomentumsystems.com`. The legal pages
+still say `hello@tnrgrowthagency.com` until Ryan confirms the new mailbox.
 
 ## Who we talk to
 
@@ -18,9 +20,12 @@ Owner-run home-service shops with repeat customers: HVAC, mini-split, heating,
 plumbing and similar, running **1 to 5 trucks**. Describe them by trade and
 truck count. **Never call them "small"** (the validator checks).
 
-Service Momentum is **not** a CRM, **not** an ads agency, and **not** self-serve
-software. It is setup plus monthly, done for you: we hold the customer book,
-track every lead by source, and bring past customers back when they're due.
+Service Momentum is a **done-for-you growth system**: get found on Google Maps
+and in AI answers, get more 5-star reviews, reply to every lead fast. Bringing
+back past customers (Money List) is the top tier, not the headline. It is **not** a
+CRM and **not** self-serve software. Plans: Found $49 / Growth $149 / Money List $497 a month. Setup is
+quoted on the call, with no amount on the public site (Ryan, Dec 8 2026). The
+product is text-first: texts to the owner's phone, no dashboard or login.
 
 ## Logo
 
