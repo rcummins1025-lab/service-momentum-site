@@ -91,8 +91,6 @@ for (const f of marketing) {
   }
   check(!/T&(amp;)?R Growth|T&(amp;)?R\b/.test(h.replace(SMS_WORDING, "")) && !/\bTNR\b|tnrgrowth|TNR_CONFIG/i.test(h), `${f}: T&R/TNR outside the A2P SMS wording`);
   for (const box of h.matchAll(/<div class="(card-x [^"]*|example-box)">([\s\S]*?)<\/div>\s*(?=<div class="card-x|<\/div>|<h2|<p class="(fine|included)"|<ul|<p>)/g)) {
-    // The hero AI answer card sits under the one hero label, which names it ("... and an AI answer").
-    if (/card-ai/.test(box[1]) && /class="art-label"><span class="tag tag-example">Example<\/span>[^<]*AI answer/.test(h)) continue;
     check(/Example/.test(box[2]), `${f}: example card without an "Example" label`);
   }
   check(!/Gramzow|Lauziere|Hartvigsen|Janet Ellis|207\) 351|351-5987/i.test(h), `${f}: client's customer data or phone found`);
@@ -105,14 +103,20 @@ for (const f of marketing) {
 }
 
 // Every count of "Example" card above is a best effort; also require labels on the home hero.
-check((read("index.html").match(/tag-example">Example/g) || []).length === 1 && read("index.html").includes('class="art-label"'), "index.html: the hero example (phone and AI card) carries exactly one Example label");
+{
+  // Hero phone (Service, Dec 10): one Messages-style text, a plain caption that says made-up info, no pill, no Maps or AI card.
+  const home = read("index.html");
+  check(/<p class="art-caption">Example with made-up info: on Growth, the text you get when a new lead comes in <span class="at-launch">\(at launch\)<\/span>\.<\/p>/.test(home), "index.html: hero phone caption must say made-up info, Growth and (at launch)");
+  check((home.match(/class="msg-bubble"/g) || []).length === 1 && !/card-ai|maps-list|art-label/.test(home), "index.html: hero phone shows one text only, no Maps or AI card");
+  check(/555-01\d\d/.test(home), "index.html: hero phone number must be a fake 555-01xx number");
+}
 {
   const home = read("index.html");
   check((home.match(/<tr><th scope="row">/g) || []).length === 5 && home.includes("Instead of 5 tools"), "index.html: Instead of 5 tools table must have 5 rows");
   check(/text to you each week with who is due/.test(home), "index.html: the who's-due text goes to the owner");
   check(!/data-count=|class="results"|id="results"|id="leads"|id="between-jobs"/.test(home), "index.html: result boxes and repeat sections stay cut (Ryan, Dec 10)");
   check(!/Four things that decide|One system, done for you/.test(home), "index.html: trimmed sections must not return");
-  check((home.match(/tag-example/g) || []).length === 1, "index.html: only one Example tag");
+  check(!/tag-example/.test(home), "index.html: no Example pill on home (plain caption instead)");
   const css = read("styles.css");
   check(!/\.reveal\b/.test(css) && !/opacity:\s*0\s*;[^}]*\}/.test(css.replace(/@keyframes[^{]+\{[\s\S]*?\}\s*\}/g, "")), "styles.css: nothing may start hidden (no .reveal, no opacity 0 outside keyframes)");
   check(/@media print[^{]*\{[\s\S]*\.rise[\s\S]*opacity:\s*1\s*!important/.test(css), "styles.css: print rule must force fade-in sections visible");

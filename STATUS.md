@@ -9,10 +9,10 @@ Updated Dec 10, 2026 (revert optin, PR #9). Repo renamed to `service-momentum-si
 
 ## Design (Dec 9 and 10)
 - Headlines: Barlow Semi Condensed 800, self-hosted (~31 KB). Body: system font. No eyebrow labels.
-- Home hero phone: lead text drops in once, Maps list, AI card below. Readable 360 to 1440 px.
+- Home hero phone (Dec 10, Service): Messages-style screen, one incoming lead text with fake info (555-0142), plain caption "Example with made-up info: on Growth ... (at launch)". No Maps or AI card in the hero. Readable 360 to 1440 px.
 - Gavin: no proof in the hero; one short "See it running for a real shop" section low on home, one line in llms.txt.
 - Lighthouse phone (local, Dec 10) home 99 to 100 / 100 / 100 / 100, LCP 1.4 s, CLS 0.
-- No pills, glows, blur, sparkle icons or filled number squares. One "Example" label, on the hero phone and AI card together.
+- No pills, glows, blur, sparkle icons or filled number squares. Home has no Example pill; the hero phone uses a plain made-up-info caption.
 - One launch phrase everywhere: "(at launch)" on every not-live item, schema and llms.txt too. Validate fails on "Included at launch" or "many owners".
 - Home phone: bottom button bar is hidden in CSS on home and shows only after the hero buttons scroll away (never with JS off).
 - Home (Dec 10, Ryan): Adaptify-style order, trimmed. Hero, 3 steps, "Instead of 5 tools" table, plans, reviews,
