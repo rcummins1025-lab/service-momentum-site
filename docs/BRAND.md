@@ -1,4 +1,4 @@
-# Brand — Service Momentum
+# Brand: Service Momentum
 
 ## Names
 

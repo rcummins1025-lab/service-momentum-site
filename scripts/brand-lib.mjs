@@ -1,5 +1,5 @@
 /**
- * brand-lib.mjs — shared, side-effect-free helpers for the Service Momentum brand.
+ * brand-lib.mjs: shared, side-effect-free helpers for the Service Momentum brand.
  * Used by apply-brand.mjs (to rewrite) and validate.mjs (to verify).
  */
 
