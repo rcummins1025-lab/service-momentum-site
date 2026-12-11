@@ -98,10 +98,23 @@ var TIERS = [
     id: "tier2",
     name: "Growth",
     pick: true,
-    blurb: "Everything in Found, plus a text to your phone with each new website lead's name, number and job.",
+    blurb: "Everything in Found, plus fast texts the moment a new website lead comes in.",
     items: [
       "Everything in Found",
-      "A text to your phone with each new website lead: name, number and the job"
+      "An instant text alert to your phone with each new website lead: name, number and the job",
+      "A fast automatic text reply to each new website lead, so they know you got their message"
+    ],
+    note: "Texts are turned on as soon as your business texting registration is approved."
+  },
+  {
+    id: "tier3",
+    name: "Service Momentum full system",
+    blurb: "Everything in Growth, plus follow-up and repeat work built around your shop.",
+    items: [
+      "Everything in Growth",
+      "Automatic follow-up with leads and customers",
+      "Past-customer rebooking, so past customers come back for their next job",
+      "Built around how your shop works, and walked through on your call"
     ]
   }
 ];
@@ -121,18 +134,18 @@ function buildBox() {
 
 function tierCards(rel, headingLevel = "h3") {
   return `${buildBox()}
-<div class="tiers tiers-2">${TIERS.map(
+<div class="tiers">${TIERS.map(
     (t) => `<article class="tier${t.pick ? " tier-pick" : ""}" id="${t.id}">
   ${t.pick ? '<p class="tier-flag">Our pick</p>' : ""}
   <${headingLevel} class="tier-name">${t.name}</${headingLevel}>
   <p class="tier-blurb">${t.blurb}</p>
   <ul class="checks">${t.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+  ${t.note ? `<p class="tier-fine">${t.note}</p>` : ""}
   <a class="btn btn-block${t.pick ? "" : " btn-ghost"}" href="${rel}${BOOK}&amp;plan=${t.id}">${CHECK}</a>
 </article>`
   ).join("")}</div>
 <p class="tier-note"><strong>An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on your call.</strong> No surprise bills.</p>
-<p class="tier-note">There is no app, dashboard or login. On Growth, each new website lead is texted to your phone. Lead texts start once the phone carriers approve your texting number, which usually takes a week or two.</p>
-<p class="tier-note">Want help bringing back past customers? Ask us on your call.</p>`;
+<p class="tier-note">There is no app, dashboard or login. Texts start once the phone carriers approve your business texting registration, which usually takes a week or two.</p>`;
 }
 
 function callButton(cls = "btn btn-big btn-ghost-light") {
@@ -327,11 +340,6 @@ const home = {
   <div class="wrap">
     <div class="section-head">
       <h2>Your website first, then one of three monthly plans</h2>
-      <ul class="checks plan-lines">
-        <li><strong>Found:</strong> your website hosted and kept up, your Google Business Profile set up right, and your own review link.</li>
-        <li><strong>Growth:</strong> everything in Found, plus a text to your phone with each new website lead.</li>
-        <li><strong>Service Momentum full system:</strong> everything in Growth, set up around your shop. We go over it on your call.</li>
-      </ul>
       <p><a href="pricing/">Compare the plans in detail</a>.</p>
     </div>
     ${tierCards(rel)}
@@ -776,13 +784,13 @@ const pricing = {
   title: "Pricing: Website Build and Monthly Plans | Service Momentum",
   ogTitle: "Service Momentum pricing",
   description:
-    "An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on a free call. See what the Found and Growth plans include.",
+    "An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on a free call. Compare our three monthly plans.",
   faq: PRICE_FAQ,
   schema: () => [orgSchema()],
   body: (rel, { faqHtml }) => `
 <section class="page-head">
   <div class="wrap narrow center">
-    <h1>Your website first, then one simple monthly plan</h1>
+    <h1>Your website first, then one of three monthly plans</h1>
     <p class="lead">An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on your call. Here is what each plan includes.</p>
   </div>
 </section>
