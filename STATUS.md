@@ -1,10 +1,11 @@
 # STATUS: servicemomentumsystems.com site
 
-Updated Dec 11, 2026 (sales pitch update, branch `claude/site-pitch-update`). Current state only.
-Older detail: `docs/status-history.md`.
+Read first: github.com/rcummins1025-lab/sm-brain. Start at AGENTS.md. Business rules, brand, roles and approvals live there. For company facts, read knowledge/. If something here disagrees with sm-brain, sm-brain wins. Update facts there by PR.
+
+Updated Dec 11, 2026 (sales pitch update, branch `claude/site-pitch-update`). Current state only. Older detail: `docs/status-history.md`.
 
 ## Where things stand
-- PR #9 (the rebuild) is merged and live (Dec 10).
+- PR #9 (the rebuild) merged Dec 10 by Service (bb616ad) on Ryan's "merge 9"; live. PRs #15 and #17 (notes) merged Dec 11.
 - Sales pitch update (Dec 11, Ryan) is PR #18, waiting for Service review. Not merged. Merging publishes the live site.
 - Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex.
 
@@ -46,12 +47,11 @@ Older detail: `docs/status-history.md`.
 ## What's left
 - Ryan: the sales phone number (one setting), and a Calendly link if he wants one.
 - Ryan's OK to merge after Service review.
-- One test lead to the live form, with Ryan's OK.
+- Ryan sends a test email to hello@servicemomentumsystems.com (public in the footer); one test lead to the live form, with his OK.
 - Search Console (sitemap, Change of Address) and Service Momentum's own Google Business Profile.
 
 ## Risks
-- Found no longer promises a lead email (Dec 11): lead emails (Resend) are off until Ryan says "emails on".
-  Add it back to Found when they are on. Our own contact form still emails hello@ through Formspree.
+- Found promises no lead email: Resend emails are off until Ryan says "emails on". Our own form still emails hello@ via Formspree.
 - Growth lead texts need each client's own carrier approval (about a week or two). The site says so.
 - Legal pages still describe a "demo request form" (trade, phone optional) and use hello@tnrgrowthagency.com.
   The new form asks for phone (required) and best time. Not changed here because the A2P registration points to them.
