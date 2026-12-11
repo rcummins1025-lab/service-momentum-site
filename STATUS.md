@@ -1,5 +1,9 @@
 # STATUS: servicemomentumsystems.com site
 
+## Read first: sm-brain
+
+Read first: github.com/rcummins1025-lab/sm-brain. Start at AGENTS.md. Business rules, brand, roles and approvals live there. For company facts, read knowledge/. If something here disagrees with sm-brain, sm-brain wins. Update facts there by PR.
+
 Updated Dec 10, 2026 (revert optin, PR #9). Repo renamed to `service-momentum-site`. Current state only.
 
 ## Where things stand
