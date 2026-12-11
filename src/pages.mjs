@@ -272,7 +272,7 @@ const home = {
       <a class="btn btn-big" href="${BOOK}">${CHECK}</a>
       ${callButton("btn btn-big btn-ghost")}
     </div>
-    <p class="hero-note">15 minutes, free. We show you how you look next to the businesses near you.</p>
+    <p class="hero-note">On the call: a free, quick 15-minute look at how your shop shows up on Google and how fast your leads hear back from you.</p>
     <p class="hero-stat">${GOOGLE_STAT} <a href="${GOOGLE_STAT_SOURCE}" rel="noopener" target="_blank">Source: Google</a></p>
   </div>
 </section>
@@ -326,8 +326,13 @@ const home = {
 <section class="band band-paper" id="pricing">
   <div class="wrap">
     <div class="section-head">
-      <h2>Your website first, then one simple monthly plan</h2>
-      <p>What each plan includes. <a href="pricing/">Compare the plans in detail</a>.</p>
+      <h2>Your website first, then one of three monthly plans</h2>
+      <ul class="checks plan-lines">
+        <li><strong>Found:</strong> your website hosted and kept up, your Google Business Profile set up right, and your own review link.</li>
+        <li><strong>Growth:</strong> everything in Found, plus a text to your phone with each new website lead.</li>
+        <li><strong>Service Momentum full system:</strong> everything in Growth, set up around your shop. We go over it on your call.</li>
+      </ul>
+      <p><a href="pricing/">Compare the plans in detail</a>.</p>
     </div>
     ${tierCards(rel)}
   </div>
