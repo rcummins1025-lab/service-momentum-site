@@ -9,7 +9,10 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE, PAGES } from "../src/pages.mjs";
+import { SITE, PAGES, PHONE } from "../src/pages.mjs";
+
+const CHECK = "Book your free consultation";
+const CHECK_HREF = "contact.html?want=consultation";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -44,10 +47,11 @@ function header(rel, current) {
     <nav class="main-nav" aria-label="Main">
       <ul>${links}</ul>
     </nav>
-    <a class="btn btn-small head-cta" href="${rel}contact.html">Book a free call</a>
+    ${PHONE ? `<a class="head-call" href="tel:${PHONE.tel}" aria-label="Call ${PHONE.show}"><span class="head-call-num">${PHONE.show}</span><span class="head-call-short" aria-hidden="true">Call</span></a>` : ""}
+    <a class="btn btn-small head-cta" href="${rel}${CHECK_HREF}">${CHECK}</a>
     <details class="menu">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
-      <ul>${links}<li><a href="${rel}websites/">Websites</a></li><li><a href="${rel}past-customers/">Past customers</a></li><li><a href="${rel}contact.html">Book a free call</a></li></ul>
+      <ul>${links}<li><a href="${rel}websites/">Websites</a></li><li><a href="${rel}${CHECK_HREF}">${CHECK}</a></li></ul>
     </details>
   </div>
 </header>`;
@@ -58,8 +62,9 @@ function footer(rel) {
   <div class="wrap foot-grid">
     <div>
       <p class="foot-brand"><img src="${rel}assets/sm-logo.svg" width="46" height="20" alt="" /> Service Momentum</p>
-      <p>A done-for-you growth system for home-service businesses running 1 to 5 trucks. Based in Maine, working with owners across the US.</p>
+      <p>Custom websites and Google Business Profile setup for home-service businesses running 1 to 5 trucks. Built by a team that has run home-service businesses. Based in Maine, working with owners across the US.</p>
       <p><a href="mailto:${SITE.email}">${SITE.email}</a></p>
+      ${PHONE ? `<p><a href="tel:${PHONE.tel}">${PHONE.show}</a></p>` : ""}
     </div>
     <nav aria-label="What we do">
       <p class="foot-h">What we do</p>
@@ -67,9 +72,8 @@ function footer(rel) {
         <li><a href="${rel}google-maps/">Google Maps and Business Profile</a></li>
         <li><a href="${rel}ai-search/">Show up in AI answers</a></li>
         <li><a href="${rel}google-reviews/">More 5-star reviews</a></li>
-        <li><a href="${rel}speed-to-lead/">Reply to every lead fast</a></li>
+        <li><a href="${rel}speed-to-lead/">Hear about every lead fast</a></li>
         <li><a href="${rel}websites/">Websites</a></li>
-        <li><a href="${rel}past-customers/">Bring back past customers</a></li>
       </ul>
     </nav>
     <nav aria-label="Company">
@@ -77,7 +81,7 @@ function footer(rel) {
       <ul>
         <li><a href="${rel}pricing/">Pricing</a></li>
         <li><a href="${rel || "./"}#faq">FAQ</a></li>
-        <li><a href="${rel}contact.html">Book a free call</a></li>
+        <li><a href="${rel}${CHECK_HREF}">${CHECK}</a></li>
         <li><a href="${rel}privacy.html">Privacy</a></li>
         <li><a href="${rel}terms.html">Terms</a></li>
         <li><a href="${rel}sms-consent.html">SMS consent</a></li>
@@ -88,9 +92,9 @@ function footer(rel) {
     <p>&copy; 2026 Service Momentum. We never promise rankings, leads or revenue. Anything marked &ldquo;Example&rdquo; uses made-up data.</p>
   </div>
 </footer>
-<div class="mobile-bar" role="region" aria-label="Quick actions">
-  <a class="btn btn-ghost" href="${rel}contact.html?want=google-check">Free Google check</a>
-  <a class="btn" href="${rel}contact.html?want=call">Book a free call</a>
+<div class="mobile-bar${PHONE ? "" : " mobile-bar-one"}" role="region" aria-label="Quick actions">
+  ${PHONE ? `<a class="btn btn-ghost" href="tel:${PHONE.tel}">Call now</a>` : ""}
+  <a class="btn" href="${rel}${CHECK_HREF}">${CHECK}</a>
 </div>`;
 }
 

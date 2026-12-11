@@ -126,7 +126,7 @@ Roboto on Android). It loads instantly and looks like the owner's phone.
 ## 4. Layout
 
 Mobile first, built for a 390px phone. Single column, then a centered 1120px
-wrap on desktop. A fixed bottom bar on phones keeps "Book a free call" in
+wrap on desktop. A fixed bottom bar on phones keeps "Book your free consultation" in
 thumb reach. Sections alternate navy and paper.
 
 ## 5. Elevation & Depth
@@ -137,41 +137,42 @@ Flat. Depth comes from navy against paper. No glows, blur or sparkle icons
 ## 6. Shapes
 
 Cards round at 14px, buttons at 10px. No pill tags or badges: "Example" is plain
-uppercase text and "(at launch)" is plain body text (Dec 9). Buttons are at
+uppercase text (Dec 9). No "(at launch)" items (Dec 11). Buttons are at
 least 48px tall.
 
 ## 7. Components
 
 - **Buttons:** solid blue (Blue Ink on light, Working Blue with navy text on
   dark), plus a ghost outline for the second choice.
-- **Home order (Dec 10, trimmed by Service):** hero, 3 steps, "Instead of 5 tools"
-  table, plans, reviews, one short real-shop example, FAQ, closing call to action.
-  Cut as repeats: the three result boxes, the "four things" board and the
-  past-customers block (all said again by the table, plans and FAQ).
-- **Hero phone:** an example phone showing a new-lead text dropping in over a
-  Google Maps list with "Your Business Name" first. One "Example" label above
-  the phone and the AI answer card under it; the card has no label of its own.
+- **Home order (Dec 11, Ryan):** white first screen (blue headline, what we sell,
+  Google's stat, one centered "Book your free consultation" button), 3 steps,
+  "A website that brings in real local jobs" (with the example phone), plans,
+  reviews playbook, experience band, FAQ, closing call to action. No client names
+  or screenshots on public pages. The header is white, so the blue logo needs no badge.
+- **Example phone:** in the local jobs section (no longer in the hero). One
+  Messages-style lead text with a 555-01xx number and a plain caption that says
+  it is made-up info.
 - **Steps:** big blue numerals, no filled circles.
-- **Compare table:** two columns, "Instead of" and "With Service Momentum",
-  hairline rows, a bold footer line.
+- **Reviews:** the playbook, plus a dashed "Example layout" slot showing where a
+  real Google review goes on their site. No stars, no made-up reviews.
 - **Motion:** new-lead text drops in once; sections below the first screen rise
   in once as they enter view. Nothing is hidden
   by default (no opacity 0 in CSS), so print, full-page captures and no-JS show
   everything. All off for reduced motion.
 - **Mobile bar on home:** hidden in CSS, shown by JS only after the hero buttons
   scroll off the top. Other pages show it as before.
-- **Proof band:** one short navy section low on the home page, "See it running
-  for a real shop", with one browser-frame screenshot and a link. No proof in the
-  hero, no logos, counts, testimonials or stats.
-- **Tier cards:** three plans; the recommended one gets a blue border and a
-  "Best place to start" flag.
+- **Experience band:** one short navy section on the team's background running
+  home-service businesses and agencies. No dollar figure, logos, counts,
+  testimonials or made-up stats. The only stat is Google's, with its link.
+- **Plan cards:** a "Step 1 build, Step 2 monthly plan" note, then two plans;
+  the recommended one gets a blue border and an "Our pick" flag.
 - **FAQ:** native details/summary rows.
 - **Booking form:** short form on contact page; mobile bottom bar links to it.
 
 ## 8. Do's and Don'ts
 
 ### Do:
-- **Do** keep one blue action per screen and make it say what happens ("Book a free call").
+- **Do** keep one blue action per screen and make it say what happens ("Book your free consultation").
 - **Do** label every made-up screen as an example.
 - **Do** keep "Based in Maine" in the footer.
 - **Do** use trade words owners use (jobs, trucks, tune-ups, callbacks).

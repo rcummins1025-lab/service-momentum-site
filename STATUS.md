@@ -1,62 +1,59 @@
 # STATUS: servicemomentumsystems.com site
 
-## Read first: sm-brain
-
 Read first: github.com/rcummins1025-lab/sm-brain. Start at AGENTS.md. Business rules, brand, roles and approvals live there. For company facts, read knowledge/. If something here disagrees with sm-brain, sm-brain wins. Update facts there by PR.
 
-Updated Dec 10, 2026 (revert optin, PR #9). Repo renamed to `service-momentum-site`. Current state only.
+Updated Dec 11, 2026 (sales pitch update, branch `claude/site-pitch-update`). Current state only. Older detail: `docs/status-history.md`.
 
 ## Where things stand
-- PR #9 merged Dec 10 2:39 PM ET by Service (bb616ad), citing Ryan's "merge 9" in its chat. Live home checked same minute: new hero shows. hello@ mail test still not done.
-- Merging `main` publishes the live site (GitHub Pages). Preview with the form off: private Claude page.
-- Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex (Dec 8).
+- PR #9 (the rebuild) merged Dec 10 by Service (bb616ad) on Ryan's "merge 9"; live. PRs #15 and #17 (notes) merged Dec 11.
+- Sales pitch update (Dec 11, Ryan) is PR #18, waiting for Service review. Not merged. Merging publishes the live site.
+- Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex.
 
-## Design (Dec 9 and 10)
-- Headlines: Barlow Semi Condensed 800, self-hosted (~31 KB). Body: system font. No eyebrow labels.
-- Home hero phone (Dec 10, Service): Messages-style screen, one incoming lead text with fake info (555-0142), plain caption "Example with made-up info: on Growth ... (at launch)". No Maps or AI card in the hero. Readable 360 to 1440 px.
-- Gavin: no proof in the hero; one short "See it running for a real shop" section low on home, one line in llms.txt.
-- Lighthouse phone (local, Dec 10) home 99 to 100 / 100 / 100 / 100, LCP 1.4 s, CLS 0.
-- No pills, glows, blur, sparkle icons or filled number squares. Home has no Example pill; the hero phone uses a plain made-up-info caption.
-- One launch phrase everywhere: "(at launch)" on every not-live item, schema and llms.txt too. Validate fails on "Included at launch" or "many owners".
-- Home phone: bottom button bar is hidden in CSS on home and shows only after the hero buttons scroll away (never with JS off).
-- Home (Dec 10, Ryan): Adaptify-style order, trimmed. Hero, 3 steps, "Instead of 5 tools" table, plans, reviews,
-  one real-shop example (Gavin), FAQ, closing call to action. Rise-in runs only as a section enters view;
-  nothing is hidden by default, so print, full-page captures and no-JS show everything.
-- Cut as repeats (Dec 10, Service): the 3 result boxes (and the count-up JS and CSS), the "Four things" board,
-  the past-customers block (still on /past-customers/ and in the plans, table and FAQ), the table footer line
-  about no app and no login (said again under the plans), and the "every plan gets a request" half of review step 2.
-- Headline (Dec 10, Ryan picked "more calls"): "Get found, get more calls, and know who's due". Validate blocks "get booked".
+## What the site sells (Dec 11 update, Ryan)
+- No dollar amounts anywhere on the site. Plans say: an affordable one-time setup fee plus a simple
+  monthly fee for hosting and support, quoted on your call. Stripe prices are not touched.
+- Found: hosting, upkeep, small edits, Google Business Profile set up right, own review link
+  (no lead email while emails are off). Growth: everything in Found + a lead text to the owner.
+- Money List and past-customers are off the site. Deck says Basic / Instant Response; site keeps Found / Growth.
 
-## What the rebuild has
-- 9 pages: home, Google Maps, AI answers, reviews, fast replies, websites, past customers, pricing, contact.
-- Legal pages built from `src/legal/`. "Revert optin" (Ryan via Service, Dec 10): the opt-in box, sms-consent quote and
-  brand lines on legal pages use the registered "T&R Growth / ServiceMomentum", word for word as main. Marketing pages: Service Momentum only.
-- Built from `src/pages.mjs` by `npm run build`. Check with `npm run validate` (1049 checks).
-- Plans: Found $49 / Growth $149 / Money List $497 a month (match Stripe, Dec 8). Setup has no number:
-  "Setup is quoted on your call." Validate blocks any setup amount.
-- Plan wording (Ryan, Dec 9): Found = website, Google profile, lead EMAIL (no texts), own review link
-  + ready-to-send review request. Growth = + lead text to the owner, we ask every customer for a review
-  after the job. Money List = + we organize the customer book, weekly text of who is due again.
-- No app, dashboard, login or calendar for clients. Everything happens by text with the owner.
-  Validate fails on "Tier 1/2/3", "dashboard" promises, "instant text to the lead", or a "we text/ask/send
-  ... customers" line without "(at launch)" or "never".
-- SEO: titles, canonical, schema, sitemap, robots, llms.txt. Form posts to Formspree (tested on a mock only).
-- Found "Start now" Stripe link is a placeholder until Ryan's yes.
+## Home (Dec 11 update)
+- White first screen, blue headline, centered "Book your free consultation" button. White header,
+  blue logo straight on white (no badge).
+- Headline: "You do great work, but your website doesn't show it." Lists custom website,
+  Google Business Profile set up right, website leads sent to your phone. Google's stat with its link.
+- "From first call to running" kept. "Instead of 4 tools" table replaced by
+  "A website that brings in real local jobs" (found, easy to call, reviews on the site,
+  leads to your phone on Growth) and "Built to pay for itself" (no numbers, walked through on the call).
+- Reviews: the 5-star review playbook, and real Google reviews placed on their website.
+  A labelled "Example layout" slot, no stars, no made-up reviews.
+- About: "Built by people who have run home-service businesses" (owned and run home-service
+  businesses and marketing agencies). No dollar figure. "Run by Ryan and AJ" and Gavin are gone.
 
-## Not live yet (marked "at launch" on the site)
-- Found: lead email (Resend emails are off until "emails on").
-- Growth: lead text to the owner (needs carrier approval), review ask to every customer.
-- Money List: customer book organizing and the weekly who's-due text to the owner (name, number, last job). Not built:
-  middleware dueService.js has the in-app Due list only and says "Nothing here messages anyone" (main cf6711f).
+## Buttons, header and form
+- Main button everywhere: "Book your free consultation" (header, menu, hero, plans, bottom bar, footer).
+- Contact form: name, business name, phone, email, best time (required) and an optional note.
+  Email is the reply-to. SMS opt-in box and wording, Privacy and Terms links, Formspree endpoint unchanged.
+  No auto-texting: it stays off until Twilio A2P approval.
+- Tap-to-call: one setting, `SITE.salesPhone` in `src/pages.mjs`. Empty today, so no number shows.
+  Header stays on one line at 1180 and 1280px with a number set (checked with a test number, then cleared).
+- No Calendly yet. If Ryan sends a link, it can replace or sit beside the form.
+
+## Rules the checks enforce (`npm run validate`, 966 checks)
+- No dollar amounts, no "(at launch)", no em or en dashes, no Gavin, Money List or past customers, no $60,000.
+- Google stat only in its exact wording and only with Google's link. Other % claims stay blocked.
+- Contact form is exactly the 6 fields above; A2P SMS wording word for word; SMS box optional and unticked.
+- No T&R Growth on marketing pages (only the A2P SMS wording and legal pages). No stars, fake reviews or client numbers.
 
 ## What's left
-- Ryan sends a test email to hello@servicemomentumsystems.com (now public in the footer).
-- LinkedIn sameAs on home and pricing schema (Service says Ryan OK'd it Dec 10). Validate keeps it.
-- One test lead to the live form, with Ryan's OK.
+- Ryan: the sales phone number (one setting), and a Calendly link if he wants one.
+- Ryan's OK to merge after Service review.
+- Ryan sends a test email to hello@servicemomentumsystems.com (public in the footer); one test lead to the live form, with his OK.
 - Search Console (sitemap, Change of Address) and Service Momentum's own Google Business Profile.
 
 ## Risks
-- hello@servicemomentumsystems.com is not confirmed working.
-- Legal pages still use hello@tnrgrowthagency.com until hello@servicemomentumsystems.com is confirmed. Sample texts on sms-consent still name T&R Growth LLC.
-- Growth "we ask every customer for a review" means WE contact customers; how it is sent is not decided or built.
-- No public phone number, so no Call button and no number on the first screen (the website playbook wants one).
+- Found promises no lead email: Resend emails are off until Ryan says "emails on". Our own form still emails hello@ via Formspree.
+- Growth lead texts need each client's own carrier approval (about a week or two). The site says so.
+- Legal pages still describe a "demo request form" (trade, phone optional) and use hello@tnrgrowthagency.com.
+  The new form asks for phone (required) and best time. Not changed here because the A2P registration points to them.
+- "Reviews go right on your website": check every build really includes a reviews block before selling it.
+- The deck promises an auto text back to the customer on Instant Response. The site does not (it is off).
