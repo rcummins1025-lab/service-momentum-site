@@ -205,6 +205,12 @@ for (const f of html) {
 }
 check(!/\$\s?2,000|\$\s?1,000/.test(read("brand.config.json") + read("llms.txt") + read("docs/BRAND.md")), "setup amounts in brand.config.json, llms.txt or BRAND.md");
 check(read("pricing/index.html").includes(PRICE_LINE), "pricing: must say " + PRICE_LINE);
+// Dec 11, Ryan: Growth sells an auto reply to leads; every page that says so must say when it turns on.
+for (const f of ["index.html", "pricing/index.html", "speed-to-lead/index.html", "llms.txt"]) {
+  const t = read(f);
+  if (/automatic (text )?reply/i.test(t)) check(/texting registration is approved/.test(t), `${f}: auto reply mentioned without "texting registration is approved"`);
+  check(!/never text the lead|do not text the lead|not text a client's customers/i.test(t), `${f}: old "we never text the lead" wording is back`);
+}
 for (const f of [...html, "llms.txt"]) check(!/60,000|\$60k/i.test(read(f)), `${f}: no $60,000 claim`);
 
 // No double-escaped entities (they show as raw text like "&ldquo;")

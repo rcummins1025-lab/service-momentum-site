@@ -98,10 +98,23 @@ var TIERS = [
     id: "tier2",
     name: "Growth",
     pick: true,
-    blurb: "Everything in Found, plus a text to your phone with each new website lead's name, number and job.",
+    blurb: "Everything in Found, plus fast texts the moment a new website lead comes in.",
     items: [
       "Everything in Found",
-      "A text to your phone with each new website lead: name, number and the job"
+      "An instant text alert to your phone with each new website lead: name, number and the job",
+      "A fast automatic text reply to each new website lead, so they know you got their message"
+    ],
+    note: "Texts are turned on as soon as your business texting registration is approved."
+  },
+  {
+    id: "tier3",
+    name: "Service Momentum full system",
+    blurb: "Everything in Growth, plus follow-up and repeat work built around your shop.",
+    items: [
+      "Everything in Growth",
+      "Automatic follow-up with leads and customers",
+      "Past-customer rebooking, so past customers come back for their next job",
+      "Built around how your shop works, and walked through on your call"
     ]
   }
 ];
@@ -121,18 +134,18 @@ function buildBox() {
 
 function tierCards(rel, headingLevel = "h3") {
   return `${buildBox()}
-<div class="tiers tiers-2">${TIERS.map(
+<div class="tiers">${TIERS.map(
     (t) => `<article class="tier${t.pick ? " tier-pick" : ""}" id="${t.id}">
   ${t.pick ? '<p class="tier-flag">Our pick</p>' : ""}
   <${headingLevel} class="tier-name">${t.name}</${headingLevel}>
   <p class="tier-blurb">${t.blurb}</p>
   <ul class="checks">${t.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+  ${t.note ? `<p class="tier-fine">${t.note}</p>` : ""}
   <a class="btn btn-block${t.pick ? "" : " btn-ghost"}" href="${rel}${BOOK}&amp;plan=${t.id}">${CHECK}</a>
 </article>`
   ).join("")}</div>
 <p class="tier-note"><strong>An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on your call.</strong> No surprise bills.</p>
-<p class="tier-note">There is no app, dashboard or login. On Growth, each new website lead is texted to your phone. Lead texts start once the phone carriers approve your texting number, which usually takes a week or two.</p>
-<p class="tier-note">Want help bringing back past customers? Ask us on your call.</p>`;
+<p class="tier-note">There is no app, dashboard or login. Texts start once the phone carriers approve your business texting registration, which usually takes a week or two.</p>`;
 }
 
 function callButton(cls = "btn btn-big btn-ghost-light") {
@@ -327,11 +340,6 @@ const home = {
   <div class="wrap">
     <div class="section-head">
       <h2>Your website first, then one of three monthly plans</h2>
-      <ul class="checks plan-lines">
-        <li><strong>Found:</strong> your website hosted and kept up, your Google Business Profile set up right, and your own review link.</li>
-        <li><strong>Growth:</strong> everything in Found, plus a text to your phone with each new website lead.</li>
-        <li><strong>Service Momentum full system:</strong> everything in Growth, set up around your shop. We go over it on your call.</li>
-      </ul>
       <p><a href="pricing/">Compare the plans in detail</a>.</p>
     </div>
     ${tierCards(rel)}
@@ -628,7 +636,7 @@ const SPEED_FAQ = [
   },
   {
     q: "Does the lead get a text from you?",
-    a: "No. We do not text the lead. You call or text them yourself, from your own phone, so they hear from you."
+    a: "Yes, on Growth. Each new website lead gets a short automatic text reply, so they know you got their message. Then you call or text them back yourself, from your own phone. Texts are turned on as soon as your business texting registration is approved."
   },
   {
     q: "Do I have to log in to anything?",
@@ -643,13 +651,13 @@ const speed = {
   title: "Speed to Lead: Hear About Every Lead Fast | Service Momentum",
   ogTitle: "Hear about every lead fast",
   description:
-    "On Growth, know the moment a new website lead comes in: a text to your phone with their name, number and the job. Call back first.",
+    "On Growth, know the moment a new website lead comes in, with their name, number and the job, while the lead gets a fast text reply. Call back first.",
   faq: SPEED_FAQ,
   schema: () => [
     serviceSchema(
       "New-lead alerts to the owner",
       "speed-to-lead/",
-      "On the Growth plan, a text to the owner's phone for every new website lead, with the name, number and job.",
+      "On the Growth plan, a text to the owner's phone for every new website lead, with the name, number and job, plus a short automatic text reply to the lead.",
       "Lead response"
     )
   ],
@@ -657,21 +665,22 @@ const speed = {
 ${pageHead("Hear about every lead fast", "Be the first business that answers", "You are on a roof or under a sink. The lead is on your website. Here is how you still hear about it fast.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("The first business to answer a new lead has the best shot at the job. On Growth, every new website lead is texted straight to your phone, with their name, number and the job. Then you call back from your own phone.")}
+    ${answer("The first business to answer a new lead has the best shot at the job. On Growth, every new website lead is texted straight to your phone, with their name, number and the job, and the lead gets a fast text reply so they know you got their message. Then you call back from your own phone.")}
     <h2>How it works</h2>
     <ol class="numbered big-steps">
       <li><strong>A lead fills in your website form.</strong> Name, phone, the job and a good time.</li>
       <li><strong>You get a text right away.</strong> Who it is, what they need and how to reach them.</li>
-      <li><strong>You call or text back from your own phone.</strong> The lead hears from you, not from a robot. No app, dashboard or login.</li>
+      <li><strong>The lead gets a fast text reply.</strong> A short automatic message, so they know you got their request.</li>
+      <li><strong>You call or text back from your own phone.</strong> The real conversation is with you. No app, dashboard or login.</li>
     </ol>
     <div class="example-box">
       <p class="card-top">${EXAMPLE}</p>
       <p class="bubble bubble-in">New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</p>
-      <p class="fine">This is the kind of text that comes to your phone on Growth. We never text the lead.</p>
+      <p class="fine">This is the kind of text that comes to your phone on Growth. The lead also gets a short automatic reply.</p>
     </div>
     <h2>Why a text, not an app</h2>
-    <p>You are busy and on the job. A text is the one thing you already read. There is nothing to install and nothing to remember. The phone carriers must approve your texting number before texts start, which usually takes a week or two, so we start that early.</p>
-    <p class="included">Lead texts to your phone are in <a href="${rel}pricing/">Growth</a>.</p>
+    <p>You are busy and on the job. A text is the one thing you already read. There is nothing to install and nothing to remember. Texts, including the automatic reply to each lead, are turned on as soon as your business texting registration is approved. That usually takes a week or two, so we start it early.</p>
+    <p class="included">Lead texts to your phone and the automatic reply to each lead are in <a href="${rel}pricing/">Growth</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -776,13 +785,13 @@ const pricing = {
   title: "Pricing: Website Build and Monthly Plans | Service Momentum",
   ogTitle: "Service Momentum pricing",
   description:
-    "An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on a free call. See what the Found and Growth plans include.",
+    "An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on a free call. Compare our three monthly plans.",
   faq: PRICE_FAQ,
   schema: () => [orgSchema()],
   body: (rel, { faqHtml }) => `
 <section class="page-head">
   <div class="wrap narrow center">
-    <h1>Your website first, then one simple monthly plan</h1>
+    <h1>Your website first, then one of three monthly plans</h1>
     <p class="lead">An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on your call. Here is what each plan includes.</p>
   </div>
 </section>
