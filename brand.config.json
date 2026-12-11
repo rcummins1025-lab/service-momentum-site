@@ -46,8 +46,8 @@
     "retired": "The Forge palette (charcoal #171A1F, orange #D9653B, canvas #F4F0E6) and the earlier navy/gold palette are retired. scripts/brand-lib.mjs lists the exact values and scripts/validate.mjs fails if any return to a shipped file."
   },
   "plans": {
-    "tier1": "$49/mo (Found)",
-    "tier2": "$149/mo (Growth)",
-    "setup": "website build quoted on the call, no amount on the public site"
+    "tier1": "Found: monthly fee quoted on the call (no amount on the public site; Stripe holds the real price)",
+    "tier2": "Growth: monthly fee quoted on the call (no amount on the public site; Stripe holds the real price)",
+    "setup": "affordable one-time setup fee quoted on the call, no amount on the public site"
   }
 }

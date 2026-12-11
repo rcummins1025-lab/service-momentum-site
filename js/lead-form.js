@@ -1,4 +1,4 @@
-/* "Get your free Google check" form: name, phone, optional note. No dependencies, no tracking, no cookies.
+/* "Book your free consultation" form: name, business name, phone, email, best time, optional note. No dependencies, no tracking, no cookies.
  * Sends ONLY to window.SM_CONFIG.formEndpoint (js/config.js).
  * Shows success only after a real 2xx answer. Never fakes a send.
  */
@@ -10,7 +10,7 @@
   var cfg = window.SM_CONFIG || {};
   var HONEYPOT = "_gotcha";
   var TIMEOUT_MS = 20000;
-  var IDLE = "Get your free Google check";
+  var IDLE = "Book your free consultation";
   var submitBtn = document.getElementById("lead-submit");
   var statusEl = document.getElementById("form-status");
   var errorEl = document.getElementById("form-error");
@@ -55,7 +55,10 @@
 
   var MSG = {
     name: "Please add your name.",
+    business_name: "Please add your business name.",
     phone: "Please add a phone number so we can call you.",
+    email: "Please add an email address we can reach you at.",
+    best_time: "Please pick the best time to reach you.",
     contact_consent: "Please tick the box so we can contact you."
   };
   function validate() {
@@ -89,7 +92,8 @@
     data.meta_page = location.pathname;
     data.meta_submitted_at = new Date().toISOString();
     if (mode === "formspree") {
-      data._subject = "Service Momentum: " + (data.want || "request") + ": " + (data.name || "new request");
+      data._subject = "Service Momentum: " + (data.want || "request") + ": " + (data.business_name || data.name || "new request");
+      if (data.email) data._replyto = data.email;
     }
     return data;
   }

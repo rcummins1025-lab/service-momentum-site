@@ -126,7 +126,7 @@ Roboto on Android). It loads instantly and looks like the owner's phone.
 ## 4. Layout
 
 Mobile first, built for a 390px phone. Single column, then a centered 1120px
-wrap on desktop. A fixed bottom bar on phones keeps "Get your free Google check" in
+wrap on desktop. A fixed bottom bar on phones keeps "Book your free consultation" in
 thumb reach. Sections alternate navy and paper.
 
 ## 5. Elevation & Depth
@@ -144,23 +144,26 @@ least 48px tall.
 
 - **Buttons:** solid blue (Blue Ink on light, Working Blue with navy text on
   dark), plus a ghost outline for the second choice.
-- **Home order (Dec 11, Ryan):** hero (what we sell, Google's stat), 3 steps,
-  "Instead of 4 tools" table, plans, reviews, "Run by Ryan and AJ", FAQ, closing
-  call to action. No client names or screenshots on public pages.
-- **Hero phone:** an example phone showing a new-lead text dropping in over a
-  Google Maps list with "Your Business Name" first. One "Example" label above
-  the phone and the AI answer card under it; the card has no label of its own.
+- **Home order (Dec 11, Ryan):** white first screen (blue headline, what we sell,
+  Google's stat, one centered "Book your free consultation" button), 3 steps,
+  "A website that brings in real local jobs" (with the example phone), plans,
+  reviews playbook, experience band, FAQ, closing call to action. No client names
+  or screenshots on public pages. The header is white, so the blue logo needs no badge.
+- **Example phone:** in the local jobs section (no longer in the hero). One
+  Messages-style lead text with a 555-01xx number and a plain caption that says
+  it is made-up info.
 - **Steps:** big blue numerals, no filled circles.
-- **Compare table:** two columns, "Instead of" and "With Service Momentum",
-  hairline rows, a bold footer line.
+- **Reviews:** the playbook, plus a dashed "Example layout" slot showing where a
+  real Google review goes on their site. No stars, no made-up reviews.
 - **Motion:** new-lead text drops in once; sections below the first screen rise
   in once as they enter view. Nothing is hidden
   by default (no opacity 0 in CSS), so print, full-page captures and no-JS show
   everything. All off for reduced motion.
 - **Mobile bar on home:** hidden in CSS, shown by JS only after the hero buttons
   scroll off the top. Other pages show it as before.
-- **People band:** one short navy section, "Run by Ryan and AJ". No logos,
-  counts, testimonials or made-up stats. The only stat is Google's, with its link.
+- **Experience band:** one short navy section on the team's background running
+  home-service businesses and agencies. No dollar figure, logos, counts,
+  testimonials or made-up stats. The only stat is Google's, with its link.
 - **Plan cards:** a "Step 1 build, Step 2 monthly plan" note, then two plans;
   the recommended one gets a blue border and an "Our pick" flag.
 - **FAQ:** native details/summary rows.
@@ -169,7 +172,7 @@ least 48px tall.
 ## 8. Do's and Don'ts
 
 ### Do:
-- **Do** keep one blue action per screen and make it say what happens ("Get your free Google check").
+- **Do** keep one blue action per screen and make it say what happens ("Book your free consultation").
 - **Do** label every made-up screen as an example.
 - **Do** keep "Based in Maine" in the footer.
 - **Do** use trade words owners use (jobs, trucks, tune-ups, callbacks).

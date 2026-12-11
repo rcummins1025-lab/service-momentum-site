@@ -19,14 +19,14 @@ with Ryan's OK.
 ## Pages
 | URL | Page |
 | --- | --- |
-| `/` | Home: what we sell, Google's stat, steps, plans, reviews, Ryan and AJ, FAQ |
+| `/` | Home: white first screen (what we sell, Google's stat), steps, local jobs, plans, reviews, experience, FAQ |
 | `/google-maps/` | Google Maps and Business Profile |
 | `/ai-search/` | Show up in AI answers (AEO) |
 | `/google-reviews/` | The honest review playbook |
 | `/speed-to-lead/` | Hear about every lead fast |
 | `/websites/` | Websites (Found) |
 | `/pricing/` | Plans |
-| `/contact.html` | Get your free Google check (name, phone, note) |
+| `/contact.html` | Book your free consultation (name, business name, phone, email, best time, note) |
 
 ## Settings
 `js/config.js` is the one place for the form endpoint and the Tier 1 Stripe

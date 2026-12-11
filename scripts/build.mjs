@@ -11,8 +11,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE, PAGES, PHONE } from "../src/pages.mjs";
 
-const CHECK = "Get your free Google check";
-const CHECK_HREF = "contact.html?want=google-check";
+const CHECK = "Book your free consultation";
+const CHECK_HREF = "contact.html?want=consultation";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -62,7 +62,7 @@ function footer(rel) {
   <div class="wrap foot-grid">
     <div>
       <p class="foot-brand"><img src="${rel}assets/sm-logo.svg" width="46" height="20" alt="" /> Service Momentum</p>
-      <p>Custom websites and Google Business Profile setup for home-service businesses running 1 to 5 trucks. Run by Ryan and AJ, based in Maine, working with owners across the US.</p>
+      <p>Custom websites and Google Business Profile setup for home-service businesses running 1 to 5 trucks. Built by a team that has run home-service businesses. Based in Maine, working with owners across the US.</p>
       <p><a href="mailto:${SITE.email}">${SITE.email}</a></p>
       ${PHONE ? `<p><a href="tel:${PHONE.tel}">${PHONE.show}</a></p>` : ""}
     </div>

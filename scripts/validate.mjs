@@ -30,7 +30,8 @@ const urlOf = (f) => SITE + "/" + f.replace(/(^|\/)index\.html$/, "$1");
 // Google's own stat (Dec 11, Ryan): allowed only word for word and only with the link to Google's page.
 const GOOGLE_STAT = "Google says customers are 2.7 times more likely to consider a business reputable when they find a complete Business Profile on Google Search and Maps, and 70% more likely to visit.";
 const GOOGLE_STAT_SOURCE = "https://support.google.com/business/answer/10515606";
-const CHECK_BTN = "Get your free Google check";
+const CHECK_BTN = "Book your free consultation";
+const PRICE_LINE = "An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on your call.";
 const SMS_WORDING = "I agree to receive text messages from T&amp;R Growth / ServiceMomentum about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase.";
 
 console.log(`\nPages: ${marketing.length} marketing, ${LEGAL.length} legal`);
@@ -89,7 +90,8 @@ for (const f of marketing) {
   if (f.includes("/") && f !== "pricing/index.html") check(types.includes("Service") && types.includes("BreadcrumbList"), `${f}: needs Service + BreadcrumbList schema`);
   // Honest copy
   const prices = [...t.matchAll(/\$\s?\d[\d,]*\d|\$\d/g)].map((m) => m[0].replace(/\s/g, ""));
-  for (const p of prices) check(["$49", "$149"].includes(p), `${f}: price ${p} is not an approved price`);
+  // Dec 11 update, Ryan: no dollar amounts on the site. Fees are quoted on the call.
+  check(prices.length === 0, `${f}: dollar amount on the page (${prices.join(", ")}); fees are quoted on the call`);
   const tNoStat = t.includes(GOOGLE_STAT) ? t.replace(GOOGLE_STAT, " ") : t;
   if (t.includes(GOOGLE_STAT)) check(h.includes(`href="${GOOGLE_STAT_SOURCE}"`), `${f}: Google stat must link to Google's own page`);
   check(!/70% more likely|2\.7 times/.test(tNoStat), `${f}: Google stat must be the exact approved sentence`);
@@ -102,8 +104,8 @@ for (const f of marketing) {
   }
   check(!/Gramzow|Lauziere|Hartvigsen|Janet Ellis|207\) 351|351-5987/i.test(h), `${f}: client's customer data or phone found`);
   // Dec 11, Ryan: one main button everywhere, no client names on public pages, only promise what works today.
-  check(h.includes(`class="btn btn-small head-cta" href="`) && new RegExp(`head-cta" href="[^"]*contact\\.html\\?want=google-check">${CHECK_BTN}<`).test(h), `${f}: header button must be "${CHECK_BTN}"`);
-  check(!/Book a free call|Start Found|Start now|Send my request/.test(t), `${f}: old buttons are back`);
+  check(h.includes(`class="btn btn-small head-cta" href="`) && new RegExp(`head-cta" href="[^"]*contact\\.html\\?want=consultation">${CHECK_BTN}<`).test(h), `${f}: header button must be "${CHECK_BTN}"`);
+  check(!/Book a free call|Start Found|Start now|Send my request|Get your free Google check|Get the free Google check/.test(t), `${f}: old buttons are back`);
   check(!/Gavin|gavinsminisplit|Money List|past-customers|Bring back past customers/i.test(h), `${f}: Gavin, Money List or past customers on a public page`);
   if (h.includes('id="lead-form"')) {
     check(h.includes(SMS_WORDING), `${f}: SMS opt-in wording changed (A2P)`);
@@ -112,8 +114,9 @@ for (const f of marketing) {
     check(h.includes('name="_gotcha"'), `${f}: spam trap missing`);
     check(h.includes('href="privacy.html"') && h.includes('href="terms.html#sms-terms"'), `${f}: SMS opt-in must link Privacy and Terms`);
     const fields = [...h.matchAll(/<(input|textarea|select)\b[^>]*name="([^"]+)"[^>]*>/g)].filter((m) => !/type="hidden"|type="checkbox"/.test(m[0]) && m[2] !== "_gotcha").map((m) => m[2]);
-    check(fields.join(",") === "name,phone,note", `${f}: form must be name, phone, note only (found ${fields.join(",")})`);
-    check(/name="name"[^>]*required/.test(h) && /name="phone"[^>]*required/.test(h) && !/name="note"[^>]*required/.test(h), `${f}: name and phone required, note optional`);
+    check(fields.join(",") === "name,business_name,phone,email,best_time,note", `${f}: form must be name, business name, phone, email, best time, note (found ${fields.join(",")})`);
+    check(["name", "business_name", "phone", "email", "best_time"].every((n) => new RegExp(`name="${n}"[^>]*required`).test(h)) && !/name="note"[^>]*required/.test(h), `${f}: every field required except the note`);
+    check(/name="email" type="email"/.test(h), `${f}: email field must be type email`);
   }
 }
 
@@ -127,12 +130,19 @@ for (const f of marketing) {
 }
 {
   const home = read("index.html");
-  check((home.match(/<tr><th scope="row">/g) || []).length === 4 && home.includes("Instead of 4 tools"), "index.html: Instead of 4 tools table must have 4 rows");
+  // Dec 11 update, Ryan: the "Instead of 4 tools" table is replaced by how the website brings in local jobs.
+  check(!home.includes("Instead of 4 tools") && !/class="compare"/.test(home), "index.html: the Instead of 4 tools table must stay gone");
+  check(/id="local-jobs"[\s\S]*real local jobs[\s\S]*pay for itself/.test(home), "index.html: needs the local jobs section and how it pays for itself");
+  check(home.includes("From first call to running"), "index.html: keep From first call to running");
   // Dec 11, Ryan: lead with what we sell today, the Google stat, and the real people behind it.
   const hero = home.slice(home.indexOf('class="hero'), home.indexOf("</section>", home.indexOf('class="hero')));
   check(/custom website/i.test(hero) && /Google Business Profile/.test(hero) && /leads sent straight to your phone/i.test(hero), "index.html: first screen must name websites, Google Business Profile setup and leads to your phone");
   check(hero.includes(GOOGLE_STAT) && hero.includes(GOOGLE_STAT_SOURCE), "index.html: first screen must carry Google's stat with its source");
-  check(home.includes("Run by Ryan and AJ"), "index.html: must say Run by Ryan and AJ");
+  check(home.includes("owned and run home-service businesses and marketing agencies") && !home.includes("Run by Ryan and AJ"), "index.html: experience section replaces Run by Ryan and AJ");
+  check(/class="hero hero-light"/.test(hero) && /class="btn-row center">\s*<a class="btn btn-big" href="contact\.html\?want=consultation">Book your free consultation<\/a>/.test(hero), "index.html: white first screen with the centered Book your free consultation button");
+  const reviews = home.slice(home.indexOf('id="reviews"'), home.indexOf("</section>", home.indexOf('id="reviews"')));
+  check(/review playbook/i.test(reviews) && /on your website/.test(reviews) && reviews.includes('<p class="review-slot-label">Example layout</p>'), "index.html: reviews section must show the playbook and a labelled example slot");
+  check(!/[\u2605\u2606]|&starf;|&#9733;/.test(home) && !/class="(stars|review-card|testimonial)/.test(home), "index.html: no star ratings or made-up reviews");
   check(!/data-count=|class="results"|id="results"|id="leads"|id="between-jobs"/.test(home), "index.html: result boxes and repeat sections stay cut (Ryan, Dec 10)");
   check(!/Four things that decide|One system, done for you/.test(home), "index.html: trimmed sections must not return");
   check(!/tag-example/.test(home), "index.html: no Example pill on home (plain caption instead)");
@@ -194,7 +204,8 @@ for (const f of html) {
   check(!/instant text to (each|the) (new )?lead|the lead gets an instant|win-back messages/i.test(t), `${f}: text-to-the-lead wording is back`);
 }
 check(!/\$\s?2,000|\$\s?1,000/.test(read("brand.config.json") + read("llms.txt") + read("docs/BRAND.md")), "setup amounts in brand.config.json, llms.txt or BRAND.md");
-check(read("pricing/index.html").includes("Your website build is quoted on your call."), "pricing: must say Your website build is quoted on your call.");
+check(read("pricing/index.html").includes(PRICE_LINE), "pricing: must say " + PRICE_LINE);
+for (const f of [...html, "llms.txt"]) check(!/60,000|\$60k/i.test(read(f)), `${f}: no $60,000 claim`);
 
 // No double-escaped entities (they show as raw text like "&ldquo;")
 for (const f of tracked.filter((x) => /\.html$/.test(x) && existsSync(join(root, x)))) {
@@ -221,7 +232,7 @@ const sm = read("sitemap.xml");
 for (const f of [...marketing, ...LEGAL]) check(sm.includes(`<loc>${urlOf(f)}</loc>`), `sitemap.xml: missing ${urlOf(f)}`);
 check(read("robots.txt").includes(`Sitemap: ${SITE}/sitemap.xml`), "robots.txt: sitemap line");
 const llms = read("llms.txt");
-check(llms.startsWith("# Service Momentum") && llms.includes("$49") && llms.includes("$149") && !/\$497|Money List|Gavin|past-customers/i.test(llms) && !/T&R|TNR/.test(llms), "llms.txt: summary, prices, no T&R, no Money List or Gavin");
+check(llms.startsWith("# Service Momentum") && !/\$\d/.test(llms) && !/Money List|Gavin|past-customers/i.test(llms) && !/T&R|TNR/.test(llms), "llms.txt: summary, no dollar amounts, no T&R, no Money List or Gavin");
 check(read("CNAME").trim() === "servicemomentumsystems.com", "CNAME must stay servicemomentumsystems.com");
 
 console.log(`\n${oks} checks passed, ${fails} failed\n`);

@@ -3,12 +3,13 @@
  * into HTML. Rules (Ryan, Dec 11 2026, matches the sales pitch):
  * - Promise only what works today. No "(at launch)" items anywhere.
  * - Website build upfront (custom quote on the call), monthly plan after.
- * - One main button everywhere: "Get your free Google check".
+ * - One main button everywhere: "Book your free consultation".
  * - No fake stats, no fake reviews, no client numbers, no "AI does it all".
  *   Made-up data is always labelled "Example". The one stat is Google's own,
  *   word for word from GOOGLE_STAT_SOURCE.
  * - No client names or client sites on public pages (Gavin is shown live on calls).
- * - Prices: $49 / $149 a month. The website build has no number on the site.
+ * - No dollar amounts on the site (Ryan, Dec 11 update): an affordable one-time
+ *   setup fee plus a simple monthly fee for hosting and support, quoted on the call.
  */
 
 export const SITE = {
@@ -32,7 +33,8 @@ export const GOOGLE_STAT =
   "Google says customers are 2.7 times more likely to consider a business reputable when they find a complete Business Profile on Google Search and Maps, and 70% more likely to visit.";
 
 const EXAMPLE = `<span class="tag tag-example">Example</span>`;
-const CHECK = "Get your free Google check";
+const CHECK = "Book your free consultation";
+const BOOK = "contact.html?want=consultation";
 
 const ORG_ID = SITE.url + "/#org";
 
@@ -50,7 +52,6 @@ const orgSchema = () => ({
   slogan: "You do great work. Your website should show it.",
   address: { "@type": "PostalAddress", addressLocality: "Kittery", addressRegion: "ME", addressCountry: "US" },
   areaServed: { "@type": "Country", name: "United States" },
-  priceRange: "$49 to $149 per month",
   knowsAbout: [
     "Google Business Profile management",
     "Local SEO for home-service businesses",
@@ -65,16 +66,7 @@ const orgSchema = () => ({
     itemListElement: TIERS.map((t) => ({
       "@type": "Offer",
       name: t.name,
-      description: t.blurb,
-      priceCurrency: "USD",
-      price: String(t.price),
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: String(t.price),
-        priceCurrency: "USD",
-        unitCode: "MON",
-        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" }
-      }
+      description: t.blurb
     }))
   }
 });
@@ -95,7 +87,6 @@ var TIERS = [
   {
     id: "tier1",
     name: "Found",
-    price: 49,
     blurb: "Your website hosted and kept running, and your Google Business Profile set up right.",
     items: [
       "Hosting, upkeep and small edits for your website",
@@ -106,7 +97,6 @@ var TIERS = [
   {
     id: "tier2",
     name: "Growth",
-    price: 149,
     pick: true,
     blurb: "Everything in Found, plus a text to your phone with each new website lead's name, number and job.",
     items: [
@@ -120,11 +110,11 @@ function buildBox() {
   return `<div class="build-box">
   <div>
     <h3>Step 1: your website build</h3>
-    <p>A custom website built for your trade and your towns. It is a one-time price, quoted on a free 15-minute call, because every business needs something a little different.</p>
+    <p>A custom website built for your trade and your towns, for an affordable one-time setup fee. We quote it on your free call, because every business needs something a little different.</p>
   </div>
   <div>
     <h3>Step 2: a monthly plan</h3>
-    <p>Once your site is live, a monthly plan keeps it running and sends your new leads to you.</p>
+    <p>Once your site is live, a simple monthly fee covers hosting and support. Pick the plan that fits how you work.</p>
   </div>
 </div>`;
 }
@@ -135,13 +125,12 @@ function tierCards(rel, headingLevel = "h3") {
     (t) => `<article class="tier${t.pick ? " tier-pick" : ""}" id="${t.id}">
   ${t.pick ? '<p class="tier-flag">Our pick</p>' : ""}
   <${headingLevel} class="tier-name">${t.name}</${headingLevel}>
-  <p class="tier-price"><span class="num">$${t.price}</span><span>/month</span></p>
   <p class="tier-blurb">${t.blurb}</p>
   <ul class="checks">${t.items.map((i) => `<li>${i}</li>`).join("")}</ul>
-  <a class="btn btn-block${t.pick ? "" : " btn-ghost"}" href="${rel}contact.html?want=google-check&amp;plan=${t.id}">${CHECK}</a>
+  <a class="btn btn-block${t.pick ? "" : " btn-ghost"}" href="${rel}${BOOK}&amp;plan=${t.id}">${CHECK}</a>
 </article>`
   ).join("")}</div>
-<p class="tier-note"><strong>Your website build is quoted on your call.</strong> It depends on what we build for you.</p>
+<p class="tier-note"><strong>An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on your call.</strong> No surprise bills.</p>
 <p class="tier-note">There is no app, dashboard or login. On Growth, each new website lead is texted to your phone. Lead texts start once the phone carriers approve your texting number, which usually takes a week or two.</p>
 <p class="tier-note">Want help bringing back past customers? Ask us on your call.</p>`;
 }
@@ -156,7 +145,7 @@ function ctaBand(rel, title = "See how you look on Google today", text = "On a f
     <h2>${title}</h2>
     <p>${text}</p>
     <div class="btn-row center">
-      <a class="btn btn-big" href="${rel}contact.html?want=google-check">${CHECK}</a>
+      <a class="btn btn-big" href="${rel}${BOOK}">${CHECK}</a>
       ${callButton()}
     </div>
   </div>
@@ -166,9 +155,9 @@ function ctaBand(rel, title = "See how you look on Google today", text = "On a f
 function peopleBlock() {
   return `<section class="band band-ink people" id="who">
   <div class="wrap narrow">
-    <h2>Run by Ryan and AJ</h2>
-    <p>Service Momentum is two people, not a call center. Ryan builds your website and sets up your Google profile. AJ is who you talk to on your free call.</p>
-    <p>You deal with real people who answer, the same two the whole way.</p>
+    <h2>Built by people who have run home-service businesses</h2>
+    <p>Our team has owned and run home-service businesses and marketing agencies. We know the trucks, the missed calls and the slow weeks, and we know what gets the phone ringing.</p>
+    <p>So we build your website around what brings in jobs: being found on Google, being easy to call, and hearing about every lead fast. You talk to real people who answer.</p>
   </div>
 </section>`;
 }
@@ -179,7 +168,7 @@ function pageHead(kicker, h1, lead, rel, extra = "") {
     <h1>${h1}</h1>
     <p class="lead">${lead}</p>
     <div class="btn-row">
-      <a class="btn btn-big" href="${rel}contact.html?want=google-check">${CHECK}</a>
+      <a class="btn btn-big" href="${rel}${BOOK}">${CHECK}</a>
       ${callButton()}
     </div>
     ${extra}
@@ -221,7 +210,7 @@ const HOME_FAQ = [
   },
   {
     q: "How much does it cost?",
-    a: "Your website build is a one-time price, quoted on a free 15-minute call. After that, Found is $49 a month (hosting, upkeep and your Google profile set up right) and Growth is $149 a month (everything in Found, plus a text to your phone for each new website lead). See the <a href=\"pricing/\">pricing page</a>."
+    a: "An affordable one-time setup fee for your website build, plus a simple monthly fee for hosting and support. We quote both on your free 15-minute call, because they depend on what we build for you. See the <a href=\"pricing/\">plans</a>."
   },
   {
     q: "Do you guarantee rankings, leads or reviews?",
@@ -240,7 +229,7 @@ const HOME_FAQ = [
     a: "No. We are not a CRM and we do not replace your job software or your books. You keep what you use today."
   },
   {
-    q: "What happens on the free Google check?",
+    q: "What happens on the free consultation?",
     a: "It is a 15-minute call. We search for your service and town the way a customer would, then look at your website, your Google Maps listing, your reviews and what AI tools say, next to the businesses near you. You get a short list of fixes either way."
   },
   {
@@ -270,22 +259,50 @@ const home = {
     }
   ],
   body: (rel, { faqHtml }) => `
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>You do great work, but your website doesn&rsquo;t show&nbsp;it.</h1>
-      <p class="lead">We fix that for home-service businesses running 1 to 5 trucks:</p>
-      <ul class="checks hero-list">
-        <li>A custom website built for your trade and your towns</li>
-        <li>Your Google Business Profile set up right</li>
-        <li>Website leads sent straight to your phone</li>
-      </ul>
-      <div class="btn-row">
-        <a class="btn btn-big" href="contact.html?want=google-check">${CHECK}</a>
-        ${callButton()}
-      </div>
-      <p class="hero-note">15 minutes, free. We show you how you look next to the businesses near you.</p>
-      <p class="hero-stat">${GOOGLE_STAT} <a href="${GOOGLE_STAT_SOURCE}" rel="noopener" target="_blank">Source: Google</a></p>
+<section class="hero hero-light">
+  <div class="wrap hero-center">
+    <h1>You do great work, but your website doesn&rsquo;t show&nbsp;it.</h1>
+    <p class="lead">We fix that for home-service businesses running 1 to 5 trucks:</p>
+    <ul class="checks hero-list">
+      <li>A custom website built for your trade and your towns</li>
+      <li>Your Google Business Profile set up right</li>
+      <li>Website leads sent straight to your phone</li>
+    </ul>
+    <div class="btn-row center">
+      <a class="btn btn-big" href="${BOOK}">${CHECK}</a>
+      ${callButton("btn btn-big btn-ghost")}
+    </div>
+    <p class="hero-note">15 minutes, free. We show you how you look next to the businesses near you.</p>
+    <p class="hero-stat">${GOOGLE_STAT} <a href="${GOOGLE_STAT_SOURCE}" rel="noopener" target="_blank">Source: Google</a></p>
+  </div>
+</section>
+
+<section class="band band-paper" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>From first call to running, in three steps</h2>
+    </div>
+    <ol class="steps steps-big">
+      <li><h3>Free consultation</h3><p>A 15-minute call. We show you how your website, Google profile and reviews look next to the businesses near you.</p></li>
+      <li><h3>We build your website</h3><p>A custom site for your trade and towns, plus your Google Business Profile set up right. You fill in a short form and we do the rest.</p></li>
+      <li><h3>We keep it running</h3><p>Your monthly plan covers hosting, support and small edits. No app to learn, no login.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="local-jobs">
+  <div class="wrap jobs-grid">
+    <div>
+      <h2>A website that brings in real local jobs</h2>
+      <p>Your website has one job: turn people searching near you into calls and booked work.</p>
+      <ol class="playbook">
+        <li><strong>Found when they search.</strong> Your trade and towns on every page, and your Google Business Profile set up right, so you show up on Google Search and Maps.</li>
+        <li><strong>Easy to call.</strong> A tap-to-call button and a short quote form on every page, fast on a phone.</li>
+        <li><strong>Trusted before they call.</strong> Your real Google reviews right on your site.</li>
+        <li><strong>Every lead reaches you.</strong> On Growth, each new website lead is texted to your phone, so you can call back first.</li>
+      </ol>
+      <h3>Built to pay for itself</h3>
+      <p>A few new local jobs can cover your website. On your call we look at what one job is worth to you next to the monthly fee, so you can see for yourself how many jobs it takes.</p>
     </div>
     <div class="hero-art">
       <div class="phone" role="img" aria-label="Example with made-up info: an owner's phone showing one text message that just came in. It reads: New lead: Mike, mini-split cleaning, Portland. Call back: (207) 555-0142. Asked: can you come this week?">
@@ -306,45 +323,11 @@ const home = {
   </div>
 </section>
 
-<section class="band band-paper" id="how-it-works">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>From first call to running, in three steps</h2>
-    </div>
-    <ol class="steps steps-big">
-      <li><h3>Free Google check</h3><p>A 15-minute call. We show you how your website, Google profile and reviews look next to the businesses near you.</p></li>
-      <li><h3>We build your website</h3><p>A custom site for your trade and towns, plus your Google Business Profile set up right. You fill in a short form and we do the rest.</p></li>
-      <li><h3>We keep it running</h3><p>Your monthly plan covers hosting and small edits, and sends every new lead to you. No app to learn, no login.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band" id="compare">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Instead of 4 tools, one team</h2>
-      <p>Here is what each tool turns into with Service Momentum.</p>
-    </div>
-    <div class="compare-wrap">
-      <table class="compare">
-        <thead><tr><th scope="col">Instead of</th><th scope="col">With Service Momentum</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">A web designer</th><td>A custom, phone-first website, with hosting and small edits included.</td></tr>
-          <tr><th scope="row">A listings service</th><td>Your Google Business Profile set up right, and your website set up so AI answers can read it.</td></tr>
-          <tr><th scope="row">Missed website leads</th><td>On Growth, every new website lead texted straight to your phone.</td></tr>
-          <tr><th scope="row">A review app</th><td>Your own review link and a ready-to-send review request.</td></tr>
-        </tbody>
-        <tfoot><tr><td colspan="2">One website build, then one monthly bill.</td></tr></tfoot>
-      </table>
-    </div>
-  </div>
-</section>
-
 <section class="band band-paper" id="pricing">
   <div class="wrap">
     <div class="section-head">
       <h2>Your website first, then one simple monthly plan</h2>
-      <p><a href="pricing/">Compare the plans in detail</a>.</p>
+      <p>What each plan includes. <a href="pricing/">Compare the plans in detail</a>.</p>
     </div>
     ${tierCards(rel)}
   </div>
@@ -353,9 +336,13 @@ const home = {
 <section class="band" id="reviews">
   <div class="wrap review-grid">
     <div>
-      <h2>How to get more 5-star reviews without breaking Google&rsquo;s rules</h2>
-      <p>Your review link and a ready-to-send request are set up the day your site goes live.</p>
-      <p>Most happy customers will leave a review if you ask at the right moment and make it one tap. Here is the playbook we give you.</p>
+      <h2>Our 5-star review playbook, built into your website</h2>
+      <p>We give you a simple, custom playbook for getting more 5-star reviews without breaking Google&rsquo;s rules: your own review link, a ready-to-send request, and when to ask.</p>
+      <p>Then your real Google reviews go right on your website, so a new customer sees what your past customers say before they call.</p>
+      <div class="review-slot">
+        <p class="review-slot-label">Example layout</p>
+        <p class="review-slot-text">A real review from your Google profile goes here, in your customer&rsquo;s own words, with their first name and the date.</p>
+      </div>
       <p><a class="link-arrow" href="google-reviews/">Read the full review playbook</a></p>
     </div>
     <ol class="playbook">
@@ -523,7 +510,7 @@ ${pageHead("Show up in AI answers", "Be the business AI tools can find, read and
   </div>
 </section>
 ${related(rel, "ai-search/")}
-${ctaBand(rel, "Find out what AI says about you", "On the free Google check we ask the AI tools about your trade and town, live, and show you what comes back.")}`
+${ctaBand(rel, "Find out what AI says about you", "On the free consultation we ask the AI tools about your trade and town, live, and show you what comes back.")}`
 };
 
 /* ---------- Reviews ---------- */
@@ -621,7 +608,7 @@ ${pageHead("The honest review playbook", "How to get more 5-star Google reviews"
   </div>
 </section>
 ${related(rel, "google-reviews/")}
-${ctaBand(rel, "See your reviews next to the businesses near you", "On the free Google check we compare your reviews with your nearest rivals and show you where to start.")}`
+${ctaBand(rel, "See your reviews next to the businesses near you", "On the free consultation we compare your reviews with your nearest rivals and show you where to start.")}`
 };
 
 /* ---------- Speed to lead ---------- */
@@ -708,7 +695,7 @@ const WEB_FAQ = [
   },
   {
     q: "How much is a website?",
-    a: "Your website build is a one-time price, quoted on a free 15-minute call. After that, Found is $49 a month with hosting and small edits included. Growth is $149 a month and adds a text to your phone for every new lead."
+    a: "An affordable one-time setup fee for the build, plus a simple monthly fee for hosting and support, both quoted on a free 15-minute call. Found includes hosting and small edits. Growth adds a text to your phone for every new lead."
   }
 ];
 
@@ -719,7 +706,7 @@ const websites = {
   title: "Websites for HVAC and Plumbing Pros | Service Momentum",
   ogTitle: "A website built to get calls",
   description:
-    "Custom, phone-first websites for home-service businesses, built to get calls and be read by Google and AI. Build quoted on a call, then from $49 a month.",
+    "Custom, phone-first websites for home-service businesses, built to get calls and be read by Google and AI. Setup fee and monthly fee quoted on a free call.",
   faq: WEB_FAQ,
   schema: () => [
     serviceSchema(
@@ -733,7 +720,7 @@ const websites = {
 ${pageHead("Websites", "A custom website built to get calls", "You do great work. Your website should show it: fast on phones, easy to call from, and built so Google and AI tools understand what you do and where.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("A good home-service website loads fast on a phone, says your trade and towns in the first line, puts your phone number one tap away, and has a short quote form. We build it for a one-time price quoted on your call, then host it and keep it running from $49 a month.")}
+    ${answer("A good home-service website loads fast on a phone, says your trade and towns in the first line, puts your phone number one tap away, and has a short quote form. We build it for an affordable one-time setup fee, then host it and support it for a simple monthly fee, both quoted on your call.")}
     <h2>What every site gets</h2>
     <ul class="checks">
       <li><strong>Phone-first design</strong> with call and quote buttons always in reach.</li>
@@ -744,7 +731,7 @@ ${pageHead("Websites", "A custom website built to get calls", "You do great work
       <li><strong>Hosting, security and upkeep included.</strong> No surprise hosting bills.</li>
       <li><strong>You own your domain.</strong></li>
     </ul>
-    <p class="included">The build is quoted on your call. Plans start at <a href="${rel}pricing/">$49 a month</a>.</p>
+    <p class="included">The setup fee and monthly fee are quoted on your call. <a href="${rel}pricing/">See what each plan includes</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -761,7 +748,7 @@ ${ctaBand(rel)}`
 const PRICE_FAQ = [
   {
     q: "How much does Service Momentum cost?",
-    a: "Your website build is a one-time price, quoted on a free 15-minute call. It depends on what we build for you. After that, Found is $49 a month and Growth is $149 a month."
+    a: "An affordable one-time setup fee for your website build, plus a simple monthly fee for hosting and support. We quote both on a free 15-minute call, because they depend on what we build for you."
   },
   {
     q: "Is hosting extra?",
@@ -784,14 +771,14 @@ const pricing = {
   title: "Pricing: Website Build and Monthly Plans | Service Momentum",
   ogTitle: "Service Momentum pricing",
   description:
-    "Your website build is quoted on a free 15-minute call. Then a simple monthly plan: Found $49 or Growth $149 a month, hosting included.",
+    "An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on a free call. See what the Found and Growth plans include.",
   faq: PRICE_FAQ,
   schema: () => [orgSchema()],
   body: (rel, { faqHtml }) => `
 <section class="page-head">
   <div class="wrap narrow center">
     <h1>Your website first, then one simple monthly plan</h1>
-    <p class="lead">We build your website for a one-time price quoted on your call. A monthly plan keeps it running after that.</p>
+    <p class="lead">An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on your call. Here is what each plan includes.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -805,24 +792,24 @@ const pricing = {
     ${faqHtml(PRICE_FAQ)}
   </div>
 </section>
-${ctaBand(rel, "Not sure where to start?", "Get the free Google check. We will show you where you stand and what we would build, if anything.")}`
+${ctaBand(rel, "Not sure where to start?", "Book a free consultation. We will show you where you stand, what we would build, and what it costs.")}`
 };
 
-/* ---------- Contact: free Google check ---------- */
+/* ---------- Contact: free consultation ---------- */
 const contact = {
   file: "contact.html",
   path: "contact.html",
-  crumb: "Free Google check",
-  title: "Get Your Free Google Check | Service Momentum",
-  ogTitle: "Get your free Google check from Service Momentum",
+  crumb: "Free consultation",
+  title: "Book Your Free Consultation | Service Momentum",
+  ogTitle: "Book your free consultation with Service Momentum",
   description:
-    "Get a free 15-minute Google check. We show you how your home-service business looks on Google Maps, in AI answers and in reviews.",
+    "Book a free 15-minute consultation. We show you how your home-service business looks on Google Maps, in AI answers and in reviews.",
   form: true,
   bodyClass: "page-contact",
   schema: () => [
     {
       "@type": "ContactPage",
-      name: "Get your free Google check",
+      name: "Book your free consultation",
       url: SITE.url + "/contact.html",
       about: { "@id": ORG_ID }
     }
@@ -830,18 +817,32 @@ const contact = {
   body: () => `
 <section class="page-head page-head-tight">
   <div class="wrap narrow">
-    <h1>Get your free Google check</h1>
-    <p class="lead">It&rsquo;s free and takes 15 minutes. Leave your name and number and we will call you to set a time.${PHONE ? ` Or call us now at <a href="tel:${PHONE.tel}">${PHONE.show}</a>.` : ""}</p>
+    <h1>Book your free consultation</h1>
+    <p class="lead">It&rsquo;s free and takes 15 minutes. Tell us a little about your business and the best time to reach you, and we will call to set it up.${PHONE ? ` Or call us now at <a href="tel:${PHONE.tel}">${PHONE.show}</a>.` : ""}</p>
   </div>
 </section>
 <section class="band band-form">
   <div class="wrap form-grid">
     <form id="lead-form" class="lead-form" novalidate>
       <noscript><p class="form-status err">This form needs JavaScript. Email <a href="mailto:${SITE.email}">${SITE.email}</a> and we will set up your call.</p></noscript>
-      <label class="field">Your name<input name="name" autocomplete="name" required maxlength="80" /></label>
-      <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" /></label>
-      <label class="field">Anything we should know? <span class="opt">(optional)</span><textarea name="note" rows="3" maxlength="500" placeholder="Your business name, your town, a good time to call"></textarea></label>
-      <input type="hidden" name="want" id="want-field" value="google-check" />
+      <div class="field-row">
+        <label class="field">Your name<input name="name" autocomplete="name" required maxlength="80" /></label>
+        <label class="field">Business name<input name="business_name" autocomplete="organization" required maxlength="120" /></label>
+      </div>
+      <div class="field-row">
+        <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" /></label>
+        <label class="field">Email<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" /></label>
+      </div>
+      <label class="field">Best time to contact you<select name="best_time" required>
+        <option value="">Choose a time</option>
+        <option>Morning</option>
+        <option>Midday</option>
+        <option>Afternoon</option>
+        <option>Evening</option>
+        <option>Any time</option>
+      </select></label>
+      <label class="field">Anything we should know? <span class="opt">(optional)</span><textarea name="note" rows="3" maxlength="500" placeholder="Your trade, the towns you serve, anything else"></textarea></label>
+      <input type="hidden" name="want" id="want-field" value="consultation" />
       <input type="hidden" name="plan" id="plan-field" value="" />
       <input type="hidden" name="source" id="referral-source" value="direct" />
       <div class="trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>

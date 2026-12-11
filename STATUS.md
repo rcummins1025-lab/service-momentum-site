@@ -5,37 +5,43 @@ Older detail: `docs/status-history.md`.
 
 ## Where things stand
 - PR #9 (the rebuild) is merged and live (Dec 10).
-- Sales pitch update (Dec 11, Ryan) is in a PR waiting for Service review. Not merged.
-- Merging `main` publishes the live site (GitHub Pages).
+- Sales pitch update (Dec 11, Ryan) is PR #18, waiting for Service review. Not merged. Merging publishes the live site.
 - Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex.
 
-## What the site sells (Dec 11, matches the sales deck)
-- Step 1: a custom website build, one-time price quoted on a free 15-minute call. No amount on the site.
-- Step 2: a monthly plan. Found $49 (hosting, upkeep, Google Business Profile set up right,
-  own review link; no lead email while emails are off). Growth $149 (everything in Found + a lead text to the owner).
-- Money List ($497) and the past-customers page are off the public site: nothing in it is built.
-- Prices match Stripe ($49 / $149). The deck calls the plans Basic / Instant Response; the site keeps Found / Growth.
+## What the site sells (Dec 11 update, Ryan)
+- No dollar amounts anywhere on the site. Plans say: an affordable one-time setup fee plus a simple
+  monthly fee for hosting and support, quoted on your call. Stripe prices are not touched.
+- Found: hosting, upkeep, small edits, Google Business Profile set up right, own review link
+  (no lead email while emails are off). Growth: everything in Found + a lead text to the owner.
+- Money List and past-customers are off the site. Deck says Basic / Instant Response; site keeps Found / Growth.
 
-## Home (Dec 11)
-- Headline: "You do great work, but your website doesn't show it."
-- First screen lists: custom website, Google Business Profile set up right, website leads sent to your phone.
-- Google's stat, word for word, with a link to Google's page (support.google.com/business/answer/10515606).
-- "Run by Ryan and AJ" section. The Gavin section and screenshots are gone (shown live on sales calls).
-- Order: hero, 3 steps, "Instead of 4 tools" table, plans, reviews, Ryan and AJ, FAQ, closing call to action.
+## Home (Dec 11 update)
+- White first screen, blue headline, centered "Book your free consultation" button. White header,
+  blue logo straight on white (no badge).
+- Headline: "You do great work, but your website doesn't show it." Lists custom website,
+  Google Business Profile set up right, website leads sent to your phone. Google's stat with its link.
+- "From first call to running" kept. "Instead of 4 tools" table replaced by
+  "A website that brings in real local jobs" (found, easy to call, reviews on the site,
+  leads to your phone on Growth) and "Built to pay for itself" (no numbers, walked through on the call).
+- Reviews: the 5-star review playbook, and real Google reviews placed on their website.
+  A labelled "Example layout" slot, no stars, no made-up reviews.
+- About: "Built by people who have run home-service businesses" (owned and run home-service
+  businesses and marketing agencies). No dollar figure. "Run by Ryan and AJ" and Gavin are gone.
 
 ## Buttons, header and form
-- Main button everywhere: "Get your free Google check" (header, menu, hero, plans, bottom bar, footer).
-- Contact page: 3 fields (name, phone, optional note). SMS opt-in box and its wording, Privacy and Terms links unchanged.
-- Tap-to-call: one setting, `SITE.salesPhone` in `src/pages.mjs`. Empty today, so no number shows anywhere.
-  Once set, every page gets a call link in the header and a Call button in the phone bottom bar.
-  Header stays on one line (Service review, Dec 11): full number at 560 to 759px and 1340px+, a short "Call" link elsewhere.
+- Main button everywhere: "Book your free consultation" (header, menu, hero, plans, bottom bar, footer).
+- Contact form: name, business name, phone, email, best time (required) and an optional note.
+  Email is the reply-to. SMS opt-in box and wording, Privacy and Terms links, Formspree endpoint unchanged.
+  No auto-texting: it stays off until Twilio A2P approval.
+- Tap-to-call: one setting, `SITE.salesPhone` in `src/pages.mjs`. Empty today, so no number shows.
+  Header stays on one line at 1180 and 1280px with a number set (checked with a test number, then cleared).
 - No Calendly yet. If Ryan sends a link, it can replace or sit beside the form.
 
-## Rules the checks enforce (`npm run validate`, 952 checks)
-- No "(at launch)", no em or en dashes, no Gavin, Money List, past customers or $497 on public pages.
+## Rules the checks enforce (`npm run validate`, 966 checks)
+- No dollar amounts, no "(at launch)", no em or en dashes, no Gavin, Money List or past customers, no $60,000.
 - Google stat only in its exact wording and only with Google's link. Other % claims stay blocked.
-- Contact form is exactly name, phone, note; A2P SMS wording word for word; SMS box optional and unticked.
-- No T&R Growth on marketing pages (only the A2P SMS wording and legal pages). No fake reviews or client numbers.
+- Contact form is exactly the 6 fields above; A2P SMS wording word for word; SMS box optional and unticked.
+- No T&R Growth on marketing pages (only the A2P SMS wording and legal pages). No stars, fake reviews or client numbers.
 
 ## What's left
 - Ryan: the sales phone number (one setting), and a Calendly link if he wants one.
@@ -47,6 +53,7 @@ Older detail: `docs/status-history.md`.
 - Found no longer promises a lead email (Dec 11): lead emails (Resend) are off until Ryan says "emails on".
   Add it back to Found when they are on. Our own contact form still emails hello@ through Formspree.
 - Growth lead texts need each client's own carrier approval (about a week or two). The site says so.
-- Legal pages still describe the old "demo request form" (business name, email, trade, phone optional)
-  and use hello@tnrgrowthagency.com. Not changed here because the A2P registration points to them.
+- Legal pages still describe a "demo request form" (trade, phone optional) and use hello@tnrgrowthagency.com.
+  The new form asks for phone (required) and best time. Not changed here because the A2P registration points to them.
+- "Reviews go right on your website": check every build really includes a reviews block before selling it.
 - The deck promises an auto text back to the customer on Instant Response. The site does not (it is off).

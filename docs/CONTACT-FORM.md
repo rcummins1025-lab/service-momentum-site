@@ -1,13 +1,15 @@
 # The contact form
 
-- Page: `contact.html` ("Get your free Google check"). Every "Get your free
-  Google check" button opens it with `?want=google-check`, which goes into the
+- Page: `contact.html` ("Book your free consultation"). Every "Book your free
+  consultation" button opens it with `?want=consultation`, which goes into the
   hidden `want` field. `?plan=` records which plan card was tapped.
 - Code: `js/lead-form.js`. Settings: `js/config.js` (`SM_CONFIG`).
 - Sends to Formspree (`formEndpointMode: "formspree"`). Success shows only after
   a real 2xx answer. Errors and time-outs say so and give the email address.
 - Spam trap: hidden `_gotcha` field. A filled trap sends nothing.
-- Fields people fill in: name, phone, and an optional note. Hidden: want,
+- Fields people fill in (Ryan, Dec 11 update): name, business name, phone, email,
+  best time to contact (all required) and an optional note. The email is set as
+  Formspree's reply-to. Hidden: want,
   plan, source. Consents: the optional SMS box (A2P wording, word
   for word, also quoted on `sms-consent.html`) and the required contact box.
   An unticked SMS box is sent as `sms_consent: no`.

@@ -22,8 +22,8 @@ truck count. **Never call them "small"** (the validator checks).
 
 Service Momentum sells **custom websites built for home-service shops**, the
 **Google Business Profile set up right**, and **website leads sent straight to the
-owner's phone** (Ryan, Dec 11 2026). The website build is quoted on the call, with
-no amount on the public site; then a monthly plan: Found $49 / Growth $149. It is
+owner's phone** (Ryan, Dec 11 2026). No dollar amounts on the public site: an
+affordable one-time setup fee plus a simple monthly fee (Found or Growth), quoted on the call. It is
 **not** a CRM and **not** self-serve software. The
 product is text-first: texts to the owner's phone, no dashboard or login.
 
