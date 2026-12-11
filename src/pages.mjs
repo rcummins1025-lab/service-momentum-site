@@ -636,7 +636,7 @@ const SPEED_FAQ = [
   },
   {
     q: "Does the lead get a text from you?",
-    a: "No. We do not text the lead. You call or text them yourself, from your own phone, so they hear from you."
+    a: "Yes, on Growth. Each new website lead gets a short automatic text reply, so they know you got their message. Then you call or text them back yourself, from your own phone. Texts are turned on as soon as your business texting registration is approved."
   },
   {
     q: "Do I have to log in to anything?",
@@ -651,13 +651,13 @@ const speed = {
   title: "Speed to Lead: Hear About Every Lead Fast | Service Momentum",
   ogTitle: "Hear about every lead fast",
   description:
-    "On Growth, know the moment a new website lead comes in: a text to your phone with their name, number and the job. Call back first.",
+    "On Growth, know the moment a new website lead comes in, with their name, number and the job, while the lead gets a fast text reply. Call back first.",
   faq: SPEED_FAQ,
   schema: () => [
     serviceSchema(
       "New-lead alerts to the owner",
       "speed-to-lead/",
-      "On the Growth plan, a text to the owner's phone for every new website lead, with the name, number and job.",
+      "On the Growth plan, a text to the owner's phone for every new website lead, with the name, number and job, plus a short automatic text reply to the lead.",
       "Lead response"
     )
   ],
@@ -665,21 +665,22 @@ const speed = {
 ${pageHead("Hear about every lead fast", "Be the first business that answers", "You are on a roof or under a sink. The lead is on your website. Here is how you still hear about it fast.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("The first business to answer a new lead has the best shot at the job. On Growth, every new website lead is texted straight to your phone, with their name, number and the job. Then you call back from your own phone.")}
+    ${answer("The first business to answer a new lead has the best shot at the job. On Growth, every new website lead is texted straight to your phone, with their name, number and the job, and the lead gets a fast text reply so they know you got their message. Then you call back from your own phone.")}
     <h2>How it works</h2>
     <ol class="numbered big-steps">
       <li><strong>A lead fills in your website form.</strong> Name, phone, the job and a good time.</li>
       <li><strong>You get a text right away.</strong> Who it is, what they need and how to reach them.</li>
-      <li><strong>You call or text back from your own phone.</strong> The lead hears from you, not from a robot. No app, dashboard or login.</li>
+      <li><strong>The lead gets a fast text reply.</strong> A short automatic message, so they know you got their request.</li>
+      <li><strong>You call or text back from your own phone.</strong> The real conversation is with you. No app, dashboard or login.</li>
     </ol>
     <div class="example-box">
       <p class="card-top">${EXAMPLE}</p>
       <p class="bubble bubble-in">New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</p>
-      <p class="fine">This is the kind of text that comes to your phone on Growth. We never text the lead.</p>
+      <p class="fine">This is the kind of text that comes to your phone on Growth. The lead also gets a short automatic reply.</p>
     </div>
     <h2>Why a text, not an app</h2>
-    <p>You are busy and on the job. A text is the one thing you already read. There is nothing to install and nothing to remember. The phone carriers must approve your texting number before texts start, which usually takes a week or two, so we start that early.</p>
-    <p class="included">Lead texts to your phone are in <a href="${rel}pricing/">Growth</a>.</p>
+    <p>You are busy and on the job. A text is the one thing you already read. There is nothing to install and nothing to remember. Texts, including the automatic reply to each lead, are turned on as soon as your business texting registration is approved. That usually takes a week or two, so we start it early.</p>
+    <p class="included">Lead texts to your phone and the automatic reply to each lead are in <a href="${rel}pricing/">Growth</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
