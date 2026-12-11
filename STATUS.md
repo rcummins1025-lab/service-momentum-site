@@ -2,12 +2,12 @@
 
 Read first: github.com/rcummins1025-lab/sm-brain. Start at AGENTS.md. Business rules, brand, roles and approvals live there. For company facts, read knowledge/. If something here disagrees with sm-brain, sm-brain wins. Update facts there by PR.
 
-Updated Dec 11, 2026 (PR #18 merged and live). Current state only. Older detail: `docs/status-history.md`.
+Updated Dec 11, 2026 (PR #20 merged and live). Current state only. Older detail: `docs/status-history.md`.
 
 ## Where things stand
 - PR #9 (rebuild) merged Dec 10 (bb616ad). Notes PRs #15, #17 and #19 merged Dec 11.
-- Home text update (Dec 11, Ryan): names the 3 plans (Found, Growth, Service Momentum full system) and adds a line on what
-  happens on the free call. In a PR waiting for Service review. Not merged. Text only; form and header untouched.
+- PR #20 (home text) merged Dec 11 21:35 UTC after "Service approved" (d4b3aa1). Live home names the 3 plans (Found, Growth,
+  Service Momentum full system) and says what happens on the free call. Pricing page still says "one simple monthly plan".
 - PR #18 (sales pitch update) merged Dec 11 21:22 UTC after "Service approved" and Ryan's go-ahead (d1b7112). Pages deploy
   succeeded; live home shows the white first screen and "Book your free consultation"; live contact form has the 6 fields.
 - Squarespace DNS to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex.
