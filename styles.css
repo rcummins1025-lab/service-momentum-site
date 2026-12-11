@@ -98,14 +98,21 @@ p { margin: 0 0 1em; }
 .brand:hover { color: var(--sm-white); }
 .main-nav { display: none; }
 .main-nav ul, .menu ul { list-style: none; margin: 0; padding: 0; }
-.main-nav ul { display: flex; gap: 4px; }
-.main-nav a { color: #C9D4EC; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 8px 10px; border-radius: 8px; }
+.main-nav ul { display: flex; gap: 0; }
+.main-nav a { color: #C9D4EC; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 8px 7px; border-radius: 8px; white-space: nowrap; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--sm-white); background: var(--sm-navy-lift); }
 .head-cta { display: none; }
-.head-call { color: var(--sm-white); font-weight: 700; text-decoration: none; white-space: nowrap; padding: 8px 6px; font-variant-numeric: tabular-nums; }
+.head-call { color: var(--sm-white); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; padding: 8px 4px; font-variant-numeric: tabular-nums; }
 .head-call:hover { color: var(--sm-white); text-decoration: underline; }
+/* The header stays on one line (Service, Dec 11): the full number shows only where it fits,
+   and the short "Call" label (same tap-to-call link) shows everywhere else. */
+.site-head .wrap { max-width: 1320px; }
+.head-row { gap: 12px; }
+.brand, .head-cta, .head-call, .menu { white-space: nowrap; flex-shrink: 0; }
+.head-cta.btn-small { padding: 8px 12px; font-size: 0.9rem; }
 .head-call-num { display: none; }
-@media (min-width: 480px) { .head-call-num { display: inline; } .head-call-short { display: none; } }
+@media (max-width: 399px) { .head-row { gap: 8px; } .brand { font-size: 0.95rem; gap: 8px; } .head-call { padding: 8px 2px; } }
+@media (min-width: 560px) and (max-width: 759px), (min-width: 1340px) { .head-call-num { display: inline; } .head-call-short { display: none; } }
 .menu { position: relative; }
 .menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-content: center; gap: 5px; border-radius: 10px; border: 1px solid var(--sm-line-dark); }
 .menu summary::-webkit-details-marker { display: none; }

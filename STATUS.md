@@ -28,6 +28,7 @@ Older detail: `docs/status-history.md`.
 - Contact page: 3 fields (name, phone, optional note). SMS opt-in box and its wording, Privacy and Terms links unchanged.
 - Tap-to-call: one setting, `SITE.salesPhone` in `src/pages.mjs`. Empty today, so no number shows anywhere.
   Once set, every page gets a call link in the header and a Call button in the phone bottom bar.
+  Header stays on one line (Service review, Dec 11): full number at 560 to 759px and 1340px+, a short "Call" link elsewhere.
 - No Calendly yet. If Ryan sends a link, it can replace or sit beside the form.
 
 ## Rules the checks enforce (`npm run validate`, 952 checks)
