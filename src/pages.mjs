@@ -96,11 +96,10 @@ var TIERS = [
     id: "tier1",
     name: "Found",
     price: 49,
-    blurb: "Your website hosted and kept running, your Google Business Profile set up right, and an email to you with each new lead's details.",
+    blurb: "Your website hosted and kept running, and your Google Business Profile set up right.",
     items: [
       "Hosting, upkeep and small edits for your website",
       "Your Google Business Profile set up right",
-      "An email to you with each new lead's details",
       "Your own review link, plus a ready-to-send review request"
     ]
   },
@@ -143,7 +142,7 @@ function tierCards(rel, headingLevel = "h3") {
 </article>`
   ).join("")}</div>
 <p class="tier-note"><strong>Your website build is quoted on your call.</strong> It depends on what we build for you.</p>
-<p class="tier-note">There is no app, dashboard or login. New leads come to you by email on Found and by text on Growth. Lead texts start once the phone carriers approve your texting number, which usually takes a week or two.</p>
+<p class="tier-note">There is no app, dashboard or login. On Growth, each new website lead is texted to your phone. Lead texts start once the phone carriers approve your texting number, which usually takes a week or two.</p>
 <p class="tier-note">Want help bringing back past customers? Ask us on your call.</p>`;
 }
 
@@ -222,7 +221,7 @@ const HOME_FAQ = [
   },
   {
     q: "How much does it cost?",
-    a: "Your website build is a one-time price, quoted on a free 15-minute call. After that, Found is $49 a month (hosting, upkeep, your Google profile set up right and an email for each new lead) and Growth is $149 a month (everything in Found, plus a text to your phone for each new website lead). See the <a href=\"pricing/\">pricing page</a>."
+    a: "Your website build is a one-time price, quoted on a free 15-minute call. After that, Found is $49 a month (hosting, upkeep and your Google profile set up right) and Growth is $149 a month (everything in Found, plus a text to your phone for each new website lead). See the <a href=\"pricing/\">pricing page</a>."
   },
   {
     q: "Do you guarantee rankings, leads or reviews?",
@@ -332,7 +331,7 @@ const home = {
         <tbody>
           <tr><th scope="row">A web designer</th><td>A custom, phone-first website, with hosting and small edits included.</td></tr>
           <tr><th scope="row">A listings service</th><td>Your Google Business Profile set up right, and your website set up so AI answers can read it.</td></tr>
-          <tr><th scope="row">Missed website leads</th><td>Every new website lead sent to you: by email on Found, by text to your phone on Growth.</td></tr>
+          <tr><th scope="row">Missed website leads</th><td>On Growth, every new website lead texted straight to your phone.</td></tr>
           <tr><th scope="row">A review app</th><td>Your own review link and a ready-to-send review request.</td></tr>
         </tbody>
         <tfoot><tr><td colspan="2">One website build, then one monthly bill.</td></tr></tfoot>
@@ -633,7 +632,7 @@ const SPEED_FAQ = [
   },
   {
     q: "How do I hear about a new lead?",
-    a: "On Found, by email with the lead's details. On Growth, also by a text to your phone with the name, number and job. Before texts start, the phone carriers have to approve your texting number, which usually takes a week or two."
+    a: "On Growth, by a text to your phone with the name, number and job. Before texts start, the phone carriers have to approve your texting number, which usually takes a week or two."
   },
   {
     q: "Does the lead get a text from you?",
@@ -652,13 +651,13 @@ const speed = {
   title: "Speed to Lead: Hear About Every Lead Fast | Service Momentum",
   ogTitle: "Hear about every lead fast",
   description:
-    "Know the moment a new website lead comes in, with their name, number and the job: by email on Found, by text to your phone on Growth. Call back first.",
+    "On Growth, know the moment a new website lead comes in: a text to your phone with their name, number and the job. Call back first.",
   faq: SPEED_FAQ,
   schema: () => [
     serviceSchema(
       "New-lead alerts to the owner",
       "speed-to-lead/",
-      "An alert to the owner for every new website lead, with the name, number and job: an email on Found, plus a text to the owner's phone on Growth.",
+      "On the Growth plan, a text to the owner's phone for every new website lead, with the name, number and job.",
       "Lead response"
     )
   ],
@@ -666,11 +665,11 @@ const speed = {
 ${pageHead("Hear about every lead fast", "Be the first business that answers", "You are on a roof or under a sink. The lead is on your website. Here is how you still hear about it fast.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("The first business to answer a new lead has the best shot at the job. Every new website lead is sent straight to you, with their name, number and the job: by email on Found, and also by text to your phone on Growth. Then you call back from your own phone.")}
+    ${answer("The first business to answer a new lead has the best shot at the job. On Growth, every new website lead is texted straight to your phone, with their name, number and the job. Then you call back from your own phone.")}
     <h2>How it works</h2>
     <ol class="numbered big-steps">
       <li><strong>A lead fills in your website form.</strong> Name, phone, the job and a good time.</li>
-      <li><strong>You hear about it right away.</strong> An email on Found, plus a text to your phone on Growth. Who it is, what they need and how to reach them.</li>
+      <li><strong>You get a text right away.</strong> Who it is, what they need and how to reach them.</li>
       <li><strong>You call or text back from your own phone.</strong> The lead hears from you, not from a robot. No app, dashboard or login.</li>
     </ol>
     <div class="example-box">
@@ -680,7 +679,7 @@ ${pageHead("Hear about every lead fast", "Be the first business that answers", "
     </div>
     <h2>Why a text, not an app</h2>
     <p>You are busy and on the job. A text is the one thing you already read. There is nothing to install and nothing to remember. The phone carriers must approve your texting number before texts start, which usually takes a week or two, so we start that early.</p>
-    <p class="included">Lead emails are in <a href="${rel}pricing/">every plan</a>. Lead texts to your phone are in Growth.</p>
+    <p class="included">Lead texts to your phone are in <a href="${rel}pricing/">Growth</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -709,7 +708,7 @@ const WEB_FAQ = [
   },
   {
     q: "How much is a website?",
-    a: "Your website build is a one-time price, quoted on a free 15-minute call. After that, Found is $49 a month with hosting and small edits included, plus an email for every new lead. Growth is $149 a month and adds a text to your phone for every new lead."
+    a: "Your website build is a one-time price, quoted on a free 15-minute call. After that, Found is $49 a month with hosting and small edits included. Growth is $149 a month and adds a text to your phone for every new lead."
   }
 ];
 
@@ -738,7 +737,7 @@ ${pageHead("Websites", "A custom website built to get calls", "You do great work
     <h2>What every site gets</h2>
     <ul class="checks">
       <li><strong>Phone-first design</strong> with call and quote buttons always in reach.</li>
-      <li><strong>A short quote form</strong> that sends you every request: by email on Found, by text to your phone on Growth.</li>
+      <li><strong>A short quote form</strong> for new requests. On Growth, each one is texted straight to your phone.</li>
       <li><strong>A page for each main service</strong> and the towns you serve.</li>
       <li><strong>Built for search and AI.</strong> Titles, structured data, an FAQ, a sitemap and an llms.txt file.</li>
       <li><strong>Fast.</strong> No heavy themes or page builders.</li>
@@ -774,7 +773,7 @@ const PRICE_FAQ = [
   },
   {
     q: "Do I log in to anything?",
-    a: "No. There is no app, dashboard or login. New leads come to you by email on Found and by text on Growth."
+    a: "No. There is no app, dashboard or login. On Growth, new leads are texted to your phone."
   }
 ];
 

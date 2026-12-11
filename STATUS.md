@@ -12,7 +12,7 @@ Older detail: `docs/status-history.md`.
 ## What the site sells (Dec 11, matches the sales deck)
 - Step 1: a custom website build, one-time price quoted on a free 15-minute call. No amount on the site.
 - Step 2: a monthly plan. Found $49 (hosting, upkeep, Google Business Profile set up right,
-  lead email, own review link). Growth $149 (everything in Found + a text to the owner with each new lead).
+  own review link; no lead email while emails are off). Growth $149 (everything in Found + a lead text to the owner).
 - Money List ($497) and the past-customers page are off the public site: nothing in it is built.
 - Prices match Stripe ($49 / $149). The deck calls the plans Basic / Instant Response; the site keeps Found / Growth.
 
@@ -43,8 +43,8 @@ Older detail: `docs/status-history.md`.
 - Search Console (sitemap, Change of Address) and Service Momentum's own Google Business Profile.
 
 ## Risks
-- Found promises a lead email, but lead emails (Resend) are off until Ryan says "emails on".
-  Today the form still emails hello@ through Formspree.
+- Found no longer promises a lead email (Dec 11): lead emails (Resend) are off until Ryan says "emails on".
+  Add it back to Found when they are on. Our own contact form still emails hello@ through Formspree.
 - Growth lead texts need each client's own carrier approval (about a week or two). The site says so.
 - Legal pages still describe the old "demo request form" (business name, email, trade, phone optional)
   and use hello@tnrgrowthagency.com. Not changed here because the A2P registration points to them.
