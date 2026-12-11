@@ -1,22 +1,38 @@
 /**
  * Every word on the marketing pages lives here. scripts/build.mjs turns it
- * into HTML. Rules (from docs/OPERATOR.md and Ryan, Dec 7 2026):
- * - Claim only what is live today. Anything not live yet is tagged with
- *   LAUNCH, plain text "(at launch)", no pill.
- * - No fake stats, no fake reviews, no "AI does it all". Made-up data is
- *   always labelled "Example".
- * - Never show a client's customer data.
- * - Prices: $49 / $149 / $497 a month. Setup has no number: "One-time setup, quoted on your free call."
+ * into HTML. Rules (Ryan, Dec 11 2026, matches the sales pitch):
+ * - Promise only what works today. No "(at launch)" items anywhere.
+ * - Website build upfront (custom quote on the call), monthly plan after.
+ * - One main button everywhere: "Get your free Google check".
+ * - No fake stats, no fake reviews, no client numbers, no "AI does it all".
+ *   Made-up data is always labelled "Example". The one stat is Google's own,
+ *   word for word from GOOGLE_STAT_SOURCE.
+ * - No client names or client sites on public pages (Gavin is shown live on calls).
+ * - Prices: $49 / $149 a month. The website build has no number on the site.
  */
 
 export const SITE = {
   url: "https://servicemomentumsystems.com",
   email: "hello@servicemomentumsystems.com",
-  proofUrl: "https://www.gavinsminisplitcleaning.com"
+  // PUT SALES PHONE NUMBER HERE: 10 digits, like "2075550100".
+  // While this is empty the site shows no phone number anywhere, so nothing half-done goes live.
+  // Once it is set, every page gets a tap-to-call number in the header and the phone button bar.
+  salesPhone: ""
 };
 
-const LAUNCH = `<span class="at-launch">(at launch)</span>`;
+const PHONE_DIGITS = String(SITE.salesPhone || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+export const PHONE =
+  PHONE_DIGITS.length === 10
+    ? { tel: "+1" + PHONE_DIGITS, show: `(${PHONE_DIGITS.slice(0, 3)}) ${PHONE_DIGITS.slice(3, 6)}-${PHONE_DIGITS.slice(6)}` }
+    : null;
+
+// Google's own numbers, from its "Complete your Business Profile" help page.
+export const GOOGLE_STAT_SOURCE = "https://support.google.com/business/answer/10515606";
+export const GOOGLE_STAT =
+  "Google says customers are 2.7 times more likely to consider a business reputable when they find a complete Business Profile on Google Search and Maps, and 70% more likely to visit.";
+
 const EXAMPLE = `<span class="tag tag-example">Example</span>`;
+const CHECK = "Get your free Google check";
 
 const ORG_ID = SITE.url + "/#org";
 
@@ -30,11 +46,11 @@ const orgSchema = () => ({
   image: SITE.url + "/assets/og-image.png",
   email: SITE.email,
   description:
-    "A done-for-you growth system for home-service businesses running 1 to 5 trucks: get found on Google Maps and in AI answers, get more 5-star Google reviews, and reply to every new lead fast.",
-  slogan: "Get found. Get reviewed. Get back to every lead first.",
+    "Custom websites for home-service businesses running 1 to 5 trucks, with the Google Business Profile set up right and every new website lead sent straight to the owner's phone.",
+  slogan: "You do great work. Your website should show it.",
   address: { "@type": "PostalAddress", addressLocality: "Kittery", addressRegion: "ME", addressCountry: "US" },
   areaServed: { "@type": "Country", name: "United States" },
-  priceRange: "$49 to $497 per month",
+  priceRange: "$49 to $149 per month",
   knowsAbout: [
     "Google Business Profile management",
     "Local SEO for home-service businesses",
@@ -74,98 +90,86 @@ const serviceSchema = (name, path, description, serviceType) => ({
   audience: { "@type": "BusinessAudience", name: "Home-service businesses with 1 to 5 trucks" }
 });
 
-/* ---------- Tiers (one source for cards and schema) ---------- */
+/* ---------- Plans (one source for cards and schema) ---------- */
 var TIERS = [
   {
     id: "tier1",
     name: "Found",
-    short: "Found",
     price: 49,
-    blurb: "Your website, your Google profile set up right, an email the moment a new lead comes in (at launch), and your own review link. No texts on Found.",
+    blurb: "Your website hosted and kept running, your Google Business Profile set up right, and an email to you with each new lead's details.",
     items: [
-      "A fast, phone-first website, with hosting and small edits included",
+      "Hosting, upkeep and small edits for your website",
       "Your Google Business Profile set up right",
-      `An email the moment a new lead comes in ${LAUNCH}`,
+      "An email to you with each new lead's details",
       "Your own review link, plus a ready-to-send review request"
-    ],
-    cta: "start"
+    ]
   },
   {
     id: "tier2",
     name: "Growth",
-    short: "Growth",
     price: 149,
     pick: true,
-    blurb: "Everything in Found, plus a text to your phone the moment a new lead comes in, and we ask every customer for a review after the job (both at launch).",
+    blurb: "Everything in Found, plus a text to your phone with each new website lead's name, number and job.",
     items: [
       "Everything in Found",
-      `A text to your phone the moment a new lead comes in ${LAUNCH}`,
-      `We ask every customer for a review after the job ${LAUNCH}`
-    ],
-    cta: "call"
-  },
-  {
-    id: "tier3",
-    name: "Money List",
-    short: "Money List",
-    price: 497,
-    blurb: "Everything in Growth, plus we organize your customer book and text you, the owner, each week who is due for service again, with their name, number and last job (both at launch).",
-    items: [
-      "Everything in Growth",
-      `We organize your customer book: notebook, spreadsheet, phone or old invoices ${LAUNCH}`,
-      `A text to you each week with who is due again: name, number and last job ${LAUNCH}`
-    ],
-    cta: "call"
+      "A text to your phone with each new website lead: name, number and the job"
+    ]
   }
 ];
 
+function buildBox() {
+  return `<div class="build-box">
+  <div>
+    <h3>Step 1: your website build</h3>
+    <p>A custom website built for your trade and your towns. It is a one-time price, quoted on a free 15-minute call, because every business needs something a little different.</p>
+  </div>
+  <div>
+    <h3>Step 2: a monthly plan</h3>
+    <p>Once your site is live, a monthly plan keeps it running and sends your new leads to you.</p>
+  </div>
+</div>`;
+}
+
 function tierCards(rel, headingLevel = "h3") {
-  return `<div class="tiers">${TIERS.map(
+  return `${buildBox()}
+<div class="tiers tiers-2">${TIERS.map(
     (t) => `<article class="tier${t.pick ? " tier-pick" : ""}" id="${t.id}">
-  ${t.pick ? '<p class="tier-flag">Best place to start</p>' : ""}
+  ${t.pick ? '<p class="tier-flag">Our pick</p>' : ""}
   <${headingLevel} class="tier-name">${t.name}</${headingLevel}>
   <p class="tier-price"><span class="num">$${t.price}</span><span>/month</span></p>
   <p class="tier-blurb">${t.blurb}</p>
   <ul class="checks">${t.items.map((i) => `<li>${i}</li>`).join("")}</ul>
-  ${
-    t.cta === "start"
-      ? `<a class="btn btn-block" data-checkout="tier1" href="${rel}contact.html?want=tier1">Start now</a>`
-      : `<a class="btn btn-block btn-ghost" href="${rel}contact.html?want=call&amp;plan=${t.id}">Book a free call</a>`
-  }
+  <a class="btn btn-block${t.pick ? "" : " btn-ghost"}" href="${rel}contact.html?want=google-check&amp;plan=${t.id}">${CHECK}</a>
 </article>`
   ).join("")}</div>
-<p class="tier-note"><strong>Setup is quoted on your call.</strong> It depends on what we build for you.</p>
-<p class="tier-note">There is no app, dashboard or login. Everything happens by text with you, the owner. On Found, new leads come by email.</p>
-<p class="tier-note">Anything marked (at launch) is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once the phone carriers approve our texting number. On the call we tell you exactly what is on today.</p>`;
+<p class="tier-note"><strong>Your website build is quoted on your call.</strong> It depends on what we build for you.</p>
+<p class="tier-note">There is no app, dashboard or login. New leads come to you by email on Found and by text on Growth. Lead texts start once the phone carriers approve your texting number, which usually takes a week or two.</p>
+<p class="tier-note">Want help bringing back past customers? Ask us on your call.</p>`;
 }
 
-function ctaBand(rel, title = "See how you look on Google today", text = "On a free 15-minute call we pull up your business on Google Maps, in AI answers and in reviews, next to the shops near you. You leave with a short list of fixes, whether you work with us or not.") {
+function callButton(cls = "btn btn-big btn-ghost-light") {
+  return PHONE ? `<a class="${cls}" href="tel:${PHONE.tel}">Call ${PHONE.show}</a>` : "";
+}
+
+function ctaBand(rel, title = "See how you look on Google today", text = "On a free 15-minute call we pull up your business on Google Maps, in AI answers and in reviews, next to the businesses near you. You leave with a short list of fixes, whether you work with us or not.") {
   return `<section class="band cta-band">
   <div class="wrap narrow center">
     <h2>${title}</h2>
     <p>${text}</p>
     <div class="btn-row center">
-      <a class="btn btn-big" href="${rel}contact.html?want=google-check">Get your free Google check</a>
-      <a class="btn btn-big btn-ghost-light" href="${rel}contact.html?want=call">Book a free call</a>
+      <a class="btn btn-big" href="${rel}contact.html?want=google-check">${CHECK}</a>
+      ${callButton()}
     </div>
   </div>
 </section>`;
 }
 
-function proofBlock(rel) {
-  return `<section class="band proof band-ink" id="proof">
-  <div class="wrap proof-grid">
-    <div class="proof-copy">
-      <h2>See it running for a real shop</h2>
-      <p>Gavin&rsquo;s Mini Split Cleaning in Maine runs on a website and system we built and run. It is the same setup we build for you.</p>
-      <p><a class="link-arrow light" href="${SITE.proofUrl}" rel="noopener" target="_blank">Visit the live site</a></p>
-    </div>
-    <div class="proof-shots">
-      <a href="${SITE.proofUrl}" rel="noopener" target="_blank" class="shot shot-desk" aria-label="A live client website, opens in a new tab">
-        <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>gavinsminisplitcleaning.com</span></span>
-        <img src="${rel}assets/proof/gavin-desktop.webp" srcset="${rel}assets/proof/gavin-desktop-632.webp 632w, ${rel}assets/proof/gavin-desktop.webp 1200w" sizes="(max-width: 760px) 92vw, 560px" width="1200" height="760" fetchpriority="low" decoding="async" alt="Screenshot of a live client website on a computer: the headline reads Professional mini-split cleaning in York County, Maine and the NH Seacoast, with prices, a Request a Cleaning button and a photo of a unit being cleaned." />
-      </a>
-    </div>
+function peopleBlock() {
+  return `<section class="band band-ink people" id="who">
+  <div class="wrap narrow">
+    <h2>Run by Ryan and AJ</h2>
+    <p>Service Momentum is two people, not a call center. Ryan builds your website and sets up your Google profile. AJ is who you talk to on your free call.</p>
+    <p>You deal with real people who answer, the same two the whole way.</p>
   </div>
 </section>`;
 }
@@ -176,8 +180,8 @@ function pageHead(kicker, h1, lead, rel, extra = "") {
     <h1>${h1}</h1>
     <p class="lead">${lead}</p>
     <div class="btn-row">
-      <a class="btn btn-big" href="${rel}contact.html?want=google-check">Get your free Google check</a>
-      <a class="btn btn-big btn-ghost-light" href="${rel}contact.html?want=call">Book a free call</a>
+      <a class="btn btn-big" href="${rel}contact.html?want=google-check">${CHECK}</a>
+      ${callButton()}
     </div>
     ${extra}
   </div>
@@ -190,16 +194,15 @@ function answer(text) {
 
 function related(rel, skip) {
   const all = [
-    ["google-maps/", "Get found on Google Maps", "Get your Google Business Profile set up right."],
+    ["websites/", "A website built to get calls", "Custom built, fast on phones, hosted for you."],
+    ["google-maps/", "Get found on Google Maps", "Your Google Business Profile set up right."],
     ["ai-search/", "Show up in AI answers", "Make your business easy for ChatGPT and Google AI to find and trust."],
-    ["google-reviews/", "Get more 5-star reviews", "Ask every happy customer, the honest way."],
-    ["speed-to-lead/", "Reply to every lead fast", "Know the moment a new lead comes in."],
-    ["websites/", "A website built to get calls", "Fast on phones, easy to read, yours to keep."],
-    ["past-customers/", "Bring back past customers", "A weekly text of who is due for service again. Money List."]
+    ["google-reviews/", "Get more 5-star reviews", "Your review link and the honest way to ask."],
+    ["speed-to-lead/", "Hear about every lead fast", "New website leads sent straight to you."]
   ].filter(([p]) => p !== skip);
   return `<section class="band">
   <div class="wrap">
-    <h2 class="h-small">The rest of the system</h2>
+    <h2 class="h-small">What else we do</h2>
     <ul class="mini-cards">${all
       .map(([p, t, d]) => `<li><a href="${rel}${p}"><strong>${t}</strong><span>${d}</span></a></li>`)
       .join("")}</ul>
@@ -211,7 +214,7 @@ function related(rel, skip) {
 const HOME_FAQ = [
   {
     q: "What is Service Momentum?",
-    a: "Service Momentum is a done-for-you growth system for home-service businesses running 1 to 5 trucks. We help you get found on Google Maps and in AI answers like ChatGPT and Google AI, get more 5-star Google reviews, and reply to every new lead fast. We set it up and run it for you."
+    a: "We build custom websites for home-service businesses running 1 to 5 trucks, set up your Google Business Profile, and send every new website lead straight to you. You pay once for the website build, then a monthly plan keeps it running."
   },
   {
     q: "Who is it for?",
@@ -219,15 +222,15 @@ const HOME_FAQ = [
   },
   {
     q: "How much does it cost?",
-    a: "Plans are $49, $149 or $497 a month. Found ($49) is your website, your Google profile set up right, an email the moment a new lead comes in (at launch), and your own review link with a ready-to-send review request. Growth ($149) adds a text to your phone for every new lead, and we ask every customer for a review after the job (both at launch). Money List ($497) adds your customer book organized and a weekly text of who is due for service again (both at launch). Setup is quoted on your call. See the <a href=\"pricing/\">pricing page</a>."
+    a: "Your website build is a one-time price, quoted on a free 15-minute call. After that, Found is $49 a month (hosting, upkeep, your Google profile set up right and an email for each new lead) and Growth is $149 a month (everything in Found, plus a text to your phone for each new website lead). See the <a href=\"pricing/\">pricing page</a>."
   },
   {
     q: "Do you guarantee rankings, leads or reviews?",
-    a: "No. Nobody can honestly promise a spot on Google Maps or in an AI answer, and we never will. What we do is fix and keep up the things Google and AI tools look at, and make it easy for happy customers to leave a review."
+    a: "No. Nobody can honestly promise a spot on Google Maps or in an AI answer, and we never will. What we do is build a site that is easy to call from, set up the things Google looks at, and make it easy for happy customers to leave a review."
   },
   {
     q: "Do you contact my customers?",
-    a: "Only to ask for a review. On Growth and Money List, we ask every customer for a review after the job (at launch). Everything else comes to you, the owner, and you reach out to your customers yourself."
+    a: "No. New leads come to you, the owner, and you call them back yourself. You also get your own review link and a ready-to-send review request to share with your customers."
   },
   {
     q: "Do I own my website and domain?",
@@ -235,11 +238,11 @@ const HOME_FAQ = [
   },
   {
     q: "Do I have to switch from Jobber, Housecall Pro or QuickBooks?",
-    a: "No. We are not a CRM and we do not replace your job software or your books. You keep what you use today. On Money List, we organize your customer book from whatever you have today: a notebook, a spreadsheet, your phone or old invoices."
+    a: "No. We are not a CRM and we do not replace your job software or your books. You keep what you use today."
   },
   {
     q: "What happens on the free Google check?",
-    a: "It is a 15-minute call. We search for your service and town the way a customer would, then look at your Google Maps listing, your reviews and what AI tools say, next to the shops near you. You get a short list of fixes either way."
+    a: "It is a 15-minute call. We search for your service and town the way a customer would, then look at your website, your Google Maps listing, your reviews and what AI tools say, next to the businesses near you. You get a short list of fixes either way."
   },
   {
     q: "Where do you work?",
@@ -252,10 +255,10 @@ const home = {
   path: "",
   crumb: "Home",
   bodyClass: "page-home",
-  title: "Get Found on Google Maps and AI Answers | Service Momentum",
-  ogTitle: "Service Momentum: get found, get reviewed, reply first",
+  title: "Websites for Home-Service Businesses | Service Momentum",
+  ogTitle: "You do great work, but your website doesn't show it",
   description:
-    "Done-for-you growth for 1 to 5 truck home-service businesses: show up on Google Maps and AI answers, get more 5-star reviews, reply to every lead fast.",
+    "Custom websites for 1 to 5 truck home-service businesses, your Google Business Profile set up right, and website leads sent straight to you.",
   faq: HOME_FAQ,
   schema: () => [
     orgSchema(),
@@ -271,13 +274,19 @@ const home = {
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>Get found, get more calls, and know who&rsquo;s&nbsp;due.</h1>
-      <p class="lead">One done-for-you system for home-service shops running 1 to 5 trucks. We get you showing up on Google Maps and in AI answers, help you win more 5-star reviews, and tell you who to call next.</p>
+      <h1>You do great work, but your website doesn&rsquo;t show&nbsp;it.</h1>
+      <p class="lead">We fix that for home-service businesses running 1 to 5 trucks:</p>
+      <ul class="checks hero-list">
+        <li>A custom website built for your trade and your towns</li>
+        <li>Your Google Business Profile set up right</li>
+        <li>Website leads sent straight to your phone</li>
+      </ul>
       <div class="btn-row">
-        <a class="btn btn-big" href="contact.html?want=google-check">Get your free Google check</a>
-        <a class="btn btn-big btn-ghost-light" href="contact.html?want=call">Book a free call</a>
+        <a class="btn btn-big" href="contact.html?want=google-check">${CHECK}</a>
+        ${callButton()}
       </div>
-      <p class="hero-note">15 minutes. We show you how you look next to the shops near you. No pressure.</p>
+      <p class="hero-note">15 minutes, free. We show you how you look next to the businesses near you.</p>
+      <p class="hero-stat">${GOOGLE_STAT} <a href="${GOOGLE_STAT_SOURCE}" rel="noopener" target="_blank">Source: Google</a></p>
     </div>
     <div class="hero-art">
       <div class="phone" role="img" aria-label="Example with made-up info: an owner's phone showing one text message that just came in. It reads: New lead: Mike, mini-split cleaning, Portland. Call back: (207) 555-0142. Asked: can you come this week?">
@@ -293,7 +302,7 @@ const home = {
           <div class="msg-input"><span>Text Message</span></div>
         </div>
       </div>
-      <p class="art-caption">Example with made-up info: on Growth, the text you get when a new lead comes in ${LAUNCH}.</p>
+      <p class="art-caption">Example with made-up info: the text you get on Growth when a new website lead comes in.</p>
     </div>
   </div>
 </section>
@@ -304,9 +313,9 @@ const home = {
       <h2>From first call to running, in three steps</h2>
     </div>
     <ol class="steps steps-big">
-      <li><h3>Free Google check</h3><p>A 15-minute call. We show you how you look on Maps, in AI answers and in reviews, next to the shops near you.</p></li>
-      <li><h3>We build and set up</h3><p>Your website, Google Business Profile, review link and lead alerts. You fill in a short form and we do the rest.</p></li>
-      <li><h3>We run it every month</h3><p>We keep it all up to date and keep you posted by text or email. No app to learn, no login.</p></li>
+      <li><h3>Free Google check</h3><p>A 15-minute call. We show you how your website, Google profile and reviews look next to the businesses near you.</p></li>
+      <li><h3>We build your website</h3><p>A custom site for your trade and towns, plus your Google Business Profile set up right. You fill in a short form and we do the rest.</p></li>
+      <li><h3>We keep it running</h3><p>Your monthly plan covers hosting and small edits, and sends every new lead to you. No app to learn, no login.</p></li>
     </ol>
   </div>
 </section>
@@ -314,20 +323,19 @@ const home = {
 <section class="band" id="compare">
   <div class="wrap">
     <div class="section-head">
-      <h2>Instead of 5 tools, one system</h2>
+      <h2>Instead of 4 tools, one team</h2>
       <p>Here is what each tool turns into with Service Momentum.</p>
     </div>
     <div class="compare-wrap">
       <table class="compare">
         <thead><tr><th scope="col">Instead of</th><th scope="col">With Service Momentum</th></tr></thead>
         <tbody>
-          <tr><th scope="row">A web designer</th><td>Your fast, phone-first website, with hosting and small edits included.</td></tr>
-          <tr><th scope="row">A review app</th><td>Your own review link and a ready-to-send request. On Growth and Money List, we ask every customer for you ${LAUNCH}.</td></tr>
-          <tr><th scope="row">Missing website leads</th><td>Every new website lead sent to you, by email on Found or by text on Growth and Money List ${LAUNCH}. You call them back yourself.</td></tr>
-          <tr><th scope="row">A reminder or CRM app</th><td>On Money List, a text to you each week with who is due again: name, number and last job ${LAUNCH}.</td></tr>
+          <tr><th scope="row">A web designer</th><td>A custom, phone-first website, with hosting and small edits included.</td></tr>
           <tr><th scope="row">A listings service</th><td>Your Google Business Profile set up right, and your website set up so AI answers can read it.</td></tr>
+          <tr><th scope="row">Missed website leads</th><td>Every new website lead sent to you: by email on Found, by text to your phone on Growth.</td></tr>
+          <tr><th scope="row">A review app</th><td>Your own review link and a ready-to-send review request.</td></tr>
         </tbody>
-        <tfoot><tr><td colspan="2">One monthly bill for all of it.</td></tr></tfoot>
+        <tfoot><tr><td colspan="2">One website build, then one monthly bill.</td></tr></tfoot>
       </table>
     </div>
   </div>
@@ -336,8 +344,8 @@ const home = {
 <section class="band band-paper" id="pricing">
   <div class="wrap">
     <div class="section-head">
-      <h2>Three plans. Start small, add more later.</h2>
-      <p>Every plan includes your website and hosting. <a href="pricing/">Compare the plans in detail</a>.</p>
+      <h2>Your website first, then one simple monthly plan</h2>
+      <p><a href="pricing/">Compare the plans in detail</a>.</p>
     </div>
     ${tierCards(rel)}
   </div>
@@ -347,13 +355,13 @@ const home = {
   <div class="wrap review-grid">
     <div>
       <h2>How to get more 5-star reviews without breaking Google&rsquo;s rules</h2>
-      <p>Your review link and a ready-to-send request are set up the day your site goes live. On Growth and Money List, asking every customer for you starts at launch.</p>
-      <p>Most happy customers will leave a review if you ask at the right moment and make it one tap. Here is the playbook we set up for you.</p>
+      <p>Your review link and a ready-to-send request are set up the day your site goes live.</p>
+      <p>Most happy customers will leave a review if you ask at the right moment and make it one tap. Here is the playbook we give you.</p>
       <p><a class="link-arrow" href="google-reviews/">Read the full review playbook</a></p>
     </div>
     <ol class="playbook">
       <li><strong>Ask at the end of the job,</strong> when they can see the clean unit or the fixed leak.</li>
-      <li><strong>Send one tap to your review page</strong> the same day. On Growth and Money List we send the ask for you ${LAUNCH}.</li>
+      <li><strong>Send one tap to your review page</strong> the same day, with your ready-to-send request.</li>
       <li><strong>Ask every customer,</strong> not only the ones you think are happy. Google does not allow picking.</li>
       <li><strong>Never pay, discount or trade</strong> for a review. Ask for it on its own.</li>
       <li><strong>Reply to every review,</strong> good or bad, in a few days.</li>
@@ -361,7 +369,7 @@ const home = {
   </div>
 </section>
 
-${proofBlock(rel)}
+${peopleBlock()}
 
 <section class="band band-paper" id="faq">
   <div class="wrap narrow">
@@ -392,7 +400,7 @@ const MAPS_FAQ = [
   },
   {
     q: "Which plan includes my Google Business Profile?",
-    a: "Every plan. Found ($49 a month) includes your Google Business Profile set up right, and Growth and Money List include that too."
+    a: "Every plan. Your Google Business Profile is set up right as part of your website build, and both monthly plans keep it."
   }
 ];
 
@@ -432,7 +440,7 @@ ${pageHead("Get found on Google Maps", "Show up on Google Maps when people searc
     <p>Google checks your profile against your website. We build your site with a page for each main service and the towns you serve, with the same name, phone and hours as your profile. That match helps Google, and it helps <a href="${rel}ai-search/">AI tools</a> too.</p>
     <h2>What we will not do</h2>
     <p>No fake addresses, no keyword-stuffed business names and no bought reviews. Those can get a profile suspended. We keep you inside Google&rsquo;s rules.</p>
-    <p class="included">Included in <a href="${rel}pricing/">every plan</a>.</p>
+    <p class="included">Included with <a href="${rel}pricing/">every website we build</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -461,7 +469,7 @@ const AI_FAQ = [
   },
   {
     q: "Which plan helps with AI answers?",
-    a: "Every plan. Found builds your website so AI tools can read it and sets up your Google profile. Growth and Money List add a review ask to every customer after the job, which feeds the same signals."
+    a: "Every website we build. We build your site so AI tools can read it and set up your Google profile, and both monthly plans keep it running."
   }
 ];
 
@@ -506,7 +514,7 @@ ${pageHead("Show up in AI answers", "Be the business AI tools can find, read and
     </div>
     <h2>What we will not do</h2>
     <p>No fake reviews, no spam pages for towns you do not serve and no promise of a ranking. Those tricks fail, and they can hurt your Google profile.</p>
-    <p class="included">The website side is in every plan. Your Google profile is in every plan. Asking every customer for a review is in <a href="${rel}pricing/">Growth and Money List</a>.</p>
+    <p class="included">The website side and your Google profile come with <a href="${rel}pricing/">every website we build</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -543,7 +551,7 @@ const REVIEW_FAQ = [
   },
   {
     q: "Which plan sends review requests?",
-    a: "Every plan gets your own review link and a ready-to-send review request. On Growth and Money List, we ask every customer for a review after the job (at launch), so you do not have to remember."
+    a: "Every plan gets your own review link and a ready-to-send review request, so asking takes you one tap."
   }
 ];
 
@@ -560,7 +568,7 @@ const reviews = {
     serviceSchema(
       "Google review requests for home-service businesses",
       "google-reviews/",
-      "A one-tap Google review link and a ready-to-send review request, and on higher plans a review ask to every customer after the job, following Google's review rules.",
+      "A one-tap Google review link and a ready-to-send review request for the owner to send, following Google's review rules.",
       "Online reputation management"
     ),
     {
@@ -602,10 +610,9 @@ ${pageHead("The honest review playbook", "How to get more 5-star Google reviews"
       <li>Find and set up your one-tap Google review link.</li>
       <li>Add a review link to your website.</li>
       <li>Write your ready-to-send review request.</li>
-      <li>On Growth and Money List, ask every customer for a review after the job ${LAUNCH}.</li>
       <li>Set up your Google Business Profile right.</li>
     </ul>
-    <p class="included">Your review link and request are in <a href="${rel}pricing/">every plan</a> and are set up the day your site goes live. Asking every customer for you is in Growth and Money List and starts at launch.</p>
+    <p class="included">Your review link and request are in <a href="${rel}pricing/">every plan</a> and are set up the day your site goes live.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -615,7 +622,7 @@ ${pageHead("The honest review playbook", "How to get more 5-star Google reviews"
   </div>
 </section>
 ${related(rel, "google-reviews/")}
-${ctaBand(rel, "See your reviews next to the shops near you", "On the free Google check we compare your reviews with your nearest rivals and show you where to start.")}`
+${ctaBand(rel, "See your reviews next to the businesses near you", "On the free Google check we compare your reviews with your nearest rivals and show you where to start.")}`
 };
 
 /* ---------- Speed to lead ---------- */
@@ -626,7 +633,7 @@ const SPEED_FAQ = [
   },
   {
     q: "How do I hear about a new lead?",
-    a: "On Growth and Money List, by a text from the Service Momentum number to your phone, with the name, number and job (at launch). On Found, by email (at launch). Before texts go out, the phone carriers have to approve our number, which usually takes a week or two."
+    a: "On Found, by email with the lead's details. On Growth, also by a text to your phone with the name, number and job. Before texts start, the phone carriers have to approve your texting number, which usually takes a week or two."
   },
   {
     q: "Does the lead get a text from you?",
@@ -634,7 +641,7 @@ const SPEED_FAQ = [
   },
   {
     q: "Do I have to log in to anything?",
-    a: "No. There is no app, dashboard or login. The alert comes to your phone and you tap the number to call."
+    a: "No. There is no app, dashboard or login. The alert comes to you and you tap the number to call."
   }
 ];
 
@@ -642,38 +649,38 @@ const speed = {
   file: "speed-to-lead/index.html",
   path: "speed-to-lead/",
   crumb: "Fast replies",
-  title: "Speed to Lead: Reply to Every Lead Fast | Service Momentum",
-  ogTitle: "Reply to every lead fast",
+  title: "Speed to Lead: Hear About Every Lead Fast | Service Momentum",
+  ogTitle: "Hear about every lead fast",
   description:
-    "Know the moment a new lead comes in, with their name, number and the job: by text on Growth and Money List, by email on Found (at launch). Call back first.",
+    "Know the moment a new website lead comes in, with their name, number and the job: by email on Found, by text to your phone on Growth. Call back first.",
   faq: SPEED_FAQ,
   schema: () => [
     serviceSchema(
       "New-lead alerts to the owner",
       "speed-to-lead/",
-      "An alert to the owner for every new website lead, with the name, number and job: a text on Growth and Money List, an email on Found (at launch).",
+      "An alert to the owner for every new website lead, with the name, number and job: an email on Found, plus a text to the owner's phone on Growth.",
       "Lead response"
     )
   ],
   body: (rel, { faqHtml }) => `
-${pageHead("Reply to every lead fast", "Be the first business that answers", "You are on a roof or under a sink. The lead is on your website. Here is how they still hear back fast.", rel)}
+${pageHead("Hear about every lead fast", "Be the first business that answers", "You are on a roof or under a sink. The lead is on your website. Here is how you still hear about it fast.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("The first business to answer a new lead has the best shot at the job. You hear the moment a lead comes in, with their name, number and the job: by text on Growth and Money List, by email on Found (at launch). Then you call back from your own phone.")}
+    ${answer("The first business to answer a new lead has the best shot at the job. Every new website lead is sent straight to you, with their name, number and the job: by email on Found, and also by text to your phone on Growth. Then you call back from your own phone.")}
     <h2>How it works</h2>
     <ol class="numbered big-steps">
       <li><strong>A lead fills in your website form.</strong> Name, phone, the job and a good time.</li>
-      <li><strong>You hear about it in seconds.</strong> A text on Growth and Money List, an email on Found. Who it is, what they need and how to reach them. ${LAUNCH}</li>
+      <li><strong>You hear about it right away.</strong> An email on Found, plus a text to your phone on Growth. Who it is, what they need and how to reach them.</li>
       <li><strong>You call or text back from your own phone.</strong> The lead hears from you, not from a robot. No app, dashboard or login.</li>
     </ol>
     <div class="example-box">
       <p class="card-top">${EXAMPLE}</p>
       <p class="bubble bubble-in">New lead: Sam, furnace tune-up, prefers Tuesday morning. Tap to call.</p>
-      <p class="fine">This is the text that comes to your phone on Growth and Money List. We never text the lead.</p>
+      <p class="fine">This is the kind of text that comes to your phone on Growth. We never text the lead.</p>
     </div>
     <h2>Why a text, not an app</h2>
-    <p>You are busy and on the job. A text is the one thing you already read. There is nothing to install and nothing to remember. The phone carriers must approve our texting number before texts start, which usually takes a week or two, so we start that early.</p>
-    <p class="included">Lead texts ${LAUNCH} are in <a href="${rel}pricing/">Growth and Money List</a>. Found sends lead emails ${LAUNCH}.</p>
+    <p>You are busy and on the job. A text is the one thing you already read. There is nothing to install and nothing to remember. The phone carriers must approve your texting number before texts start, which usually takes a week or two, so we start that early.</p>
+    <p class="included">Lead emails are in <a href="${rel}pricing/">every plan</a>. Lead texts to your phone are in Growth.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -702,7 +709,7 @@ const WEB_FAQ = [
   },
   {
     q: "How much is a website?",
-    a: "Found is $49 a month with hosting and small edits included, plus your Google profile set up right, an email for every new lead (at launch) and your own review link. Setup is quoted on your call."
+    a: "Your website build is a one-time price, quoted on a free 15-minute call. After that, Found is $49 a month with hosting and small edits included, plus an email for every new lead. Growth is $149 a month and adds a text to your phone for every new lead."
   }
 ];
 
@@ -713,7 +720,7 @@ const websites = {
   title: "Websites for HVAC and Plumbing Pros | Service Momentum",
   ogTitle: "A website built to get calls",
   description:
-    "Fast, phone-first websites for home-service businesses, built to get calls and be read by Google and AI. Hosting and upkeep included from $49 a month.",
+    "Custom, phone-first websites for home-service businesses, built to get calls and be read by Google and AI. Build quoted on a call, then from $49 a month.",
   faq: WEB_FAQ,
   schema: () => [
     serviceSchema(
@@ -724,21 +731,21 @@ const websites = {
     )
   ],
   body: (rel, { faqHtml }) => `
-${pageHead("Found", "A website built to get calls", "Fast on phones, easy to read and built so Google and AI tools understand what you do and where. Hosting and upkeep included.", rel)}
+${pageHead("Websites", "A custom website built to get calls", "You do great work. Your website should show it: fast on phones, easy to call from, and built so Google and AI tools understand what you do and where.", rel)}
 <section class="band">
   <div class="wrap narrow prose">
-    ${answer("A good home-service website loads fast on a phone, says your trade and towns in the first line, puts your phone number one tap away, and has a short quote form. We build it, host it and keep it running for $49 a month. Setup is quoted on your call.")}
+    ${answer("A good home-service website loads fast on a phone, says your trade and towns in the first line, puts your phone number one tap away, and has a short quote form. We build it for a one-time price quoted on your call, then host it and keep it running from $49 a month.")}
     <h2>What every site gets</h2>
     <ul class="checks">
       <li><strong>Phone-first design</strong> with call and quote buttons always in reach.</li>
-      <li><strong>A short quote form</strong> that sends you every request.</li>
+      <li><strong>A short quote form</strong> that sends you every request: by email on Found, by text to your phone on Growth.</li>
       <li><strong>A page for each main service</strong> and the towns you serve.</li>
       <li><strong>Built for search and AI.</strong> Titles, structured data, an FAQ, a sitemap and an llms.txt file.</li>
       <li><strong>Fast.</strong> No heavy themes or page builders.</li>
       <li><strong>Hosting, security and upkeep included.</strong> No surprise hosting bills.</li>
       <li><strong>You own your domain.</strong></li>
     </ul>
-    <p class="included">Found is <a href="${rel}pricing/">$49 a month</a>. Setup is quoted on your call.</p>
+    <p class="included">The build is quoted on your call. Plans start at <a href="${rel}pricing/">$49 a month</a>.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -751,100 +758,23 @@ ${related(rel, "websites/")}
 ${ctaBand(rel)}`
 };
 
-/* ---------- Past customers (Money List) ---------- */
-const PAST_FAQ = [
-  {
-    q: "What is the weekly due list?",
-    a: "Once a week we text you, the owner, who is due for service again, with each customer's name, number and last job (at launch). It is based on when you last did the work for them, like a yearly cleaning or a tune-up. We never text your customers about it. You reach out yourself."
-  },
-  {
-    q: "Do you text my customers for me?",
-    a: "No. On Growth and Money List, we ask every customer for a review after the job (at launch). The due list itself comes only to you, the owner, and you reach out to each customer yourself."
-  },
-  {
-    q: "What do you need from me?",
-    a: "Your customer book, however you keep it: a notebook, a spreadsheet, the contacts in your phone or old invoices. We organize it for you. Your customer list stays yours, and we never share it."
-  },
-  {
-    q: "Do I have to log in to anything?",
-    a: "No. The list comes to your phone as a text. There is no app and no login."
-  }
-];
-
-const past = {
-  file: "past-customers/index.html",
-  path: "past-customers/",
-  crumb: "Past customers",
-  title: "Bring Back Past Customers: Money List | Service Momentum",
-  ogTitle: "Bring back past customers",
-  description:
-    "Money List organizes your customer book and texts you each week who is due for service again (at launch), so past customers turn into your next jobs.",
-  faq: PAST_FAQ,
-  schema: () => [
-    serviceSchema(
-      "Past-customer follow-up lists for home-service businesses",
-      "past-customers/",
-      "We organize the owner's customer book and text the owner each week with the customers who are due for service again, with name, number and last job (at launch). We never text the customers.",
-      "Customer reactivation"
-    )
-  ],
-  body: (rel, { faqHtml }) => `
-${pageHead("Money List", "Your past customers are your easiest next jobs", "They already know you and already paid you once. Money List tells you each week who is due for service again (at launch).", rel)}
-<section class="band">
-  <div class="wrap narrow prose">
-    ${answer("Money List organizes your customer book, whether it lives in a notebook, a spreadsheet, your phone or old invoices, and texts you, the owner, each week who is due for service again, with their name, number and last job (at launch). We never text your customers. You reach out to them yourself. It is the top plan, $497 a month.")}
-    <h2>What Money List adds</h2>
-    <ul class="checks">
-      <li><strong>Your customer book, organized.</strong> From a notebook, a spreadsheet, your phone or old invoices. ${LAUNCH}</li>
-      <li><strong>A text to you each week</strong> with who is due for service again: name, number and last job. ${LAUNCH}</li>
-      <li><strong>You stay in control.</strong> You reach out to your customers yourself, and there is no app, dashboard or login.</li>
-    </ul>
-    <div class="example-box">
-      <p class="card-top">${EXAMPLE} Your weekly due list</p>
-      <table class="due">
-        <thead><tr><th scope="col">Customer</th><th scope="col">Last service</th><th scope="col">Due</th></tr></thead>
-        <tbody>
-          <tr><td>Customer A</td><td>Yearly cleaning</td><td>Now</td></tr>
-          <tr><td>Customer B</td><td>Furnace tune-up</td><td>Next month</td></tr>
-          <tr><td>Customer C</td><td>Water heater flush</td><td>In 2 months</td></tr>
-        </tbody>
-      </table>
-      <p class="fine">Made-up names. This is the kind of list we text you each week (at launch). We never show a client&rsquo;s customer data.</p>
-    </div>
-    <p class="included">Money List is <a href="${rel}pricing/">$497 a month</a> and includes everything in Growth.</p>
-  </div>
-</section>
-<section class="band band-paper">
-  <div class="wrap narrow">
-    <h2>Money List questions</h2>
-    ${faqHtml(PAST_FAQ)}
-  </div>
-</section>
-${related(rel, "past-customers/")}
-${ctaBand(rel)}`
-};
-
 /* ---------- Pricing ---------- */
 const PRICE_FAQ = [
   {
     q: "How much does Service Momentum cost?",
-    a: "Found is $49 a month, Growth is $149 a month and Money List is $497 a month. Setup is quoted on your call. It depends on what we build for you."
+    a: "Your website build is a one-time price, quoted on a free 15-minute call. It depends on what we build for you. After that, Found is $49 a month and Growth is $149 a month."
   },
   {
     q: "Is hosting extra?",
     a: "No. Hosting is included in every plan. You own your domain."
   },
   {
-    q: "What does “at launch” mean?",
-    a: "It is part of the plan and we are finishing it now. We switch it on for your business once it is ready and, for texts, once the phone carriers approve our texting number. On the call we tell you exactly what is on today."
-  },
-  {
-    q: "Can I start with Found and add more later?",
-    a: "Yes. Found is the simplest place to start, and you can add Growth or Money List when you are ready."
+    q: "Can I start with Found and add Growth later?",
+    a: "Yes. Found is the simplest place to start, and you can add Growth when you want new leads texted to your phone."
   },
   {
     q: "Do I log in to anything?",
-    a: "No. There is no app, dashboard or login. Everything happens by text with you, the owner. On Found, new leads come by email."
+    a: "No. There is no app, dashboard or login. New leads come to you by email on Found and by text on Growth."
   }
 ];
 
@@ -852,17 +782,17 @@ const pricing = {
   file: "pricing/index.html",
   path: "pricing/",
   crumb: "Pricing",
-  title: "Pricing: $49, $149 or $497 a Month | Service Momentum",
+  title: "Pricing: Website Build and Monthly Plans | Service Momentum",
   ogTitle: "Service Momentum pricing",
   description:
-    "Simple monthly plans for home-service businesses: Found $49, Growth $149, Money List $497 a month. Hosting included. Setup is quoted on your call.",
+    "Your website build is quoted on a free 15-minute call. Then a simple monthly plan: Found $49 or Growth $149 a month, hosting included.",
   faq: PRICE_FAQ,
   schema: () => [orgSchema()],
   body: (rel, { faqHtml }) => `
 <section class="page-head">
   <div class="wrap narrow center">
-    <h1>Simple monthly plans</h1>
-    <p class="lead">Every plan includes your website and hosting. Start with what you need and add more later.</p>
+    <h1>Your website first, then one simple monthly plan</h1>
+    <p class="lead">We build your website for a one-time price quoted on your call. A monthly plan keeps it running after that.</p>
   </div>
 </section>
 <section class="band band-paper">
@@ -876,24 +806,24 @@ const pricing = {
     ${faqHtml(PRICE_FAQ)}
   </div>
 </section>
-${ctaBand(rel, "Not sure which plan fits?", "Book the free Google check. We will show you where you stand and which plan makes sense, if any.")}`
+${ctaBand(rel, "Not sure where to start?", "Get the free Google check. We will show you where you stand and what we would build, if anything.")}`
 };
 
-/* ---------- Contact / book ---------- */
+/* ---------- Contact: free Google check ---------- */
 const contact = {
   file: "contact.html",
   path: "contact.html",
-  crumb: "Book a free call",
-  title: "Book a Free Call or Google Check | Service Momentum",
-  ogTitle: "Book a free call with Service Momentum",
+  crumb: "Free Google check",
+  title: "Get Your Free Google Check | Service Momentum",
+  ogTitle: "Get your free Google check from Service Momentum",
   description:
-    "Book a free 15-minute call. We show you how your home-service business looks on Google Maps, in AI answers and in reviews, next to the shops near you.",
+    "Get a free 15-minute Google check. We show you how your home-service business looks on Google Maps, in AI answers and in reviews.",
   form: true,
   bodyClass: "page-contact",
   schema: () => [
     {
       "@type": "ContactPage",
-      name: "Book a free call",
+      name: "Get your free Google check",
       url: SITE.url + "/contact.html",
       about: { "@id": ORG_ID }
     }
@@ -901,45 +831,18 @@ const contact = {
   body: () => `
 <section class="page-head page-head-tight">
   <div class="wrap narrow">
-    <h1>Book a free call</h1>
-    <p class="lead">It&rsquo;s free and takes 15 minutes. Tell us a little about your business and we will reach out to set a time. On the call we pull up how you look on Google Maps, in AI answers and in reviews, next to the shops near you.</p>
+    <h1>Get your free Google check</h1>
+    <p class="lead">It&rsquo;s free and takes 15 minutes. Leave your name and number and we will call you to set a time.${PHONE ? ` Or call us now at <a href="tel:${PHONE.tel}">${PHONE.show}</a>.` : ""}</p>
   </div>
 </section>
 <section class="band band-form">
   <div class="wrap form-grid">
     <form id="lead-form" class="lead-form" novalidate>
       <noscript><p class="form-status err">This form needs JavaScript. Email <a href="mailto:${SITE.email}">${SITE.email}</a> and we will set up your call.</p></noscript>
-      <fieldset class="want">
-        <legend>What would you like?</legend>
-        <label><input type="radio" name="want" value="google-check" checked /> <span><strong>Free Google check</strong> See how you look on Maps, AI answers and reviews</span></label>
-        <label><input type="radio" name="want" value="call" /> <span><strong>Book a call</strong> Talk through the plans</span></label>
-        <label><input type="radio" name="want" value="tier1" /> <span><strong>Start Found</strong> Website, Google profile and lead emails, $49 a month</span></label>
-      </fieldset>
-      <div class="field-row">
-        <label class="field">Your name<input name="name" autocomplete="name" required maxlength="80" /></label>
-        <label class="field">Business name<input name="business_name" autocomplete="organization" required maxlength="120" /></label>
-      </div>
-      <div class="field-row">
-        <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" /></label>
-        <label class="field">Email<input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
-      </div>
-      <div class="field-row">
-        <label class="field">Your trade
-          <select name="trade" required>
-            <option value="">Choose one</option>
-            <option>HVAC or mini-split</option>
-            <option>Plumbing</option>
-            <option>Water heater or boiler</option>
-            <option>Electrical</option>
-            <option>Chimney</option>
-            <option>Septic</option>
-            <option>Tree or crane</option>
-            <option>Other home service</option>
-          </select>
-        </label>
-        <label class="field">Town or city<input name="city" autocomplete="address-level2" required maxlength="80" /></label>
-      </div>
-      <label class="field">Best time to call <span class="opt">(optional)</span><input name="best_time" maxlength="80" placeholder="Weekday mornings" /></label>
+      <label class="field">Your name<input name="name" autocomplete="name" required maxlength="80" /></label>
+      <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" /></label>
+      <label class="field">Anything we should know? <span class="opt">(optional)</span><textarea name="note" rows="3" maxlength="500" placeholder="Your business name, your town, a good time to call"></textarea></label>
+      <input type="hidden" name="want" id="want-field" value="google-check" />
       <input type="hidden" name="plan" id="plan-field" value="" />
       <input type="hidden" name="source" id="referral-source" value="direct" />
       <div class="trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
@@ -957,17 +860,17 @@ const contact = {
         </label>
       </div>
       <p class="form-error" id="form-error" role="alert"></p>
-      <button class="btn btn-big btn-block" type="submit" id="lead-submit">Send my request</button>
+      <button class="btn btn-big btn-block" type="submit" id="lead-submit">${CHECK}</button>
       <p class="form-status" id="form-status" role="status" hidden></p>
     </form>
     <div class="form-success" id="lead-success" hidden tabindex="-1">
       <h2 id="lead-success-title">Got it. Thank you.</h2>
-      <p>We will reach out soon to set a time. If you want to add anything, email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
+      <p>We will call you soon to set a time. If you want to add anything, email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
     </div>
     <aside class="form-side">
       <h2 class="h-small">What happens next</h2>
       <ol class="numbered">
-        <li>We get your request and reach out to set a time.</li>
+        <li>We call you to set a time that works.</li>
         <li>Before the call, we look you up on Google Maps, in AI answers and in reviews.</li>
         <li>On the call, we show you what we found and a short list of fixes.</li>
       </ol>
@@ -978,4 +881,4 @@ const contact = {
 </section>`
 };
 
-export const PAGES = [home, maps, ai, reviews, speed, websites, past, pricing, contact];
+export const PAGES = [home, maps, ai, reviews, speed, websites, pricing, contact];

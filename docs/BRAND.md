@@ -20,11 +20,11 @@ Owner-run home-service shops with repeat customers: HVAC, mini-split, heating,
 plumbing and similar, running **1 to 5 trucks**. Describe them by trade and
 truck count. **Never call them "small"** (the validator checks).
 
-Service Momentum is a **done-for-you growth system**: get found on Google Maps
-and in AI answers, get more 5-star reviews, reply to every lead fast. Bringing
-back past customers (Money List) is the top tier, not the headline. It is **not** a
-CRM and **not** self-serve software. Plans: Found $49 / Growth $149 / Money List $497 a month. Setup is
-quoted on the call, with no amount on the public site (Ryan, Dec 8 2026). The
+Service Momentum sells **custom websites built for home-service shops**, the
+**Google Business Profile set up right**, and **website leads sent straight to the
+owner's phone** (Ryan, Dec 11 2026). The website build is quoted on the call, with
+no amount on the public site; then a monthly plan: Found $49 / Growth $149. It is
+**not** a CRM and **not** self-serve software. The
 product is text-first: texts to the owner's phone, no dashboard or login.
 
 ## Logo
