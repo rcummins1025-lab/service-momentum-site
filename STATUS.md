@@ -5,10 +5,12 @@ Read first: github.com/rcummins1025-lab/sm-brain. Start at AGENTS.md. Business r
 Updated Dec 11, 2026 (PR #18 merged and live). Current state only. Older detail: `docs/status-history.md`.
 
 ## Where things stand
-- PR #9 (the rebuild) merged Dec 10 by Service (bb616ad) on Ryan's "merge 9"; live. PRs #15 and #17 (notes) merged Dec 11.
+- PR #9 (rebuild) merged Dec 10 (bb616ad). Notes PRs #15, #17 and #19 merged Dec 11.
+- Home text update (Dec 11, Ryan): names the 3 plans (Found, Growth, Service Momentum full system) and adds a line on what
+  happens on the free call. In a PR waiting for Service review. Not merged. Text only; form and header untouched.
 - PR #18 (sales pitch update) merged Dec 11 21:22 UTC after "Service approved" and Ryan's go-ahead (d1b7112). Pages deploy
   succeeded; live home shows the white first screen and "Book your free consultation"; live contact form has the 6 fields.
-- Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex.
+- Squarespace DNS to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex.
 
 ## What the site sells (Dec 11 update, Ryan)
 - No dollar amounts anywhere on the site. Plans say: an affordable one-time setup fee plus a simple
@@ -18,15 +20,13 @@ Updated Dec 11, 2026 (PR #18 merged and live). Current state only. Older detail:
 - Money List and past-customers are off the site. Deck says Basic / Instant Response; site keeps Found / Growth.
 
 ## Home (Dec 11 update)
-- White first screen, blue headline, centered "Book your free consultation" button. White header,
-  blue logo straight on white (no badge).
+- White first screen and header, blue headline and logo, centered "Book your free consultation" button.
 - Headline: "You do great work, but your website doesn't show it." Lists custom website,
   Google Business Profile set up right, website leads sent to your phone. Google's stat with its link.
 - "From first call to running" kept. "Instead of 4 tools" table replaced by
   "A website that brings in real local jobs" (found, easy to call, reviews on the site,
   leads to your phone on Growth) and "Built to pay for itself" (no numbers, walked through on the call).
-- Reviews: the 5-star review playbook, and real Google reviews placed on their website.
-  A labelled "Example layout" slot, no stars, no made-up reviews.
+- Reviews: the 5-star playbook, real Google reviews on their website, a labelled "Example layout" slot, no stars.
 - About: "Built by people who have run home-service businesses" (owned and run home-service
   businesses and marketing agencies). No dollar figure. "Run by Ryan and AJ" and Gavin are gone.
 
