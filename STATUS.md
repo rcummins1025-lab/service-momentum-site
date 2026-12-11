@@ -2,14 +2,14 @@
 
 Read first: github.com/rcummins1025-lab/sm-brain. Start at AGENTS.md. Business rules, brand, roles and approvals live there. For company facts, read knowledge/. If something here disagrees with sm-brain, sm-brain wins. Update facts there by PR.
 
-Updated Dec 11, 2026 (PR #20 merged and live). Current state only. Older detail: `docs/status-history.md`.
+Updated Dec 11, 2026 (PR #22 merged and live). Current state only. Older detail: `docs/status-history.md`.
 
 ## Where things stand
-- PR #9 (rebuild) merged Dec 10 (bb616ad). Notes PRs #15, #17, #19 and #21 merged Dec 11.
+- PR #9 (rebuild) merged Dec 10 (bb616ad). Notes PRs #15, #17, #19, #21 and #23 merged Dec 11.
 - PR #20 (home text) merged Dec 11 21:35 UTC (d4b3aa1): live home names the 3 plans and explains the free call.
 - 3 plan cards (Dec 11, Ryan): home and /pricing/ show Found, Growth, full system cards; /pricing/ H1 now "one of three".
-  PR #22, waiting for Service review. Not merged. Ryan (Dec 11): keep Growth's auto reply to leads, it turns on once a
-  client's texting registration is approved. Speed to lead page and llms.txt now match. Full system extras not built.
+  PR #22 merged Dec 11 22:05 UTC (8350580), live. Ryan: keep Growth's auto reply to leads; it turns on once a client's
+  texting registration is approved. Speed to lead and llms.txt match. Full system extras not built.
 - PR #18 (sales pitch update) merged Dec 11 21:22 UTC after "Service approved" and Ryan's go-ahead (d1b7112). Pages deploy
   succeeded; live home shows the white first screen and "Book your free consultation"; live contact form has the 6 fields.
 - DNS: Squarespace to GitHub Pages; www and tnrgrowthagency.com 301 to apex.
@@ -18,8 +18,8 @@ Updated Dec 11, 2026 (PR #20 merged and live). Current state only. Older detail:
 - No dollar amounts anywhere on the site. Plans say: an affordable one-time setup fee plus a simple
   monthly fee for hosting and support, quoted on your call. Stripe prices are not touched.
 - Found: hosting, upkeep, small edits, Google Business Profile set up right, own review link
-  (no lead email while emails are off). Growth: Found + owner lead text + auto reply to the lead (PR #22).
-- Full system card (PR #22) names follow-up and past-customer rebooking. Money List name stays off the site.
+  (no lead email while emails are off). Growth: Found + owner lead text + auto reply to the lead (live, PR #22).
+- Full system card (live) names follow-up and past-customer rebooking. Money List name stays off the site.
 
 ## Home (Dec 11 update)
 - White first screen and header, blue headline and logo, centered "Book your free consultation" button.
