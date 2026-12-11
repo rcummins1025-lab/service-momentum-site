@@ -2,11 +2,12 @@
 
 Read first: github.com/rcummins1025-lab/sm-brain. Start at AGENTS.md. Business rules, brand, roles and approvals live there. For company facts, read knowledge/. If something here disagrees with sm-brain, sm-brain wins. Update facts there by PR.
 
-Updated Dec 11, 2026 (sales pitch update, branch `claude/site-pitch-update`). Current state only. Older detail: `docs/status-history.md`.
+Updated Dec 11, 2026 (PR #18 merged and live). Current state only. Older detail: `docs/status-history.md`.
 
 ## Where things stand
 - PR #9 (the rebuild) merged Dec 10 by Service (bb616ad) on Ryan's "merge 9"; live. PRs #15 and #17 (notes) merged Dec 11.
-- Sales pitch update (Dec 11, Ryan) is PR #18, waiting for Service review. Not merged. Merging publishes the live site.
+- PR #18 (sales pitch update) merged Dec 11 21:22 UTC after "Service approved" and Ryan's go-ahead (d1b7112). Pages deploy
+  succeeded; live home shows the white first screen and "Book your free consultation"; live contact form has the 6 fields.
 - Squarespace DNS straight to GitHub Pages, no Cloudflare; www and tnrgrowthagency.com 301 to apex.
 
 ## What the site sells (Dec 11 update, Ryan)
@@ -46,7 +47,6 @@ Updated Dec 11, 2026 (sales pitch update, branch `claude/site-pitch-update`). Cu
 
 ## What's left
 - Ryan: the sales phone number (one setting), and a Calendly link if he wants one.
-- Ryan's OK to merge after Service review.
 - Ryan sends a test email to hello@servicemomentumsystems.com (public in the footer); one test lead to the live form, with his OK.
 - Search Console (sitemap, Change of Address) and Service Momentum's own Google Business Profile.
 
