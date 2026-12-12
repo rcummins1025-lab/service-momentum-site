@@ -212,6 +212,57 @@ for (const page of [...PAGES, ...LEGAL]) {
   n++;
 }
 
+// /onboarding/ forwards paying clients to the onboarding form on Railway and keeps
+// the query string (?plan=...&session_id=...) so the form knows the plan and payment.
+// Written here so every build keeps it. Not in the sitemap, and not indexed.
+const ONBOARDING_TARGET = "https://zentradesk-middleware-production.up.railway.app/onboarding";
+const onboardingHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Continue to onboarding | Service Momentum</title>
+<meta name="description" content="Continue to the Service Momentum onboarding form to tell us about your business and get your setup started." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#050B1D" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../styles.css" />
+<script>
+  (function () {
+    window.location.replace("${ONBOARDING_TARGET}" + window.location.search + window.location.hash);
+  })();
+</script>
+<noscript>
+<meta http-equiv="refresh" content="0; url=${ONBOARDING_TARGET}" />
+</noscript>
+<style>
+  .onboarding-redirect { min-height: 70vh; display: flex; align-items: center; }
+  .onboarding-redirect .wrap { text-align: left; }
+  .onboarding-redirect p { margin-top: 1rem; }
+</style>
+</head>
+<body>
+<main id="main" class="onboarding-redirect">
+  <div class="wrap narrow">
+    <p class="foot-brand"><img src="../assets/sm-logo.svg" width="46" height="20" alt="" /> Service Momentum</p>
+    <h1>Taking you to your onboarding form</h1>
+    <p class="lead">If the page does not open by itself, use the button below.</p>
+    <p><a class="btn" id="onboarding-continue" href="${ONBOARDING_TARGET}">Continue to onboarding</a></p>
+  </div>
+</main>
+<script>
+  (function () {
+    var a = document.getElementById("onboarding-continue");
+    if (a) a.href = "${ONBOARDING_TARGET}" + window.location.search + window.location.hash;
+  })();
+</script>
+</body>
+</html>
+`;
+mkdirSync(join(root, "onboarding"), { recursive: true });
+writeFileSync(join(root, "onboarding/index.html"), onboardingHtml);
+n++;
+
 // sitemap.xml lists every built page plus the legal pages.
 const today = new Date().toISOString().slice(0, 10);
 const urls = [...PAGES.map((p) => urlFor(p.path)), ...["privacy.html", "terms.html", "sms-consent.html"].map(urlFor)];
