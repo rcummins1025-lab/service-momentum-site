@@ -34,7 +34,9 @@ export const GOOGLE_STAT =
 
 const EXAMPLE = `<span class="tag tag-example">Example</span>`;
 const CHECK = "Book your free consultation";
-const BOOK = "contact.html?want=consultation";
+// Every "Book your free consultation" button opens this Calendly page (Dec 12, Ryan).
+// The 6-field form stays on contact.html for anyone who would rather send their details.
+const BOOK = "https://calendly.com/servicemomentum/free-consultation";
 
 const ORG_ID = SITE.url + "/#org";
 
@@ -48,7 +50,7 @@ const orgSchema = () => ({
   image: SITE.url + "/assets/og-image.png",
   email: SITE.email,
   description:
-    "Custom websites for home-service businesses running 1 to 5 trucks, with the Google Business Profile set up right and every new website lead sent straight to the owner's phone.",
+    "Custom websites for local home-service businesses, with the Google Business Profile set up right and every new website lead sent straight to the owner's phone.",
   slogan: "You do great work. Your website should show it.",
   address: { "@type": "PostalAddress", addressLocality: "Kittery", addressRegion: "ME", addressCountry: "US" },
   areaServed: { "@type": "Country", name: "United States" },
@@ -79,7 +81,7 @@ const serviceSchema = (name, path, description, serviceType) => ({
   url: SITE.url + "/" + path,
   provider: { "@id": ORG_ID, "@type": "ProfessionalService", name: "Service Momentum", url: SITE.url + "/" },
   areaServed: { "@type": "Country", name: "United States" },
-  audience: { "@type": "BusinessAudience", name: "Home-service businesses with 1 to 5 trucks" }
+  audience: { "@type": "BusinessAudience", name: "Local, owner-run home-service businesses" }
 });
 
 /* ---------- Plans (one source for cards and schema) ---------- */
@@ -141,7 +143,7 @@ function tierCards(rel, headingLevel = "h3") {
   <p class="tier-blurb">${t.blurb}</p>
   <ul class="checks">${t.items.map((i) => `<li>${i}</li>`).join("")}</ul>
   ${t.note ? `<p class="tier-fine">${t.note}</p>` : ""}
-  <a class="btn btn-block${t.pick ? "" : " btn-ghost"}" href="${rel}${BOOK}&amp;plan=${t.id}">${CHECK}</a>
+  <a class="btn btn-block${t.pick ? "" : " btn-ghost"}" href="${BOOK}?utm_source=website&amp;utm_content=${t.id}">${CHECK}</a>
 </article>`
   ).join("")}</div>
 <p class="tier-note"><strong>An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on your call.</strong> No surprise bills.</p>
@@ -158,7 +160,7 @@ function ctaBand(rel, title = "See how you look on Google today", text = "On a f
     <h2>${title}</h2>
     <p>${text}</p>
     <div class="btn-row center">
-      <a class="btn btn-big" href="${rel}${BOOK}">${CHECK}</a>
+      <a class="btn btn-big" href="${BOOK}">${CHECK}</a>
       ${callButton()}
     </div>
   </div>
@@ -181,7 +183,7 @@ function pageHead(kicker, h1, lead, rel, extra = "") {
     <h1>${h1}</h1>
     <p class="lead">${lead}</p>
     <div class="btn-row">
-      <a class="btn btn-big" href="${rel}${BOOK}">${CHECK}</a>
+      <a class="btn btn-big" href="${BOOK}">${CHECK}</a>
       ${callButton()}
     </div>
     ${extra}
@@ -215,11 +217,11 @@ function related(rel, skip) {
 const HOME_FAQ = [
   {
     q: "What is Service Momentum?",
-    a: "We build custom websites for home-service businesses running 1 to 5 trucks, set up your Google Business Profile, and send every new website lead straight to you. You pay once for the website build, then a monthly plan keeps it running."
+    a: "We build custom websites for local home-service businesses, set up your Google Business Profile, and send every new website lead straight to you. You pay once for the website build, then a monthly plan keeps it running."
   },
   {
     q: "Who is it for?",
-    a: "Owner-run home-service businesses with 1 to 5 trucks: HVAC and mini-split, plumbing, water heaters, boilers, electrical, chimney, septic, tree work and similar trades. It fits best if you already do good work and want more people to find you and call you."
+    a: "Owner-run local home-service businesses: HVAC and mini-split, plumbing, water heaters, boilers, electrical, chimney, septic, tree work and similar trades. It fits best if you already do good work and want more people to find you and call you."
   },
   {
     q: "How much does it cost?",
@@ -275,7 +277,7 @@ const home = {
 <section class="hero hero-light">
   <div class="wrap hero-center">
     <h1>You do great work, but your website doesn&rsquo;t show&nbsp;it.</h1>
-    <p class="lead">We fix that for home-service businesses running 1 to 5 trucks:</p>
+    <p class="lead">We fix that for local home-service businesses:</p>
     <ul class="checks hero-list">
       <li>A custom website built for your trade and your towns</li>
       <li>Your Google Business Profile set up right</li>
@@ -832,7 +834,11 @@ const contact = {
 <section class="page-head page-head-tight">
   <div class="wrap narrow">
     <h1>Book your free consultation</h1>
-    <p class="lead">It&rsquo;s free and takes 15 minutes. Tell us a little about your business and the best time to reach you, and we will call to set it up.${PHONE ? ` Or call us now at <a href="tel:${PHONE.tel}">${PHONE.show}</a>.` : ""}</p>
+    <p class="lead">It&rsquo;s free and takes 15 minutes. Pick a time for a quick phone call that suits you.${PHONE ? ` Or call us now at <a href="tel:${PHONE.tel}">${PHONE.show}</a>.` : ""}</p>
+    <div class="btn-row">
+      <a class="btn btn-big" href="${BOOK}">Pick a time for your call</a>
+    </div>
+    <p class="form-lead">Would you rather send your details? Fill in the form below and we will call you to set it up.</p>
   </div>
 </section>
 <section class="band band-form">
