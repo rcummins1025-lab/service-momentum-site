@@ -13,7 +13,7 @@ import { SITE, PAGES, PHONE } from "../src/pages.mjs";
 
 const CHECK = "Book your free consultation";
 // Main button opens the live Calendly page (Dec 12, Ryan). The form stays on contact.html.
-const CHECK_HREF = "https://calendly.com/servicemomentum/free-consultation";
+const CHECK_HREF = "https://calendly.com/aj-servicemomentumsystems/30min";
 const FORM_HREF = "contact.html?want=consultation";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");

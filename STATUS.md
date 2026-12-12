@@ -30,7 +30,7 @@ Updated Dec 12, 2026 (PR #24 merged and live). Current state only. Older detail:
   businesses and marketing agencies). No dollar figure. "Run by Ryan and AJ" and Gavin are gone.
 
 ## Buttons, header and form
-- Main button everywhere: "Book your free consultation" opens calendly.com/servicemomentum/free-consultation
+- Main button everywhere: "Book your free consultation" opens calendly.com/aj-servicemomentumsystems/30min
   (header, menu, hero, plans, bottom bar, footer). Menu and footer also link "Send us your details" to the form.
 - Contact form: name, business name, phone, email, best time (required) and an optional note.
   Email is the reply-to. SMS opt-in box and wording, Privacy and Terms links, Formspree endpoint unchanged.
