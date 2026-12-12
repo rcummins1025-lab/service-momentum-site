@@ -17,8 +17,8 @@ still say `hello@tnrgrowthagency.com` until Ryan confirms the new mailbox.
 ## Who we talk to
 
 Owner-run home-service shops with repeat customers: HVAC, mini-split, heating,
-plumbing and similar, running **1 to 5 trucks**. Describe them by trade and
-truck count. **Never call them "small"** (the validator checks).
+plumbing and similar, serving their local area. Describe them by trade and
+town, with no truck count (Dec 12, Ryan). **Never call them "small"** (the validator checks).
 
 Service Momentum sells **custom websites built for home-service shops**, the
 **Google Business Profile set up right**, and **website leads sent straight to the

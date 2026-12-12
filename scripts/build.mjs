@@ -12,7 +12,9 @@ import { fileURLToPath } from "node:url";
 import { SITE, PAGES, PHONE } from "../src/pages.mjs";
 
 const CHECK = "Book your free consultation";
-const CHECK_HREF = "contact.html?want=consultation";
+// Main button opens the live Calendly page (Dec 12, Ryan). The form stays on contact.html.
+const CHECK_HREF = "https://calendly.com/servicemomentum/free-consultation";
+const FORM_HREF = "contact.html?want=consultation";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -48,10 +50,10 @@ function header(rel, current) {
       <ul>${links}</ul>
     </nav>
     ${PHONE ? `<a class="head-call" href="tel:${PHONE.tel}" aria-label="Call ${PHONE.show}"><span class="head-call-num">${PHONE.show}</span><span class="head-call-short" aria-hidden="true">Call</span></a>` : ""}
-    <a class="btn btn-small head-cta" href="${rel}${CHECK_HREF}">${CHECK}</a>
+    <a class="btn btn-small head-cta" href="${CHECK_HREF}">${CHECK}</a>
     <details class="menu">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
-      <ul>${links}<li><a href="${rel}websites/">Websites</a></li><li><a href="${rel}${CHECK_HREF}">${CHECK}</a></li></ul>
+      <ul>${links}<li><a href="${rel}websites/">Websites</a></li><li><a href="${CHECK_HREF}">${CHECK}</a></li><li><a href="${rel}${FORM_HREF}">Send us your details</a></li></ul>
     </details>
   </div>
 </header>`;
@@ -62,7 +64,7 @@ function footer(rel) {
   <div class="wrap foot-grid">
     <div>
       <p class="foot-brand"><img src="${rel}assets/sm-logo.svg" width="46" height="20" alt="" /> Service Momentum</p>
-      <p>Custom websites and Google Business Profile setup for home-service businesses running 1 to 5 trucks. Built by a team that has run home-service businesses. Based in Maine, working with owners across the US.</p>
+      <p>Custom websites and Google Business Profile setup for local home-service businesses. Built by a team that has run home-service businesses. Based in Maine, working with owners across the US.</p>
       <p><a href="mailto:${SITE.email}">${SITE.email}</a></p>
       ${PHONE ? `<p><a href="tel:${PHONE.tel}">${PHONE.show}</a></p>` : ""}
     </div>
@@ -81,7 +83,8 @@ function footer(rel) {
       <ul>
         <li><a href="${rel}pricing/">Pricing</a></li>
         <li><a href="${rel || "./"}#faq">FAQ</a></li>
-        <li><a href="${rel}${CHECK_HREF}">${CHECK}</a></li>
+        <li><a href="${CHECK_HREF}">${CHECK}</a></li>
+        <li><a href="${rel}${FORM_HREF}">Send us your details</a></li>
         <li><a href="${rel}privacy.html">Privacy</a></li>
         <li><a href="${rel}terms.html">Terms</a></li>
         <li><a href="${rel}sms-consent.html">SMS consent</a></li>
@@ -94,7 +97,7 @@ function footer(rel) {
 </footer>
 <div class="mobile-bar${PHONE ? "" : " mobile-bar-one"}" role="region" aria-label="Quick actions">
   ${PHONE ? `<a class="btn btn-ghost" href="tel:${PHONE.tel}">Call now</a>` : ""}
-  <a class="btn" href="${rel}${CHECK_HREF}">${CHECK}</a>
+  <a class="btn" href="${CHECK_HREF}">${CHECK}</a>
 </div>`;
 }
 
@@ -152,7 +155,7 @@ function render(page) {
 <meta property="og:description" content="${esc(page.description)}" />
 <meta property="og:url" content="${canonical}" />
 <meta property="og:image" content="${SITE.url}/assets/og-image.png" />
-<meta property="og:image:alt" content="Service Momentum: get found on Google Maps and in AI answers" />
+<meta property="og:image:alt" content="Service Momentum: You do great work, but your website doesn&rsquo;t show it." />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="${rel}assets/apple-touch-icon.png" />

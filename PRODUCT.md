@@ -12,7 +12,7 @@ web
 
 ## Users
 
-Owners of small home-service shops with 1 to 5 trucks: HVAC and mini-split,
+Owners of local home-service shops: HVAC and mini-split,
 plumbing, water heaters, cleaning trades. They run jobs all day, read the site
 on a phone between calls, and decide fast. Most have been burned by marketing
 agencies before **(guessed)**.
