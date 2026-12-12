@@ -5,8 +5,7 @@ Read first: github.com/rcummins1025-lab/sm-brain. Start at AGENTS.md. Business r
 Updated Dec 12, 2026 (PR #24 merged and live). Current state only. Older detail: `docs/status-history.md`.
 
 ## Where things stand
-- PR #9 (rebuild) merged Dec 10 (bb616ad). Notes PRs #15, #17, #19, #21 and #23 merged Dec 11.
-- Live: PR #18 (pitch, d1b7112), #20 (home text, d4b3aa1), #22 (3 plan cards on home and /pricing/, 8350580), all Dec 11.
+- Live: PR #9 (rebuild, Dec 10), #18 (pitch, d1b7112), #20 (home text, d4b3aa1), #22 (3 plan cards on home and /pricing/, 8350580), all Dec 11.
   Ryan: keep Growth's auto reply to leads; it turns on once a client's texting registration is approved.
 - PR #24 (Dec 12, Ryan) merged 00:30 UTC after "Service approved" (f433428): white/blue preview image, no truck cap,
   Calendly on every booking button. Pages deploy succeeded; live home and /contact/ checked.
