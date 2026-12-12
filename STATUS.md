@@ -2,13 +2,13 @@
 
 Read first: github.com/rcummins1025-lab/sm-brain. Start at AGENTS.md. Business rules, brand, roles and approvals live there. For company facts, read knowledge/. If something here disagrees with sm-brain, sm-brain wins. Update facts there by PR.
 
-Updated Dec 12, 2026 (preview image, no truck cap, Calendly: PR open, not merged). Current state only. Older detail: `docs/status-history.md`.
+Updated Dec 12, 2026 (PR #24 merged and live). Current state only. Older detail: `docs/status-history.md`.
 
 ## Where things stand
-- PR #9 (rebuild) merged Dec 10 (bb616ad). Notes PRs #15, #17, #19, #21 and #23 merged Dec 11.
-- Live: PR #18 (pitch, d1b7112), #20 (home text, d4b3aa1), #22 (3 plan cards on home and /pricing/, 8350580), all Dec 11.
+- Live: PR #9 (rebuild, Dec 10), #18 (pitch, d1b7112), #20 (home text, d4b3aa1), #22 (3 plan cards on home and /pricing/, 8350580), all Dec 11.
   Ryan: keep Growth's auto reply to leads; it turns on once a client's texting registration is approved.
-- Open PR (Dec 12, Ryan): new white/blue preview image, no truck cap, Calendly booking. Waiting on "Service approved".
+- PR #24 (Dec 12, Ryan) merged 00:30 UTC after "Service approved" (f433428): white/blue preview image, no truck cap,
+  Calendly on every booking button. Pages deploy succeeded; live home and /contact/ checked.
 - DNS: Squarespace to GitHub Pages; www and tnrgrowthagency.com 301 to apex.
 
 ## What the site sells (Dec 11 update, Ryan)
@@ -53,7 +53,7 @@ Updated Dec 12, 2026 (preview image, no truck cap, Calendly: PR open, not merged
 - Growth lead texts need each client's own carrier approval (about a week or two). The site says so.
 - Legal pages still describe a "demo request form" (trade, phone optional) and use hello@tnrgrowthagency.com.
   The new form asks for phone (required) and best time. Not changed here because the A2P registration points to them.
-- Calendly bookings skip the form and SMS box; check Calendly emails go to the business inbox. 15 minutes not checked.
+- Calendly bookings skip the form and SMS box; Service says it is a 15-minute call emailing hello@tnrgrowthagency.com.
 - Preview image: old one may stay cached on Facebook, iMessage and LinkedIn until they re-read the page.
 - "Reviews go right on your website": check every build really includes a reviews block before selling it.
 - PR #22 sells an auto text reply to leads (switch off). sm-brain still says "we never text the owner's customers": update it.
