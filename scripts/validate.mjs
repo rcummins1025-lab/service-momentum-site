@@ -208,8 +208,8 @@ for (const f of html) {
 check(!/\$\s?2,000|\$\s?1,000/.test(read("brand.config.json") + read("llms.txt") + read("docs/BRAND.md")), "setup amounts in brand.config.json, llms.txt or BRAND.md");
 check(read("pricing/index.html").includes(PRICE_LINE), "pricing: must say " + PRICE_LINE);
 // Dec 12, Ryan: no truck cap anywhere; Calendly for booking, form still reachable on every page.
-for (const f of [...html, "llms.txt", "brand.config.json", "PRODUCT.md", "docs/BRAND.md"]) {
-  check(!/\b\d+\s*(to|-|\u2013)\s*\d+\s*trucks\b/i.test(read(f)), `${f}: truck cap wording is back`);
+for (const f of [...html, "llms.txt", "brand.config.json", "PRODUCT.md", "docs/BRAND.md", "src/pages.mjs", "scripts/build.mjs"]) {
+  check(!/\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:to|-|\u2013|\u2014)\s*(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*trucks?\b/i.test(read(f)), `${f}: truck cap wording is back`);
 }
 for (const f of html) {
   const h = read(f);
