@@ -36,7 +36,7 @@ const EXAMPLE = `<span class="tag tag-example">Example</span>`;
 const CHECK = "Book your free consultation";
 // Every "Book your free consultation" button opens this Calendly page (Dec 12, Ryan).
 // The 6-field form stays on contact.html for anyone who would rather send their details.
-const BOOK = "https://calendly.com/servicemomentum/free-consultation";
+const BOOK = "https://calendly.com/aj-servicemomentumsystems/30min";
 
 const ORG_ID = SITE.url + "/#org";
 

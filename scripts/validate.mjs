@@ -32,7 +32,7 @@ const GOOGLE_STAT = "Google says customers are 2.7 times more likely to consider
 const GOOGLE_STAT_SOURCE = "https://support.google.com/business/answer/10515606";
 const CHECK_BTN = "Book your free consultation";
 // Dec 12, Ryan: every main button opens the live Calendly page; the form stays on contact.html.
-const CALENDLY = "https://calendly.com/servicemomentum/free-consultation";
+const CALENDLY = "https://calendly.com/aj-servicemomentumsystems/30min";
 const PRICE_LINE = "An affordable one-time setup fee plus a simple monthly fee for hosting and support, quoted on your call.";
 const SMS_WORDING = "I agree to receive text messages from T&amp;R Growth / ServiceMomentum about my inquiry at the phone number I provided. Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of any purchase.";
 
@@ -141,7 +141,7 @@ for (const f of marketing) {
   check(/custom website/i.test(hero) && /Google Business Profile/.test(hero) && /leads sent straight to your phone/i.test(hero), "index.html: first screen must name websites, Google Business Profile setup and leads to your phone");
   check(hero.includes(GOOGLE_STAT) && hero.includes(GOOGLE_STAT_SOURCE), "index.html: first screen must carry Google's stat with its source");
   check(home.includes("owned and run home-service businesses and marketing agencies") && !home.includes("Run by Ryan and AJ"), "index.html: experience section replaces Run by Ryan and AJ");
-  check(/class="hero hero-light"/.test(hero) && /class="btn-row center">\s*<a class="btn btn-big" href="https:\/\/calendly\.com\/servicemomentum\/free-consultation">Book your free consultation<\/a>/.test(hero), "index.html: white first screen with the centered Book your free consultation button");
+  check(/class="hero hero-light"/.test(hero) && /class="btn-row center">\s*<a class="btn btn-big" href="https:\/\/calendly\.com\/aj-servicemomentumsystems\/30min">Book your free consultation<\/a>/.test(hero), "index.html: white first screen with the centered Book your free consultation button");
   const reviews = home.slice(home.indexOf('id="reviews"'), home.indexOf("</section>", home.indexOf('id="reviews"')));
   check(/review playbook/i.test(reviews) && /on your website/.test(reviews) && reviews.includes('<p class="review-slot-label">Example layout</p>'), "index.html: reviews section must show the playbook and a labelled example slot");
   check(!/[\u2605\u2606]|&starf;|&#9733;/.test(home) && !/class="(stars|review-card|testimonial)/.test(home), "index.html: no star ratings or made-up reviews");
