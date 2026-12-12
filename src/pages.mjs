@@ -261,7 +261,7 @@ const home = {
   title: "Websites for Home-Service Businesses | Service Momentum",
   ogTitle: "You do great work, but your website doesn't show it",
   description:
-    "Custom websites for 1 to 5 truck home-service businesses, your Google Business Profile set up right, and website leads sent straight to you.",
+    "Custom websites for local service businesses, your Google Business Profile set up right, and website leads sent straight to you.",
   faq: HOME_FAQ,
   schema: () => [
     orgSchema(),
