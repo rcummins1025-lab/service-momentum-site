@@ -24,7 +24,9 @@ const check = (cond, msg) => (cond ? ok() : fail(msg));
 const tracked = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
 const html = tracked.filter((f) => f.endsWith(".html") && !f.startsWith("docs/") && !f.startsWith("src/") && existsSync(join(root, f)));
 const LEGAL = ["privacy.html", "terms.html", "sms-consent.html"];
-const marketing = html.filter((f) => !LEGAL.includes(f));
+// /onboarding/ is a noindex redirect to the onboarding form, not a marketing page; it has its own checks below.
+const REDIRECTS = ["onboarding/index.html"];
+const marketing = html.filter((f) => !LEGAL.includes(f) && !REDIRECTS.includes(f));
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&rsquo;/g, "'").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ");
 const urlOf = (f) => SITE + "/" + f.replace(/(^|\/)index\.html$/, "$1");
 // Google's own stat (Dec 11, Ryan): allowed only word for word and only with the link to Google's page.
@@ -211,7 +213,7 @@ check(read("pricing/index.html").includes(PRICE_LINE), "pricing: must say " + PR
 for (const f of [...html, "llms.txt", "brand.config.json", "PRODUCT.md", "docs/BRAND.md", "src/pages.mjs", "scripts/build.mjs"]) {
   check(!/\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:to|-|\u2013|\u2014)\s*(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*trucks?\b/i.test(read(f)), `${f}: truck cap wording is back`);
 }
-for (const f of html) {
+for (const f of html.filter((x) => !REDIRECTS.includes(x))) {
   const h = read(f);
   check(!/calendly\.com/.test(h.replaceAll(CALENDLY, "")), `${f}: Calendly link other than ${CALENDLY}`);
   check(/href="[^"]*contact\.html\?want=consultation">Send us your details</.test(h), `${f}: footer link to the form is missing`);
@@ -248,6 +250,21 @@ for (const c of RETIRED_COLORS) check(!css.includes(c) && !marketing.some((f) =>
 // Sitemap, robots, llms.txt
 const sm = read("sitemap.xml");
 for (const f of [...marketing, ...LEGAL]) check(sm.includes(`<loc>${urlOf(f)}</loc>`), `sitemap.xml: missing ${urlOf(f)}`);
+// /onboarding/ redirect page (keeps ?plan=...&session_id=... from Stripe), built by scripts/build.mjs.
+{
+  const f = "onboarding/index.html";
+  check(existsSync(join(root, f)), f + ": missing (build must write the /onboarding redirect)");
+  if (existsSync(join(root, f))) {
+    const h = read(f);
+    const target = "https://zentradesk-middleware-production.up.railway.app/onboarding";
+    check(h.includes('<meta name="robots" content="noindex, nofollow" />'), f + ": must be noindex, nofollow");
+    check(h.includes('window.location.replace("' + target + '" + window.location.search'), f + ": JS redirect must keep the query string");
+    check(/<noscript>[\s\S]*?http-equiv="refresh"[^>]*zentradesk-middleware-production\.up\.railway\.app\/onboarding/.test(h), f + ": noscript meta refresh fallback missing");
+    check(h.includes('id="onboarding-continue" href="' + target + '">Continue to onboarding<'), f + ": Continue to onboarding link missing");
+    check(!/\$\s?\d/.test(text(h)), f + ": dollar amount on the page");
+    check(!read("sitemap.xml").includes("/onboarding"), "sitemap.xml: the onboarding redirect must not be listed");
+  }
+}
 check(read("robots.txt").includes(`Sitemap: ${SITE}/sitemap.xml`), "robots.txt: sitemap line");
 const llms = read("llms.txt");
 check(llms.startsWith("# Service Momentum") && !/\$\d/.test(llms) && !/Money List|Gavin|past-customers/i.test(llms) && !/T&R|TNR/.test(llms), "llms.txt: summary, no dollar amounts, no T&R, no Money List or Gavin");
